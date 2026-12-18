@@ -1,0 +1,80 @@
+REVISÃO COMPACTA E GEOMETRIA PELO VÍDEO — 10/11/2026
+
+Substitui a hipótese anterior que escalava comprimentos preservando direções
+do mapa. Essa hipótese foi removida. O mapa só fornece identidade, ordem e
+contexto geográfico; suas medidas NÃO alimentam a reconstrução.
+
+INTERFACE
+- Dimensão da placa e junta média visíveis no topo; salvar recalcula as
+  estimativas sem reexecutar a detecção de placas.
+- Dial imediatamente acima do vídeo: Todas/Pendentes, anterior, seletor e próxima.
+- Itens confirmados continuam consultáveis e corrigíveis em Todas.
+- Nó clicado abre a validação da junção. Aresta clicada busca o início do trecho.
+- Vídeo destaca o segmento temporal atual e seu instante no mapa. Não há
+  interpolação de posição em metros por tempo nem pressuposto de velocidade fixa.
+- Passo de um quadro (conforme fps declarado), ±1 segundo e Usar quadro atual.
+- Botões GPS/bússola/elevação/passos habilitam a exibição quando há registros.
+  GPS inclui precisão; bússola continua sendo orientação magnética do aparelho,
+  não um azimute automaticamente atribuído ao caminho.
+
+PERSISTÊNCIA
+As duas validações reais de P em 34 s e 43,5 s já estavam salvas; antes, a interface
+somente as removia das pendências. Foram preservadas. Filtragem agora é explícita.
+Missões de filmagem mantêm geometry_reviews/geometry_history no catálogo.
+Missões do Assistente usam route-reviews/<execution-id>.json, com revisão e
+histórico independentes. Gravar em um vídeo não altera outro. Revisões conflitantes
+são recusadas. Alterações de ordem do percurso invalidam uso das antigas marcas.
+
+DISTÂNCIAS
+Contagem de direcionais, alertas e indeterminados permanece separada.
+Contagem total do conjunto de alerta não é sua profundidade percorrida: 2×3 pode
+ter seis placas, mas duas atravessadas. O detector pode sugerir profundidade pela
+grade visual; ela é preliminar e pode ser corrigida. Quando nem essa sugestão
+existe, o comprimento que depende dela permanece indeterminado.
+Extensão = unidades atravessadas × dimensão + juntas informadas entre unidades.
+As juntas podem ser deixadas desconhecidas, caso em que não são acrescentadas.
+Alertas coincidentes com uma junção interna são divididos entre os dois trechos.
+Não é garantido que a distância física supere a soma nominal de TODAS as placas:
+conjuntos largos, centros de alerta, lacunas, curvas e cobertura incompleta importam.
+Não são inventadas correções percentuais. Todas as estimativas continuam preliminares.
+
+ÂNGULOS
+video_turn.py procura contornos e direções visuais localmente. Propostas têm baixa
+confiança e exigem conferência: bordas do pavimento não podem virar referência de
+placa por decisão automática. Se não encontra uma referência estável, informa isso.
+O usuário pode marcar quatro cantos de uma placa quadrada e duas setas orientadas
+(entrada e saída). A homografia retifica a perspectiva; atan2 calcula o desvio,
+com 0 reto, positivo à esquerda. O quadro, oito pontos, resultado e sensibilidade
+a cliques ficam registrados. Referência e setas precisam estar no mesmo plano.
+Não é orientação da câmera nem ângulo desenhado no mapa.
+Nos testes reais de P em 34 s e 43,5 s, a localização automática inicial da placa
+foi insuficiente. A medição assistida está disponível; não se alegou recuperação
+automática confiável de todos os ângulos desse vídeo.
+
+RECONSTRUÇÃO
+geometry_evidence.measured_chain constrói coordenadas locais a partir das extensões
+do vídeo e ângulos medidos. Primeiro segmento define eixo arbitrário. Não há azimute
+geográfico inventado, preenchimento de ângulos ausentes, ajuste de fechamento ou
+aplicação ao mapa. Medida ausente interrompe a cadeia e é indicada no painel.
+
+TESTES
+14 testes unitários (rotas, curvas e filmagens): independência de comprimentos e
+ângulos do mapa, conservação das contagens, distinção alerta/ profundidade, juntas,
+escala, ângulo de 90° em referência sintética, revisões e persistência.
+Teste de navegador em banco temporário: validações anteriores visíveis, correção
+de instante após reload, dimensão/juntas, alerta, curva, nós clicáveis, dial acima
+do vídeo, tela móvel, persistência em missão do Assistente e alternância GPS.
+Os valores sintéticos (30 cm / 4 mm / 90°) existem somente no banco temporário dos
+testes e NÃO foram gravados nas coletas reais.
+
+
+ATUALIZAÇÃO — PROPOSTA COMPLETA E REVISÃO
+- Busca local em nove quadros, entre -3 e +3 segundos de cada curva, com apoio por concordância angular. Propostas permanecem de baixa confiança: linhas do entorno podem ser confundidas com o caminho. Não usa tokens.
+- Ao abrir uma curva pendente, inicia a busca. A confirmação mantém quadro e marcações; rejeitar retira a medida salva do cálculo, preservando histórico. Reabrir devolve a pendência.
+- Croqui completo combina observações disponíveis e referências explícitas do mapa. Direção inicial ancorada no mapa. Fechamento distribuído preserva a direção inicial; apresenta residual bruto e correções por aresta. Não é solução geodésica validada, nem garante ausência de colisão com edificações.
+- Distâncias desenhadas correspondem à proposta ajustada, com origem V/M. Medidas brutas continuam na ficha. Direções apoiadas no mapa são tracejadas. Segmentos vizinhos conectados em cinza.
+- Fusões, divisões e remoções são propostas para o coordenador, incluídas no JSON com segmentos e revisão de origem; não alteram o mapa canônico. Fusão 5/6 registrada por solicitação do usuário.
+- “Salvar cobertura” substituído por “O vídeo mostra todo o percurso?” e “Registrar extensão filmada”. Não significa aprovar geometria.
+- Teste real P: quadros ao redor de 34 s e 43,5 s sem referência plana estável. Nenhum ângulo visual foi inventado ou confirmado. Residual bruto aproximadamente 19,1 m: revisão necessária.
+- Preservada dimensão de 30 cm já salva pelo operador nesta execução; não substituída pelo valor histórico de 25 cm.
+- Testes: 11 de análise/proposta, 4 de filmagens, 2 de geometria de curvas; navegador em serviço isolado, incluindo persistência, rejeição, fusão, navegação e layout móvel.

@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),A=require('../web/adjustments');
+const route=(id,coordinates,flags)=>({id,kind:'feature',data:{type:'route',geometry:{type:'LineString',coordinates},...flags}});
+const rows=[route('left',[[0,0],[5,0]],{caminho:true,piso_tatil:true,acessivel:true}),route('bridge',[[5,0],[10,0]],{rua:true}),route('right',[[10,0],[15,0]],{caminho:true,piso_tatil:true}),route('accessible',[[0,0],[0,5]],{caminho:true,acessivel:true}),{...route('deleted',[[5,0],[10,0]],{caminho:true}),deleted:true}];
+const snapshot=JSON.stringify(rows),nets=A.categoryNetworks(rows,p=>p);
+assert.equal(A.build(rows,p=>p).components.length,1);
+assert.equal(nets.caminho.length,2,'A street cannot bridge separate walking networks');
+assert.equal(nets.piso_tatil.length,2,'A non-tactile segment cannot bridge tactile networks');
+assert.equal(nets.acessivel.length,1);assert.deepEqual(nets.acessivel[0].ids,['accessible','left']);
+assert.deepEqual(nets.rua[0].ids,['bridge']);
+assert.equal(JSON.stringify(rows),snapshot);
+const reverse=A.categoryNetworks([...rows].reverse(),p=>p);assert.deepEqual(nets,reverse);
+assert(Object.values(A.categoryNetworks([],p=>p)).every(n=>n.length===0));
+const fixed=structuredClone(rows);fixed[1].data.piso_tatil=true;
+assert.equal(A.categoryNetworks(fixed,p=>p).piso_tatil.length,1,'Category edits recompute connectivity');
+console.log('PASS: independent category graphs, no foreign bridges, overlapping membership, deterministic colors, empty categories and immutable input.');

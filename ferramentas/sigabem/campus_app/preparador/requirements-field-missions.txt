@@ -1,0 +1,2 @@
+# Same image library as the shared tactile emitter, for offline locator PNGs.
+Pillow==11.3.0

@@ -1,0 +1,60 @@
+CAMINHADA — implementação local, 08/11/2026
+
+Contrato canônico: CONTRATO-CAMINHADA-v1.txt.
+Módulo independente walking v1, envelope gragoata-field schema_version 2.
+API Python: tatil/walking.py. Storage walking.sqlite3 separado do tátil.
+Página local: /walking (link Caminhadas na navegação principal).
+
+Implementado: emissão de bundle offline sem exigir piso tátil/segmentos;
+dois submodos, pontos ordenados, percurso aberto/fechado, operador, contato
+opcional, mapa e linha sugerida. Reexportação de WalkingStore byte-idêntica.
+Recepção por upload ou diretório medidas-campo, prévia antes de gravar;
+originais e ZIP preservados por hash; deduplicação, conflitos rejeitados.
+Vídeo original, eventos com salto temporal, fotos, pontos visitados/bloqueados/
+não visitados, GPS com precisão e traçado separado do planejado. Sensores
+ausentes não bloqueiam. Caminhada parcial aceita pontos posteriores a bloqueio.
+Revisão do coordenador: pendente, aceitar para análise, rejeitar.
+Não aplica geometria ao Mapa, não conta placas táteis, não certifica acessibilidade.
+
+Verificações executadas em diretórios temporários, sem importar dados reais:
+- 58 testes Python: missões, bundles, modos táteis 1/2/3 e Caminhada.
+- 12 testes Walking reexecutados após resumo adicional de sensores.
+- Browser Chrome headless real: pasta local, prévia sem persistência,
+  confirmação, vídeo H264 sintético 2s, salto temporal, revisão, duplicação,
+  layout de celular. Prova output/contrato-caminhada-v1/ui/verification.json.
+- Bundle real emitido pelo EMPACOTADOR: 5 missões validadas pela API compartilhada,
+  incluindo 4 combinações de submodo/aberto-fechado e exploração sem waypoints.
+- Fixtures locais de referência: output/contrato-caminhada-v1/.
+  São sintéticas, não exportadas pelo Assistente. Não confundir com ensaio final.
+
+Pendente de prova cruzada: resultados exportados pelo novo modo do Assistente
+de Campo. O chat do Assistente coordena implementação Lovable e esse ensaio.
+Nenhuma publicação remota foi feita por este módulo.
+
+Correção posterior de identidade dos originais (08/11/2026):
+Reproduzido conflito que aceitava como duplicado o mesmo execution.id/evidence
+com telemetria diferente em outro pacote. Novo content_fingerprint interno inclui
+evidence + SHA256 de cada arquivo vinculado, independente da identidade do ZIP.
+Contrato externo inalterado. Conflitos são rejeitados na prévia e na recepção,
+antes de gravar arquivos/registros. Reempacotamento idêntico continua duplicado.
+Registros antigos: identidade recuperada dos ZIPs locais verificados, sem
+migração ou escrita durante a prévia. Originais ausentes/conflitantes exigem
+revisão; não são aceitos silenciosamente. Revisões humanas são preservadas.
+19 testes Walking passaram, incluindo bytes diferentes com JSON equivalente,
+legado recuperável/ausente/ambíguo e preservação de arquivos/dados na rejeição.
+Nenhum dado operacional foi alterado para testar ou migrar essa correção.
+
+Prova cruzada independente do exportador Assistente 66cc813:
+Cinco ZIPs de field_assistant/results-walking-66cc813 aprovados contra as
+cinco missões exatas do bundle EMP 61a02dc. Base temporária exclusivamente.
+Vídeos originais de 31.859 bytes, SHA256
+1ce50edffd46f9de1692688a0709a67e15b8bc72af5263f44badcf7b97004d47,
+preservados e inteiramente decodificados (6 s cada); foto PNG decodificada.
+Prévia não altera o SQLite; cinco novas execuções e cinco reenvios duplicados;
+operador, evidência, planejado, bloqueio/parcial e hashes conferidos.
+Chrome real: cinco vídeos reproduzidos e navegação temporal até o final,
+estado parcial/bloqueado visível e foto carregada sem exceções JavaScript.
+Relatórios e capturas: output/contrato-caminhada-v1/prova-app-66cc813/.
+São exportações reais do app com mídia sintética, não coletas reais de campo.
+Prova limitada à versão 66cc813; versões posteriores requerem nova conferência
+se alterarem o formato ou o exportador.

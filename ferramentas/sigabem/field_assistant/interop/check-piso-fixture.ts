@@ -1,0 +1,13 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import { parsePackage } from './src/lib/tactile/contract';
+import { readResults } from './src/lib/tactile/results';
+const root = new URL('../../output/melhorias-vistoria-20261106/fixtures/', import.meta.url);
+const mission = await parsePackage(new Uint8Array(await readFile(new URL('missao-exemplo.zip',root))));
+const returned = readResults(new Uint8Array(await readFile(new URL('retorno-exemplo.zip',root))));
+const e = returned.results.executions[0]!;
+assert.ok(mission.missions.some(m => m.id === e.mission_id));
+assert.equal(e.answers?.tile_size_cm, '30');
+assert.equal(e.occurrences?.[0]?.photo_ids?.length, 2);
+assert.equal(e.occurrences?.[0]?.seconds, 1.25);
+console.log(JSON.stringify({passed:true,missions:mission.missions.length,returns:1,optional_identity_accepted:true}));

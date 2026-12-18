@@ -1,0 +1,120 @@
+PARTICIONAMENTO SIMPLIFICADO — versão 2
+
+Editar criterios-particionamento.txt (JSON UTF-8), salvar e clicar em Atualizar
+particionamento. O cálculo local usa a revisão atual; se o mapa mudar durante
+sua execução, a gravação é rejeitada. Histórico permite desfazer cada atualização.
+
+REFERÊNCIAS E MÁSCARA DE INTERIORES SÃO COISAS DIFERENTES
+Todos os contornos de edificações continuam excluídos da área externa. Deixar
+um prédio de fora das referências NÃO libera seu interior como região externa.
+Pilotis/passagens cobertas permanecem externos. A máscara depende dos contornos
+cadastrados e não certifica a configuração física do campus.
+Referências principais: edificações nomeadas com área agrupada >= 700 m²,
+mais Galeria de Arte. Cantinas, Catina Amarela, quadra, piscina, campo e prédios
+sem identificação não são referências. Os nomes/limiar/lista são editáveis.
+Biblioteca, IACS, blocos e Instituto de Educação Física são agrupados por nome;
+as edificações originais não são renomeadas ou fundidas.
+
+PRIORIDADE DAS REGIÕES — primeiras regras prevalecem nas sobreposições
+1. Bosque dos Ipês: área fechada pelos segmentos ativos 379, 380, 381, 382,
+   384, 385 e 378. O 383 está removido; o 378 fecha o perímetro existente.
+   O gerador exige um único anel fechado, não inventa linhas nem modifica a
+   rede. Recorta somente partes externas dentro do limite do campus.
+2. Contêineres da PROAES: fecho convexo de PICS/PROAES e Espaço de autorregulação,
+   acrescido de 8 m de entorno. Uma única região, descontados os interiores.
+   Margem é proposta cartográfica editável, não uma demarcação medida em campo.
+3. Estacionamentos: polígonos já desenhados, nomeados pela edificação principal
+   mais próxima. Os dois já nomeados IACS/Galeria conservam essas referências.
+   Sem ampliar os estacionamentos ou inventar áreas ainda não desenhadas.
+4. Ruas: união dos corredores de 2 m para cada lado dos eixos cadastrados como
+   rua (4 m totais), com extremidades arredondadas. Nomes como Rua próxima ao
+   Bloco A, agrupados por referência principal, sem um nome por segmento R.
+   Não muda largura/traçado das ruas de origem, nem comprova segurança para andar.
+5. Bem próximo de prédio principal: menos de 5 m do contorno.
+6. Figueira: bem próximo até 5 m do ponto e próximo até 20 m; só área externa
+   ainda livre após regras anteriores. Os raios não representam o tamanho da copa.
+7. Entre blocos: corredor no fecho convexo do par, separação <= 60 m, soma das
+   distâncias aos contornos <= separação + 12 m; escolher menor soma. Não é
+   uma comprovação de passagem física. Exclui áreas de regras anteriores.
+8. Próximo de prédio principal: área restante a menos de 20 m do contorno.
+9. Restante: Setor norte, sul, leste ou oeste do campus, em relação ao centro
+   geométrico do limite, usando o eixo dominante. NÃO são 4 setores por prédio.
+   Não se usam noroeste, nordeste, sudoeste ou sudeste.
+Áreas com nome próprio (bosque, contêineres, ruas e estacionamentos) não são
+fragmentadas pelas faixas de proximidade. As distinções bem próximo/próximo/
+entre blocos são preservadas nas demais áreas, em vez de fundidas num só nome.
+
+GEOMETRIA E IDENTIDADE
+SIRGAS 2000 / UTM 23S (EPSG:31983). Distância ao contorno, não ao centro do prédio.
+Escolha de referência e setores em grade de 2 m. Limites de campus, interiores,
+ruas, estacionamento, bosque e faixas de 5/20 m recortados antes da classificação.
+Arcos de buffers são aproximações poligonais. Fronteiras entre referências
+podem ter pequenos degraus. Não há simplificação que crie lacunas ou sobreposições.
+A contagem da camada é de regiões semânticas, que podem ter partes separadas;
+polygon_parts do relatório informa esse fato. Um texto é colocado na maior
+parte de cada região. Textos de regiões menores aparecem com mais zoom.
+Mesmo ID pode ter nova geometria: use ID + revisão do mapa + hash dos critérios.
+Atualização substitui somente objetos com generated_by do particionamento,
+conserva objetos manuais sem essa marca, põe regiões obsoletas na lixeira e
+preserva histórico. Modificações manuais em objetos gerados serão recalculadas.
+Associações que ficariam inválidas bloqueiam a operação em vez de serem apagadas.
+
+GNSS E ÁUDIO
+A camada é uma proposta de referência de localização; não implementa áudio ou
+rastreamento. Conservar precisão, horário e origem da medição GNSS. Usar a área
+de incerteza: se cruzar regiões/interiores/limite do campus, não anunciar uma
+região única ou bem próximo como certeza. Ausência de precisão não significa
+raio zero. Adotar descrições mais amplas e histerese para evitar oscilações.
+Norte/sul são referências da grade do mapa, não esquerda/direita da pessoa.
+Uma região não certifica acessibilidade, entrada disponível ou percurso físico.
+
+REVERSÃO
+Histórico → desfazer Atualizar particionamento externo por proximidade.
+Conflitos são verificados; não substituir banco por snapshot antigo.
+Dependências locais: vendor/partition (Shapely, PyProj, NumPy e Certifi).
+Cálculo inteiramente local, sem serviços de mapas externos.
+
+ÁREAS DE ENTRADAS — ampliação dos critérios
+Após Bosque/PROAES e antes de estacionamentos/ruas, reservar regiões externas
+de até entrada_raio_m (padrão 8 m) das entradas explicitamente listadas em
+entradas_referencia. São entradas principais dos Blocos A–H, M, N, O, P,
+entrada secundária do N, BCG, IACS norte/sul e RU refeitórios 1/2. Não se
+confundem entradas de bibliotecas/auditórios/salas internas com o acesso
+principal ao bloco. Não são criadas regiões para cantinas ou outras edificações.
+Entradas com poi_active=false não geram região. Ausência de status não confirma
+abertura; fica registrada nos metadados. Nó explícito de navegação tem
+preferência sobre a posição visual. Sem nó, usa-se a posição do POI cadastrado
+como aproximação, sem inventar ligação física. Distâncias são ao acesso, não
+ao centro do prédio. Nenhum POI é movido, reclassificado ou vinculado.
+Sobreposição entre dois acessos segue a ordem de suas chaves/IDs; relatório
+guarda a área resultante. Regiões especiais anteriores e interiores são
+descontados. Ausência de área externa elegível é registrada no relatório.
+Raio não comprova caminho até a porta e pode incluir espaços externos
+separados por obstáculos; continuam valendo as cautelas de GNSS e navegação.
+
+Exceção explícita: entradas do RU usam 15 m (entrada_raios_por_id), pois os
+POIs cadastrados estão no interior do contorno a aproximadamente 9,54 m e
+8,28 m da área externa. O aumento permite uma área externa de referência,
+sem deslocar POI nem inventar acesso na fachada. Corrigir os pontos reais
+de acesso no futuro pode permitir voltar ao raio padrão de 8 m.
+
+Orla (07/11/2026): linha explícita orla_linha acompanha os limites oeste e norte do campus cadastrado, do extremo oeste ao término norte/leste. Faixas internas de até 5 m (bem próximo) e 5–20 m (próximo), prioritárias sobre as demais referências, sempre excluindo interiores. Não representa uma margem navegável nem garante acesso à água. Linha e raios são editáveis; mudanças no limite exigem revisar a linha. Colméia substitui a antiga identificação bancária e integra as referências adicionais.
+
+08/11/2026: regiões de rua usam somente segmentos rua=true, rua_pavimentada=true e rua_terra!=true. A faixa continua sendo de 2 m de cada lado. Ruas de terra e suas propriedades são preservadas; seu entorno recebe as demais referências do particionamento.
+
+08/11/2026: nomes_regioes_por_id permite corrigir os textos de regiões sem mudar seus IDs ou limites. As faixas Próximo/Bem próximo do Bloco E passam a mencionar o pilotis do Bloco E; entrada, ruas e entre blocos mantêm suas denominações. A correção textual foi aplicada sem regenerar geometrias; o relatório geométrico mantém a revisão original até a próxima atualização.
+
+08/11/2026: proximidade_blocos_pilotis=true generaliza o texto Próximo/Bem próximo do pilotis do Bloco X para todos os blocos, inclusive regiões futuras. Mantém IDs e limites. Não altera nomes das entradas, entre blocos, ruas ou edificações.
+
+08/11/2026: Figueira limitada a 5 m, com categoria única Próximo à figueira; removida a distinção bem próximo. Mantidas as prioridades das demais referências.
+
+08/11/2026: correção gramatical dos nomes aplicada após gerar IDs, preservando os identificadores. Lista output/lista-regioes-particionamento-20261108.txt e .html inclui áreas aproximadas em m² calculadas em EPSG:31983, somando partes e descontando vazios. A lista é um retrato da revisão indicada, não uma medição de campo.
+
+Critérios revisados em 08/11/2026 (pendentes de aplicação pelo botão):
+- IACS: os quatro vazios internos do contorno cadastrado passam a integrar a máscara do edifício para o particionamento. Não modifica a edificação nem cria polígonos internos; preserva seu contorno externo, sem usar envoltória convexa.
+- Faixa bem próximo do IACS: 8 m; demais referências mantêm 5 m.
+- Bosque dos Ipês: margem externa de 5 m ao perímetro dos segmentos; recortada pelo campus, interiores e prioridades anteriores.
+- Pilotis: somente Blocos B, C e D (áreas cobertas cadastradas em contato com esses blocos) e E (confirmação do usuário). Lista explícita editável blocos_com_pilotis; não inferir outros por proximidade. Demais blocos usam Próximo/Bem próximo ao Bloco X.
+- Ao atualizar, uma janela apresenta nomes e áreas aproximadas em m², calculadas em EPSG:31983. Estes critérios substituem as orientações antigas incompatíveis acima.
+
+Pista de Atletismo: desenho aproximado do contorno externo observado no fotomosaico, alinhado visualmente ao campo e às metas da ortofoto municipal na grade XYZ. Polígono inclui o campo central; não é levantamento topográfico. Cadastrado em Edificações como equipamento esportivo externo: não se torna interior de prédio para o particionamento. Referência própria no interior do perímetro, bem próximo 5 m e próximo até 50 m medidos a partir do contorno. Referências mais específicas e entre blocos mantêm prioridade. Configuração editável em referencias_externas_ids e proximo_por_referencia_m. Aplicar pelo botão Atualizar particionamento.

@@ -1,0 +1,35 @@
+Diagnóstico recebido em 07/11/2026
+
+Ambiente informado: Safari do iPhone. Versão iOS ainda não informada.
+Relatório analisado: diagnostico-20d0b3a6-ed50-4aea-a4e5-1db9fc7baa64.json.
+Seis fotos e um vídeo; todas as contagens e tamanhos conferem.
+Foto 3 (774834 bytes, uma parte) e vídeo (24064256 bytes, 20 partes)
+têm hash atual igual à referência.
+Fotos 1, 2, 4, 5, 6 (1114027 a 1166448 bytes, duas partes cada)
+têm hash atual diferente da referência.
+O usuário confirmou que a Foto 1 baixada abre normalmente.
+Isso confirma legibilidade relatada, mas não igualdade byte a byte ao original.
+
+Ensaio independente local: interop/hash-boundaries-check.ts.
+60 combinações passaram usando SHA256 de node:crypto como referência,
+bytes pseudoaleatórios, dez tamanhos (incluindo os sete reportados e
+fronteiras de 1 MiB), três divisões e dois tipos MIME de Blob remontado.
+Ambiente Node; não reproduz o armazenamento Blob nativo do Safari/iPhone.
+Não comprova causa no aparelho; nenhum hash salvo foi reescrito.
+Solicitada Foto 1 baixada para comparação independente com o relatório.
+
+Cores: CSS compilado contém tokens RGB das amostras; regra de botões
+desabilitados aplica grayscale ao conjunto, inclusive amostras descendentes.
+Correção concluída no projeto Lovable; sem publicação.
+Revisão 1d2957dcf7907b6711d4d7ab301d708531a5f653.
+Removido filtro grayscale; seleção desabilitada mantém borda destacada.
+Lovable reportou 168 testes aprovados e compilação automática OK.
+Evidência Chromium: 12 cores corretas, filtros ausentes, disabled nativo,
+edição/consulta com classe dark ligada/desligada (sem paleta dark separada).
+JSON de computedStyle e hashes copiado para app-20261106/docs.
+40 casos IndexedDB/finishMedia/reassembly versus WebCrypto passaram.
+80 comparações Node/WebCrypto passaram no ensaio remoto.
+Tentativa local paralela de build/testes esgotou memória do Windows;
+não é falha de asserção nem reprodução do erro do ZIP no iPhone.
+Reexecução sequencial local (maxWorkers=1): 22 testes / 4 arquivos passaram.
+Build local desta rodada não comprovado; build automático remoto reportado OK.

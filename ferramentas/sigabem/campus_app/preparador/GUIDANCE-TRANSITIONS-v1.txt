@@ -1,0 +1,92 @@
+CONTRATO CONGELADO — 14/11/2026
+
+São dois níveis com adaptação explícita. NÃO igualar registro bruto do Editor
+ao evento de roteiro no App. Nome comum de capacidade: guidance-transitions-v1.
+
+1. EDITOR / PLANO DO EMPACOTADOR
+Contrato NATIVO DEFINITIVO do Editor: source type=orientation_transition,
+contract_version=sigabem.orientation-transition/1, schema_version1,
+name,transition_kind mode_change|logical_junction,from_mode/to_mode,
+anchors:{from,to}; cada anchor segment_id,segment_revision,geometry_sha256,
+segment_sha256,fraction,direction. distance:{value_m,source:map|field|unknown,
+uncertainty_m}; surface,risks,evidence,reference_kind,reference_description,
+review_status draft|in_review|approved|rejected,reviewed_by/at,
+physical_passage_confirmed,connection_review_status pending|confirmed.
+Fração por comprimento acumulado UTM23S desde A.
+segment_sha256 nativo=sha256 canônico de {id,rev,data} do segmento do Editor.
+Dependências e effective_review_status calculadas sem modificar histórico.
+Registro reviewed não basta para criar aresta: conexão física e medidas/marcos
+explicitamente revisados são obrigatórios. Draft/rejected/stale nunca roteáveis.
+
+2. MANIFESTO DO APP (EVENTOS, NÃO SPANS BRUTOS)
+manifest.guidance_transitions = {
+ contract_version:'guidance-transitions-v1',schema_version:1,
+ source_revision:<manifest.source_revision>,source_sha256:<source_info.sha256>,
+ entries:[ENTRY]
+}
+ENTRY campos obrigatórios:
+ id:string,event_type:'leave_tactile'|'resume_tactile'|'before_vehicle_zone',
+ route_id:string, section_id:string, at_instruction_id:string,
+ instruction_id:string (igual at_instruction_id),
+ anchor:{segment_id:string,fraction:number0..1,direction:'forward'|'reverse',
+         segment_revision:integer>=1,segment_sha256:string64hex},
+ from_method,to_method:'tactile_follow'|'metric_guidance',
+ distance:{meters:number>0,method:'map_geometry'|'field_measurement',
+           source:string não vazia,uncertainty_m:number>=0},
+ reference_kind:'operational_point'|'physical_landmark'|'tactile_physical',
+ landmark:string não vazia,surface:string não vazia,
+ vehicle_risk:'unknown'|'present'|'absent',evidence_refs:array não vazia,
+ review_status:'draft'|'reviewed'|'rejected',
+ fact_check_status:'unverified'|'verified',
+ reviewed_by:string|null,reviewed_at:stringISO|null,
+ manual_confirmation_required:true,
+ connection_review_status:'pending'|'confirmed',
+ physical_passage_confirmed:boolean.
+anchor.segment_sha256 NO APP = sha256 canônico do registro snapshot inteiro
+exportado em manifest.segments (inclui id), distinto do hash nativo id/rev/data.
+O adaptador mantém o hash nativo como procedência; nunca compara hashes de
+objetos diferentes como se fossem iguais. Segment revision é transportada em
+manifest.segment_revisions:{id:revision}. Para cada segmento referenciado há
+manifest.segment_provenance[id]={revision,sha256,canonical_json}, em que
+canonical_json é a string JSON canônica Python EXATA de manifest.segments[id].
+App recalcula sha256 UTF8 dessa string E exige igualdade estrutural do objeto
+JSON.parse(canonical_json) ao segmento real. Evita diferença float/int entre
+serializadores, e detecta mudança do registro mesmo se fonte raiz copiada.
+Raiz source_sha256 é a fonte imutável
+do projeto do Empacotador, não o hash dependências do catálogo do Editor.
+
+IDs route/section/instruction e segment devem existir e se corresponder.
+anchor.direction deve coincidir com oriented_path do trajeto. Fração segue
+A→B geométrico (nunca invertida automaticamente quando direction=reverse).
+Evento é apresentado ANTES de executar instruction_id. A confirmação é manual;
+Na versão1, anchor operacional deve ser início da instrução: fraction=0 em
+forward e1 em reverse. Âncora interior exige divisão rastreável no Editor e nova
+revisão; proposta interior não vira saída prematura no início do segmento.
+áudio finalizado nunca confirma reencontro ou avanço. vehicle_risk present exige
+alerta antes da zona, já no texto/áudio revisado da instrução vinculada.
+from/to podem coincidir para marco/risco dentro de orientação métrica.
+
+Exportação operacional somente reviewed+verified, revisão/hash atuais,
+connection confirmed,physical_passage_confirmed=true,marco/superfície conhecidos,
+incerteza explicitamente revisada e instrução/áudio existentes revisados.
+Faltando algo: pendência/draft; não preencher com distância de geometria como
+se fosse medida de campo. Nenhuma junção física, alerta tátil ou acesso é criado.
+MIN_APP_VERSION=0.17.0; required_features inclui guidance-transitions-v1.
+Pacotes anteriores sem extensão mantêm contrato anterior.
+
+Planos/drafts sem bind válido são exportáveis como relatório de revisão separado,
+NÃO como evento operacional de manifesto e NÃO geram grafo ou caminhada.
+Ida e volta exigem eventos e revisão próprios, com giro calculado no sentido.
+
+ESCOPO DE APROVAÇÃO (ADIÇÃO COMPATÍVEL)
+approval_scope='topology_and_route_logic' no Editor significa aprovação editorial
+da conectividade/lógica. review_status=approved NÃO é liberação física. É exposto
+como logic_approved_current separado, com validação dos hashes/revisões/nó atual.
+Esse escopo NUNCA torna um evento operacional, mesmo se outros campos estiverem
+preenchidos; não é exportado como orientação de caminhada.
+Para aprovação integral, o domínio acordado com Editor é ausência de approval_scope
+(legado) ou valor explícito 'physical_guidance'; ambos exigem TODOS os gates físicos,
+métricos e editoriais já descritos. Nenhum outro valor de scope concede permissão.
+Se approval_scope for transportado num evento App, só 'physical_guidance' é valor
+operacional reconhecido, sempre sujeito aos mesmos gates. Editorial/desconhecido/
+tipo inválido/null explícito ficam inertes ou são recusados; não inferir aprovação.

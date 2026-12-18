@@ -1,0 +1,59 @@
+PERFIL DO OPERADOR — extensão aditiva, 08/11/2026
+
+Contrato: CONTRATO-PERFIL-OPERADOR-v1.txt.
+Implementação: tatil/operator_profile.py, missions.py, mission_modes.py,
+walking.py e exibição nas interfaces locais.
+
+execution.operator_profile={email,name?} opcional e imutável.
+Email autodeclarado, não é autenticação. operator_id técnico e destinatário
+da missão preservados; não substituídos por email. Retornos legados continuam
+aceitos, sem inferir perfil da configuração atual ou do destinatário.
+Validação aditiva em tactile1/2/3 e walking1. Captura3 projeta o mesmo perfil
+em cada segmento, sem aceitar perfil alternativo dentro de segment_results.
+Hash de evidência/fingerprint já inclui o objeto: outro perfil com o mesmo ID
+é rejeitado. Sem migração ou alteração retroativa de arquivos/bancos reais.
+
+Apresentação: responsável pela coleta separado do destinatário da missão.
+Parecer ZIP tátil: evidence.operator_profile preservado + resumo collector
+quando há perfil. Relatórios legados não recebem esse campo novo.
+Caminhada: resumo e detalhe expõem collector, e a interface permite baixar
+relatório JSON com evidência original, perfil, análise e revisão.
+Os relatórios de contagem de vídeo avulso não recebem atribuição inferida:
+o mesmo vídeo pode pertencer a execuções diferentes; responsável fica ligado
+ao relatório/parecer da execução, não ao cache de processamento do vídeo.
+
+Validação em bases temporárias: 69 testes Python passaram (legados e novos),
+incluindo email inválido, perfil ausente/nome opcional, preservação exata,
+projeções de sequência, imutabilidade da missão, conflitos de ID/perfil e
+perfil nos pareceres. Chrome real: recebimento, vídeo, eventos, perfil exibido,
+nome com caracteres HTML tratado como texto, relatório disponível e layout
+de celular. Prova: output/contrato-perfil-operador-v1/ui/verification.json.
+
+EMP notificado: missão e API de emissão não mudam; destinatário é técnico.
+Assistente recebeu o contrato para congelar perfil ao iniciar, persistir no
+rascunho e exportar a cópia da execução, nunca ler Configurações no exportador.
+Prova cruzada com novo exportador do Assistente ainda depende da sua entrega.
+Nenhuma publicação remota ou importação de fixtures nos dados operacionais.
+
+Prova cruzada posterior com o exportador real do Assistente:
+27 ZIPs de field_assistant/profile-proof aprovados independentemente em bancos
+temporários: 12 capturas tactile3 -> 24 projeções; 15 execuções walking1.
+Variantes absent/email/email-name preservadas exatamente, operator_id e missões
+originais inalterados, mídia original6s preservada byte a byte, prévia sem
+mutação, recepção e reenvio idempotentes, perfis corretos nos pareceres táteis
+exportados e nos relatórios de Caminhada. Relatório com hashes:
+output/contrato-perfil-operador-v1/prova-app/receiver-independent.json.
+Script reproduzível: video_tatil/tools/verify_profile_app.py.
+
+Levantamento legado schema1: validação compartilhada adicionada ao fieldwork.py;
+payload e source_metadata já preservavam campos aditivos. Interface de resultados
+e revisão em web/fieldwork.js distingue coletor do destinatário. Nenhuma migração.
+19 testes fieldwork passaram, incluindo observações/fotos nas três variantes,
+perfis inválidos, conflitos, duplicação e preservação das missões.
+Amostra real do app result-legacy-email-name.zip: 1 observação, 0 fotos, perfil
+coletora@example.org / Coletora Sintética, operator_id op1, recepção e duplicação
+aprovadas em snapshot sintético temporário. Relatório:
+output/contrato-perfil-operador-v1/prova-app/legacy-receiver-independent.json.
+Não confundir esta prova real de observação schema1 com testes locais de fotos
+schema1 ou de tactile1/2, para os quais não houve ZIP real novo do Assistente.
+Nenhum serviço do Mapa operacional foi reiniciado neste ensaio legado.

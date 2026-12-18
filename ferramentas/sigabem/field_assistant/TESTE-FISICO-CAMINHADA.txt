@@ -1,0 +1,14 @@
+Roteiro de teste Caminhada no Safari/iPhone — depois da publicação
+
+1. Publique a versão concluída no Lovable. Abra o Assistente com internet, recarregue e anote a versão exibida. Não apague os dados locais ou as vistorias anteriores.
+2. No EMPACOTADOR, prepare duas missões curtas conhecidas: Caminho acessível em circuito e Circulação geral entre pontos distintos. Indique início/fim, operador e um ou dois pontos de passagem. Linha sugerida é opcional. Baixe o ZIP e transfira ao aparelho.
+3. Importe o ZIP no Assistente e confira título, operador, submodo e mapa. Com aplicativo/missão carregados no aparelho, teste sem internet.
+4. Confira o ponto inicial no mapa e confirme manualmente que está no local. GPS/sensores indisponíveis não devem impedir a gravação. Mostre o piso adiante e as bordas do caminho.
+5. Inicie explicitamente a filmagem. Ao chegar a uma passagem, confirme pelo controle correspondente. O GPS não deve confirmar ou saltar pontos sozinho.
+6. Registre uma ocorrência e, se possível, uma foto durante a filmagem. A ausência/falha da foto não deve impedir continuar. Também teste anexar uma foto depois.
+7. Em um ensaio separado, marque um ponto bloqueado, siga um desvio e encerre antes de completar todos os objetivos. O resultado deve ser parcial, sem inventar visita ao ponto omitido. Não se exponha a obstáculos para concluir o teste.
+8. Encerre, informe a chegada de forma verdadeira e aceite o vídeo. Se voltou ao mesmo local físico, essa declaração não deve corrigir automaticamente o GPS. Refazer precisa conservar a coleta anterior e criar nova execução.
+9. Prepare/baixe o ZIP offline. Transfira ao PISO TÁTIL, confira a prévia, importe e abra vídeo, ocorrências e percurso planejado/observado. Reimportar o mesmo ZIP não deve duplicar resultados. Importação não altera automaticamente o Mapa nem certifica acessibilidade.
+10. Se houver erro, anote versão do app/iOS, modo, etapa e mensagem. Preserve originais e diagnóstico. Não limpe o Safari para tentar corrigir.
+
+Os ensaios automatizados usam mídia sintética e não substituem câmera, permissões, armazenamento, compartilhamento e reabertura offline no iPhone real.

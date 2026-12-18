@@ -1,0 +1,80 @@
+REORGANIZAÇÃO DO EMPACOTADOR — 15/11/2026
+
+Escopo autorizado: reorganizar o Empacotador; preservar dados e versões;
+missões ficam para outro chat; não publicar.
+
+1. PROJETO, PREPARAÇÃO E VERSÃO
+Projeto é o agrupador permanente de uma localidade. Gragoatá - UFF reúne as
+20preparações existentes. Seu nome/local ficam no registro separado
+dados/empacotador/preparation-workspace.json, sem alterar a identificação de
+apresentação do mapa no pacote. Preparações continuam nos arquivos originais
+projects/<id>.json; o seletor principal mostra somente as ativas.17legados foram
+guardados no histórico por metadado, sem mover/apagar/regravar arquivos.
+As3preparações estruturadas têm versões-base preservadas e disponíveis para reúso.
+Todos20arquivos originais foram comparados porSHA256 e permanecem idênticos.
+
+Versões de preparação são snapshots imutáveis em preparation-versions/<sha>.json.
+Componentes de fonte, seleção, trajetos, trechos, roteiros, regras, voz e gravações
+possuem conteúdos identificados porhash. Guardar versão não gera/publica pacote.
+Reutilização verifica snapshot/hash; uma cópia recebe ID e package_id distintos,
+preserva o original e exige nova revisão de liberação. Aprovações intermediárias
+só continuam atuais quando suas impressões digitais permanecem válidas.
+Arquivos de áudio e ZIPs já gerados não são movidos ou substituídos.
+
+2. NAVEGAÇÃO
+00Projeto;01Tipo de pacote;02Ponto de partida;03Fontes e apresentação;
+04Localidades e acessos;05Trajetos e alternativas;06Trechos e reúso;
+07Roteiros;08Áudios;09Revisão e geração do pacote;10Envio ao repositório.
+As etapas têm explicação objetiva e ajuda acionável porclique/teclado, subitens
+para revisões detalhadas e ações de conclusão com revisões explícitas.
+Mobilidade reduzida e Caminhos ficam visíveis como próximas fases, desabilitados.
+Fotos georreferenciadas para o app continuam reservadas; capas já funcionam.
+Fonte, capas e descrições ficam na03. Localidades/textos na04. Interconexão,
+trajetos, alternativas e orientação na05. Trechos/exceções/reúso na06. Regras
+editoriais e roteiros na07. Configurações de voz/escuta na08.
+Missões e Caminhada saíram do menu. Seus dados/APIs/módulos não foram removidos,
+migrados nem alterados nesta tarefa; a continuidade pertence ao outro chat.
+
+3. CRIAÇÃO E REÚSO
+Ponto de partida oferece padrões recomendados, perfil salvo, cópia de preparação
+e cópia de versão anterior. A etapa03 permite escolher uma fonte arquivada, com
+deduplicação de opções por fonte. Preparações com trajetos pedem nova cópia para
+trocar o mapa. Campos personalizados do pacote continuam preservados na importação.
+Perfis materializam configurações efetivas (inclusive defaults) de redação,
+orientação, alternativas, voz/pronúncias e preferências de partição.
+
+Comparação de componentes distingue mesma fonte, compatível após comparação,
+parcial, incompatível e verificação pendente. Seleção compara IDs e lista ausentes;
+parcial exige confirmação explícita. Trajetos comparam segmentos/POIs/acessos;
+trechos/roteiros conferem também contexto nativo. Alterações desconhecidas exigem
+regeneração. Não associa localidades pornome/proximidade. Regras e voz podem ser
+reutilizadas separadamente dos conteúdos ligados à fonte. Áudios só são copiados
+para associações atuais com especificação exata e arquivoSHA256 conferido.
+Substituições com trajetos existentes exigem uma cópia; não apagam dados em silêncio.
+Versões automáticas são guardadas antes de salvar alterações, importar outra fonte,
+reutilizar componentes ou gerar novos roteiros. Uma versão também registra a
+preparação associada ao pacote gerado localmente. Não há publicação automática.
+
+4. REGRAS E LISTAS
+Inventário explícito de alternativas, rede, acessos compartilhados, orientação,
+limites/reúso, decisões próximas, continuidade, frases e gravações. Exigências
+estruturais dos contratos aparecem explicadas; não podem ser desligadas como
+preferências. Regras editoriais adicionais podem ser incluídas/editadas/desativadas
+ou removidas desta versão, porformulário, com condição, alvo, texto e prioridade.
+Não executam código e só afetam novas gerações; condições por trecho/segmento
+examinam os segmentos correspondentes. Revisões dependentes ficam desatualizadas.
+Trajetos/descrições e áudios têm busca/paginação25itens; textos têm busca; histórico
+e versões têm busca e ficam recolhidos. Pares mantêm filtros separados, inicialmente
+vazios, restritos à seleção, com Todas explícita. Acessos compartilhados não bloqueiam.
+
+5. VERIFICAÇÃO
+Testes de biblioteca/API cobrem imutabilidade, arquivo legado intacto, cópia,
+perfis, comparação entre fontes, ausência deIDs, regras e gravações corrompidas.
+Suíte principal:162testes aprovados. QA de interface isolada percorreu criação de
+versão/perfil/cópia, compatibilidade, configuração, regras adicionais e preparação
+rápida com fonte salva até geração/aprovação dos roteiros.0errosJavaScript.
+Áudios sintéticos pertencem somente às fixtures isoladas, não ao acervo real.
+Evidências: dados/empacotador/qa/workspace-reorganization-browser.json,
+workspace-activation.json, workspace-before-project-hashes.json e workspace-live-report.json.
+Serviço local ativado após verificar ausência de jobs em execução.
+Nada publicado; nenhum app/Lovable ou fonte do Editor foi alterado nesta tarefa.

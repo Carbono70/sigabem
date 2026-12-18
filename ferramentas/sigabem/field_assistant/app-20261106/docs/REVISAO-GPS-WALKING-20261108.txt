@@ -1,0 +1,31 @@
+Complemento da revisão Walking — posição atual, somente prévia
+
+WalkingPanel passa SensorSession.gpsLast para WalkingMap, inclusive Localizar
+antes da gravação. live-position.ts valida coordenadas/precisão finitas, limites
+WGS84 e idade real do fix (0..15000ms); inválido/futuro/expirado não é mostrado.
+Polling visual de 1s retira fix expirado mesmo sem novo callback de sensor.
+Não cria amostra, relógio de mídia, passagem ou confirmação automática.
+
+WalkingViewport usa camada live separada de planned e observed: marcador atual
+e no máximo um círculo de precisão real. Histórico continua com linhas/pontos
+e sem círculos por amostra; dados brutos/ZIP/snapshots permanecem intactos.
+Quando congelada, a tela não afirma posição ao vivo. Não atribui fechamento GPS.
+Centralizar e enquadramento inicial priorizam start/end/waypoints/linha da missão;
+contexto campus só é fallback quando não há coordenadas da missão.
+
+Arquivos: src/lib/walking/live-position.ts, src/components/walking/WalkingMap.tsx,
+WalkingViewport.tsx, WalkingPanel.tsx; src/test/walking-live-position.test.ts;
+tests/integration-walking/gps-mobile.py; src/lib/walking/AGENTS.md, roadmap.md.
+
+310 testes passaram (46 arquivos), incluindo canônicos Walking e legados táteis.
+Build automático OK 2026-11-08T09:45:26Z. Browser Chromium móvel 390x844 nos
+dois submodos: fix mock GeolocationPosition fornecido antes de start, accuracy
+8m visível, marcador/círculo renderizado, início não confirmado, nenhuma tomada.
+Após callback timestamp -16000ms: posição ausente, zero círculos; confirmação
+continua manual. Centralizar acionado; screenshots em
+docs/testes/walking-gps-20261108/ (pre-start/expired + report.json).
+
+Prévia estável e downloads originais da revisão anterior mantidos. Fixtures e
+ZIPs EMP não regenerados. Recepção Python externa, Safari/iPhone físico e
+compartilhamento nativo físico continuam pendentes. Não publicado; sem backend,
+SQL ou alterações de evidências reais.

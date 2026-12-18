@@ -1,0 +1,20 @@
+Execuções por data e exclusão individual — 07/11/2026
+Revisão Lovable: 403ce731a6ae6068769cf035309aaf1f30078dc5.
+Implementado somente na prévia. Nenhum dado real apagado; não publicado.
+
+Lista: data/hora de criação local, segundos, segmento e estado.
+Mais recentes primeiro; datas inválidas com mensagem explícita.
+IDs, hashes e nomes de arquivos de intercâmbio preservados.
+Lixeira por execução e confirmação com data/segmento e efeito local.
+Cancelar não altera dados. Apagar remove execução, mídias e partes,
+ZIP preparado e histórico de transporte numa transação atômica.
+Missões/pacotes/preferências e outras execuções são preservados.
+Referências supersedes_id nas outras execuções não são reescritas.
+Escritas atrasadas para execução excluída são recusadas; exclusão repetida
+é segura. Partes abandonadas ou extras da mídia também são removidas.
+Arquivos já baixados no aparelho e dados incorporados ao mapa não são apagados.
+
+Lovable reportou 185 testes, compilação automática e browser sintético OK.
+Browser em America/Sao_Paulo: datas, ordem, cancelar, cascata, isolamento,
+retomada e recusa de transporte atrasado. Safari físico não ensaiado.
+Verificação local: 22 testes / 4 arquivos passaram com maxWorkers=1.

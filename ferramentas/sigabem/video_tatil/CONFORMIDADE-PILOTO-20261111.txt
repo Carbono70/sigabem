@@ -1,0 +1,15 @@
+AVALIAÇÃO DE CONFORMIDADE — PILOTO LOCAL — 11/11/2026
+
+Escopo: continuidade funcional do direcionamento, configurações de junção/alerta e interferências visíveis. Referência: ABNT NBR 16537:2024. Motor: nbr16537-2024-pilot-v1. Sem chamadas de IA, consumo de tokens ou conexão externa. A cópia local da norma abre pelo botão Consultar norma e figuras.
+
+Acesse a mesa da missão e clique em Conformidade. O painel lateral permite mostrar pendências ou todos os requisitos. Selecione um item para ver: norma/item, justificativa, intervalo de vídeo, quadros, candidatos detectados, observações humanas, medidas e confirmações necessárias. O vídeo e o mapa permanecem acessíveis.
+
+Confirme aplicabilidade, cobertura da observação e quadro representativo. Para continuidade, informe contexto e existência de continuidade funcional. Para junção, diferencie duas/três/quatro faixas ou simples divisão cadastral. A largura direcional NÃO é presumida pelo tamanho da placa. Para interferências, explique o efeito observado, sem reprovar uma tampa apenas por existir.
+
+Ângulo normativo = 180° − módulo da mudança de direção. As medidas do mapa não são usadas como observações. Incerteza atravessando os limites de 90°/150° exige conferência. Nas curvas codificadas: área de alerta correspondente ao dobro da largura direcional; encontros de três/quatro faixas: triplo, limitado a 90 cm, com arranjo/orientação conferidos na figura. A compatibilidade dimensional usa incerteza declarada de medição; não introduz tolerância normativa. A conclusão depende também da confirmação humana do arranjo e medidas.
+
+Resultados: Não avaliado; Indício de não conformidade; Conforme no item avaliado; Não conforme no item avaliado; Não aplicável (justificado). Não há aprovação global do percurso. Ausência de detecção não confirma conformidade. Requisitos que não pertencem ao piloto aparecem explicitamente fora de escopo: LRV, atrito, altura de relevos, faixas laterais/afastamentos e situações específicas de escadas/rampas/travessias/equipamentos.
+
+Persistência: as observações acompanham a execução e participam de desfazer/refazer. Cada registro guarda a versão das regras e uma assinatura das evidências. Ao mudar evidências relevantes, a conclusão fica obsoleta e é reaberta; os fatos anteriores continuam disponíveis para revisão. A exportação JSON da mesa inclui todos os resultados, critérios, evidências e pendências. Nenhum resultado é escrito automaticamente no mapa canônico.
+
+O piloto do circuito P usa as evidências existentes; não cria confirmações fictícias nem reinicia as marcações humanas.

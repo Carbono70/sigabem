@@ -1,0 +1,32 @@
+SigaBem homologação local — 0.24.0 — 1 de dezembro de 2026
+
+Correção da preparação e do teste dos roteiros
+
+O mapa de 28/11 já continha a preparação de saída do Bloco A, mas ela era
+ocultada porque o texto agregado ainda não possuía uma associação operacional
+aprovada. As transições em rascunho também bloqueavam o ensaio da interface.
+
+Agora, mapas explicitamente textuais e marcados para teste, com o mesmo aceite
+em cada rota, permitem simular os trechos. A preparação em revisão aparece
+identificada como tal. Os botões simulam chegadas; não liberam caminhada.
+
+Não há alteração no ZIP, nas aprovações do mapa ou nos vínculos operacionais.
+As transições em rascunho continuam inativas. Transições rejeitadas, estrutura
+inválida, acessos desabilitados e substituição de sessão continuam bloqueados.
+Textos conflitantes ou com versões ambíguas não são escolhidos automaticamente.
+As regras dos mapas com gravações permanecem iguais.
+
+Apresentação
+
+“Este trajeto está dividido em 7 trechos.”
+Distâncias sem casas decimais ou nomes internos de métodos: múltiplos de 5 m
+a partir de 10 m; metros inteiros abaixo de 10 m. O cálculo das rotas conserva
+os números originais. O resumo não é repetido quando já integra a preparação.
+
+Teste reproduzível, somente leitura do arquivo privado:
+node scripts/qa-text-rehearsal.cjs CAMINHO_DO_ZIP
+Resultado: qa/text-rehearsal-real.json.
+
+Continuam pendentes as preparações ausentes de outras origens e as instruções
+marcadas como indisponíveis no ZIP. O ensaio não inventa esses textos nem
+declara conferidos os fatos de campo. Nenhuma geração de áudio foi executada.

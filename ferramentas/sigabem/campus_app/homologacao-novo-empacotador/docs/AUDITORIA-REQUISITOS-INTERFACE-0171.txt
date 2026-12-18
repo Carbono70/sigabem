@@ -1,0 +1,60 @@
+AUDITORIA DE CÓDIGO ATUAL — HOMOLOGAÇÃO
+Commit remoto conferido: 773e4c9ee3d9b500b4c51ef89266ede8784b59d4.
+Fonte lida diretamente do projeto 93aa528a-84cf-4339-b361-1bda95fdab68.
+Snapshot dos nove arquivos: qa/ui-requirements-source-audit.json.
+Sem alteração de código, novo deploy, pacote ou áudio nesta auditoria.
+
+L1.1 Acesso único: IMPLEMENTADO. locality-points.tsx resolvedAccess/PlaceField
+filtram enabled, derivam opção única e só mostram select se houver mais de uma.
+QA publicado anterior: qa/homologation-presentation.json, A/M únicos e IACS duplo.
+L1.2 Funcionamento ausente: IMPLEMENTADO. Mesma tela só renderiza descrição e
+conditions declaradas; locality-journey.tsx idem. Nenhuma mensagem genérica de
+funcionamento ausente nos arquivos atuais. QA anterior inventariou ausências.
+L1.3 Nome longo (usual) sem repetição: IMPLEMENTADO. package/localities.ts
+localityLabel (linha166) usa descriptive_name e fallback catálogo pelo id.
+QA anterior: Instituto de Biologia (Bloco M); testes dedup relatados:25.
+L1.4 Prioridade ausente: IMPLEMENTADO. locality-points.tsx só acrescenta prioridade
+quando diferente de unknown; locality-journey.tsx não inventa prioridade.
+L1.5 Separadores corrompidos: IMPLEMENTADO. route-presentation.ts linha2 substitui
+somente os dois padrões conhecidos; nenhuma decodificação geral do pacote.
+L1.6 Distância global: IMPLEMENTADO. navigation.ts distanceLabel linha260,
+ramo estimado com <10 e Math.round(distance_m/10)*10. Valores de origem intactos.
+QA anterior comparou237,8 armazenados com240m exibidos.
+
+L2.1 Cabeçalho curto/trecho ativo/CTA: IMPLEMENTADO. percurso.tsx usa
+journeyEndpointLabel; localities.ts linha185 prefere short_name/name.
+arrival-action fica fora da região rolável, com nome acessível completo.
+QA de layout: qa/percurso-badge-layout.json no9e4f669, predecessor do773e4c9.
+L2.2 Ouvir descrição novamente: IMPLEMENTADO. percurso.tsx resolve primeiro
+navigationText journey_overview, depois fallback overview_audio_id; usa clips.
+QA histórico com MP3 real em qa/percurso-compact.json e fixture de playlists
+atual em qa/playlists-browser.json. NÃO equivale a QA completo do novo ZIP150MB.
+L2.3 Contagem real: IMPLEMENTADO. preparação e percurso chamam
+routeSectionCountLabel(r.section_ids.length,groups.length). QA anterior contou3.
+L2.4 Toggle único: IMPLEMENTADO. percurso.tsx alterna trecho/detalhado por
+setReadingMode, que mantém consult/confirmed. Qualquer troca chama stop.
+QA anterior validou roundtrip de posição interna e reload/offline.
+L2.5 Pausa >60s reais: IMPLEMENTADO. imported-audio.ts canPauseRecording exige
+finito >60; createLogicalAudioPlayer mede Blobs e soma todas ocorrências;
+use-navigation-audio.ts usa esse player; percurso condiciona também a playing.
+QA atual local e hospedado: longa66,87348s, curta4,876191s, cancelamento sem avanço.
+L2.6 Nomes longos consumidos: IMPLEMENTADO no consumidor localityLabel,
+incluindo fallback do catálogo pelo mesmo id. Validação do ZIP1.1.0 passou,
+1983 físicos e3180 playlists. Conferência visual de TODAS as12 localidades do
+novo pacote e execução completa desse pacote em UI local NÃO realizadas aqui.
+
+Avisos: textos de condições físicas declaradas permanecem na apresentação;
+GuidanceTransitionNotice/transitionWindow continuam bloqueando confirmação
+quando exigida; chegada interna não é presumida. Narrativas importadas não foram
+reescritas. O consumidor não corrige áudio ou inventa revisão do produtor.
+
+EVIDÊNCIA/LIMITAÇÕES
+Código atual confirma presença dos12 comportamentos acima. Não foi identificada
+lacuna de código nesses requisitos durante esta leitura; isso não invalida relato
+do usuário sobre resultado diferente no celular/pacote. Recibos visuais anteriores
+usam mapa1.0.0; fixture22KB hospedada usa dados técnicos fictícios e clipes reais.
+NovoZIP1.1.0 foi parseado e revalidado localmente, mas não importado por este agente
+no host externo nem testado integralmente em UI local. Fonte local frontend é
+referência histórica e não uma cópia executável completa do remoto isolado.
+Teste físico de iPhone, escuta editorial e orientação em caminhada continuam
+pendentes. Rotas seguem zero eligible. Produção0.11 não foi modificada.

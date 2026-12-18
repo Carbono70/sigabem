@@ -1,0 +1,33 @@
+COMPATIBILIDADE COM RETORNOS REAIS — 07/11/2026
+
+Formato gragoata-field/schema_version 2, módulo tactile 2 preservado.
+
+1. Vídeos WebM do MediaRecorder/WebKit podem omitir Duration no cabeçalho.
+   A sondagem usa timestamps dos pacotes via FFmpeg em stream copy/null, com limites
+   de tempo e duração. Não converte a mídia original e não inventa FPS a partir de tbr.
+   duration_source registra container ou packet_timestamps na análise.
+
+2. supersedes_id continua sendo a identidade da execução anterior. Se não recebida,
+   o novo retorno é aceito com aviso ao coordenador. Quando a anterior chega, recebe
+   superseded_by e fica impedida de integrar ao Mapa. O aviso pendente é retirado.
+   Ciclos, bifurcações e relações entre projetos/missões/segmentos distintos são rejeitados.
+   Nenhum predecessor fictício é criado; evidências, IDs e hashes são preservados.
+
+3. Arquivos de campo lista por padrão <raiz do projeto>/medidas-campo. Leitura direta
+   de ZIPs com prévia, recebimento explícito, erros independentes e deduplicação.
+   Vídeos avulsos também podem ser selecionados. O seletor/arraste da análise aceita ZIP
+   e encaminha ao fluxo de resultados, conservando fotos, condições e sensores.
+   A pasta original não é modificada. A análise continua exigindo dimensão confirmada.
+
+4. directional_colour e alert_colour são apresentados como Cor dos direcionais e
+   Cor dos alertas. Isso não vincula automaticamente cor e classificação do piso.
+
+VERIFICAÇÃO
+39 testes Python: contratos existentes, pasta local, correções fora de ordem, prevenção
+de ciclos/bifurcações e vídeo WebM sintético sem duração com extração de quadros.
+Chrome: pasta padrão, cópias, ZIP inválido independente, recebimento/deduplicação,
+abertura da execução pela análise, ZIP no seletor, vídeo local e layout móvel.
+Dez vídeos reais tiveram duração identificada (8,724–50,959 s); teste completo do
+segmento 428 extraiu 29 quadros e concluiu a análise em cerca de 31 segundos.
+A contagem automática do teste não foi conferida manualmente.
+Artefatos: output/compatibilidade-campo-20261107.

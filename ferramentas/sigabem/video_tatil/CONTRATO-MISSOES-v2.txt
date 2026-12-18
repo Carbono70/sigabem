@@ -1,0 +1,216 @@
+VISTORIA TÁTIL — CONTRATO DE INTERCÂMBIO v2 / módulo tactile v1
+Data: 04/11/2026. Implementação inicial local, para adaptação do Assistente de Campo no chat dele.
+
+ATUALIZAÇÃO 05/11/2026: o módulo local emite agora module_version=2.
+Este arquivo preserva a referência do perfil anterior. Para novos pacotes, ler também
+CONTRATO-TATIL-MODULO-2.txt, que prevalece nas diferenças, e REPOSITORIO-MISSOES-v1.txt.
+Exemplos novos: output/contrato-missoes-v2-modulo2/; exemplos anteriores permanecem preservados.
+
+1. RESPONSABILIDADES E NOMES
+
+Coordenador: prepara missões, confere evidências, registra parecer e autoriza integração.
+Agente de campo: executa a missão pelo Assistente de Campo.
+Vistoria Tátil: módulo local especializado, interface separada do Mapa.
+Intercâmbio de Missões: envelope comum e verificação de integridade, implementados em mission_exchange.
+Mapa de Acessibilidade: autoridade dos segmentos, geometria e histórico de alterações.
+
+Fluxo:
+Mapa --GeoJSON com IDs/revisões--> Vistoria Tátil --ZIP de missão--> Assistente de Campo
+Mapa <--operação com histórico-- Coordenador <--revisão/processamento-- ZIP de resultados
+
+Não há envio automático, nuvem, chamadas de IA ou consumo de tokens no uso do módulo.
+Um ZIP baixado significa EMISSÃO, não entrega ou execução. O transporte é livre.
+O Assistente publicado ainda usa o contrato legado v1 de validação/fotos; precisa ser adaptado para v2.
+O importador legado do Mapa permanece responsável pelos pacotes antigos.
+
+2. ENVELOPE ZIP COMUM
+
+manifest.json (UTF-8):
+{
+  "format": "gragoata-field", "schema_version": 2,
+  "module_id": "tactile", "module_version": 1,
+  "project_id": "ID do projeto do Mapa", "package_id": "UUID estável do pacote",
+  "kind": "missions", "created_at": "2026-11-04T12:00:00-03:00",
+  "checksums": {"missions.json": "SHA-256 hexadecimal de 64 caracteres", "map.geojson": "..."}
+}
+
+kind pode ser missions, results ou review. O manifesto não lista o próprio hash.
+checksums deve listar EXATAMENTE todos os outros arquivos. Calcular SHA-256 sobre os bytes enviados,
+não sobre JSON reformatado. O ZIP pode usar STORE ou DEFLATE. Fotos e vídeos já comprimidos: preferir STORE.
+Nomes relativos POSIX, sem ../, barras invertidas, caminhos absolutos, links, criptografia ou duplicatas.
+Limites atuais: ZIP 200 MiB; descompactado 256 MiB; até 4.000 arquivos além do manifesto.
+Dividir remessas por execução/segmento quando necessário. Não recomprimir o vídeo para caber sem avisar o agente.
+O protocolo ainda não suporta fragmentação de um único vídeo entre vários ZIPs.
+IDs são opacos, de 1 a 180 caracteres ASCII: letras, números, _, -, ., :. Preferir UUID.
+Exceção: IDs de feições/segmentos vindos do Mapa podem conter namespaces com / e outros caracteres.
+Preservá-los literalmente como chaves opacas de até 512 caracteres; nunca usá-los como caminhos de arquivo.
+Datas ISO 8601 com fuso. Números finitos; JSON sem chaves duplicadas.
+Hashes verificam integridade; não autenticam a identidade do agente. Este protótipo não possui assinatura digital.
+
+3. PACOTE DE MISSÕES
+
+Arquivos: manifest.json, missions.json (array), map.geojson (FeatureCollection WGS84).
+O emissor atual gera uma missão por ZIP, com 1 a 100 segmentos. Não recriar IDs no celular.
+missão contém id, project_id, base_id, map_revision, revision, status=issued, package_id, issued_at,
+created_at, updated_at, title, campaign, operator={id,name}, instructions, tile_cm (número ou null),
+segments, contexts, checks, profile_version e profile.
+
+Cada segmento: id, rev, number (rótulo), geometry=LineString longitude/latitude EPSG:4326 e attributes.
+number não é chave: usar id. rev precisa retornar sem alteração.
+contexts[segment_id]: start_description, end_description, context, direction=A-B ou B-A.
+A é a primeira coordenada da geometria e B é a última, inclusive quando a coleta segue B-A.
+tile_cm é dimensão conhecida da placa, não pressuposto universal de 25 cm. null requer confirmação.
+Uma missão emitida é imutável. Para mudar, gerar outra missão e outro ID, preservando a anterior.
+
+profile.checks informa rótulos, instruções e, quando aplicável, cláusula da norma.
+profile.required_media: start_photo, end_photo, video. Falta de mídia gera pendência explícita no recebimento.
+profile.answers contém as opções para campos conhecidos. profile.measurements informa unidades.
+map.geojson contém contexto vetorial para localizar o segmento offline; não depende de mosaicos online.
+O aplicativo de campo deve destacar o segmento e o sentido e permitir comparação visual com os marcos.
+GPS ajuda na localização, mas não deve confirmar automaticamente o segmento, especialmente com baixa precisão.
+
+4. FLUXO SOLICITADO AO ASSISTENTE DE CAMPO
+
+1) Importar e validar o ZIP; armazenar missão e mapa offline; mostrar agente, título e segmentos.
+2) Localizar o segmento, confirmar A/B e sentido; confirmar contexto; fotografar início.
+3) Filmar em avanço contínuo; orientar enquadramento e ritmo quando os sensores permitirem.
+   Confirmar largura/dimensão/material; não classificar tipo pela cor. Direcional, alerta e indeterminado.
+4) Fotografar final; registrar medidas e ocorrências; confirmar cobertura completa, parcial ou desconhecida.
+5) Validar completude e tamanho do pacote, permitir revisão e gerar ZIP de resultados.
+
+Usabilidade: linguagem curta, etapas visíveis, progresso por segmento, salvar localmente após cada etapa.
+Não apagar a evidência ao exportar. Alertar sobre saída com coleta não salva ou vídeo ainda sendo importado.
+Sensores são opcionais: registrar indisponibilidade/permissão negada. Nunca inventar GPS ou orientação.
+Permitir anexar o vídeo original da câmera do telefone; captura e sensores sincronizados são melhoria separada.
+Safari/iOS, armazenamento offline, arquivos grandes e sensores precisam de testes no aparelho real no chat de campo.
+Não atribuir aprovação ABNT ao agente ou à mera qualidade da filmagem.
+
+5. PACOTE DE RESULTADOS
+
+Arquivos: manifest.json (kind=results), results.json={"executions":[...]}, media/* e sensors/* opcionais.
+De 1 a 500 execuções por remessa. Uma execução corresponde a UM segmento em UMA missão e sentido.
+Estrutura obrigatória da execução:
+  id, mission_id, mission_revision, segment_id, segment_rev, operator_id,
+  captured_at, coverage (full|partial|unknown), direction (igual à missão).
+Campos opcionais:
+  answers={}, measurements={}, counts=null, note="", media=[], occurrences=[], sensors_file=null,
+  supersedes_id (ID de execução já recebida que esta coleta substitui).
+
+Não alterar uma execução já enviada. Nova coleta/correção de evidência = novo id e supersedes_id.
+Mesmo ID e mesma evidência são reconhecidos como duplicata; mesmo ID com conteúdo diferente é rejeitado.
+Uma coleta substituída fica preservada, mas não pode ser aprovada/integrada novamente.
+Uma execução já integrada não é retirada do Mapa por receber uma nova coleta: há nova revisão explícita.
+Correções em segmento já alterado exigem missão baseada na revisão atual do Mapa.
+Para corrigir apenas a interpretação do coordenador antes da integração, reabrir a revisão local.
+
+answers: objeto com chaves e valores de texto. Opções conhecidas:
+  installation: plates | individual_reliefs | unknown
+  tactile: full | partial | no | unknown
+  condition: good | regular | bad | blocked | unknown
+  wetness: dry | damp | wet | unknown
+  obstacles: yes | no | unknown
+  obstacle_context: circulation | permanence | unknown
+Outros contextos, limpeza, juntas, cor, fluxo de pessoas etc. podem ser enviados como campos textuais,
+mas só os critérios descritos na seção 6 possuem avaliação automática nesta versão.
+
+measurements: {nome:{value:número, uncertainty:número não negativo, unit:unidade, method:método}}.
+Valores/incs. entre 0 e 100.000. Unidades: cm, mm, m, points, percent, degrees, people/m/min.
+Medições usadas: directional_width (cm), obstacle_distance (cm), lrv_difference (points).
+Comprimentos: method=tape|ruler|caliper|instrument. LRV: instrument|laboratory.
+Outros métodos são preservados, mas ficam inconclusivos nas regras automáticas.
+Não usar uncertainty=0 apenas por desconhecer a precisão. Sem medição confiável, omitir o item.
+
+counts: null ou exatamente {"direcional":179,"alerta":8,"indeterminado":0}.
+Contagens inteiras >=0 e <=1.000.000 por tipo. Estes números são apenas exemplo.
+Contagem declarada pelo agente, contagem automática e contagem conferida ficam separadas.
+Nunca somar automaticamente contagens de vídeos que podem se sobrepor.
+
+media: array com {id,kind,file}; kinds=video|start_photo|end_photo|detail_photo.
+file: caminho exato no ZIP, começando por media/. IDs únicos dentro da execução.
+Fotos: JPEG, PNG ou WebP, até 32 MiB e 36 MP, extensão compatível com conteúdo.
+Vídeos: MOV, MP4, M4V, WebM, MKV ou AVI. Reprodução no navegador depende do codec;
+o processamento local usa o decodificador existente. Vídeo ilegível causa erro na análise, não contagem zero.
+Campos adicionais úteis: captured_at, duration_s, width, height, fps, codec, rotation_deg.
+gps opcional: {latitude,longitude,accuracy_m}; WGS84, graus e metros; null/ausente se indisponível.
+Os parâmetros adicionais declarados não substituem a inspeção do arquivo pelo processador de vídeo.
+
+occurrences: até 1.000 itens {description, media_id?, seconds?, first_block?, last_block?}.
+Índices inteiros >=0; recomendar 1 para primeira placa visível, com referência ao início e ao sentido da coleta.
+0 somente para ocorrência anterior à primeira placa. last_block >= first_block.
+seconds relativo à mídia indicada; se desconhecido, omitir. Descrever tampas, ralos, juntas, limpeza etc.
+Na versão atual essas ocorrências são apresentadas como evidência do agente, sem localização automática nova.
+
+sensors_file: caminho sensors/*.json, objeto JSON até 16 MiB.
+Convenção inicial: schema_version=1, execution_id, media_id, time_origin ISO 8601,
+samples=[{t_ms,latitude?,longitude?,accuracy_m?,heading_deg?,heading_reference?,
+heading_accuracy_deg?,pitch_deg?,roll_deg?,speed_m_s?}], unavailable=[nomes dos sensores].
+heading_reference=magnetic|true|unknown; não confundir norte magnético com geográfico.
+t_ms é relativo ao início da mídia indicada. Horário do vídeo da câmera pode não permitir sincronização precisa:
+registrar essa limitação. O servidor preserva o JSON; não calcula trajetória ou ritmo a partir dele nesta versão.
+
+Todos os arquivos do ZIP precisam ser referenciados por uma execução. Pacotes inválidos são rejeitados
+antes de persistir as execuções. Uma pendência de completude não é descartada: fica visível ao coordenador.
+Para testes reproduzíveis, há JSONs completos e três ZIPs em output/contrato-missoes-v2.
+Esses exemplos são sintéticos, de projeto exclusivo; não importar na base de produção.
+
+6. REVISÃO, CRITÉRIOS E INTEGRAÇÃO
+
+Estados locais: pending, approved, rejected, recollect. Integração tem recibo separado.
+Decisões exigem identificação do coordenador e justificativa; revisões anteriores são preservadas.
+Identificação é declarada no computador local, sem controle de acesso por usuário nesta primeira versão.
+
+Perfil inicial de seis verificações:
+  inventory: conferência humana da contagem por tipo, com processador local disponível por vídeo.
+  condition: conferência humana da conservação/interferências, fotos e ocorrências.
+  width: faixa de placas confirmada; comparar largura medida com 25–40 cm (7.3.7).
+  obstacles: circulação comum confirmada; afastamento medido mínimo 60 cm (7.7.1).
+  lrv: diferença instrumental/laboratorial mínima de 30 pontos, condição seca/molhada identificada (5.6).
+  special: revisão técnica de escadas/rampas/travessias/encontros, sem julgamento automático.
+Referência: NBR 16537:2024 fornecida pelo usuário. Perfil não esgota as exigências da norma.
+Se o intervalo valor ± incerteza cruza o limite, resultado inconclusivo.
+LRV medido em uma condição não comprova o desempenho nas duas condições. Fotografias/cor não medem LRV.
+Ausência de dado, configuração especial ou método inadequado não vira conformidade automática.
+As regras produzem sugestões por ponto medido; não certificam uma rota nem alteram acessibilidade no Mapa.
+Permanência de pessoas, relevo avulso, ângulos e outros contextos ficam para avaliação específica.
+
+O coordenador pode aprovar evidências e, opcionalmente, propor piso_tatil, estado e tactile_block_count.
+Quantidade no Mapa é a soma das três classes conferidas, somente com cobertura completa.
+Contagem × dimensão da placa é comprimento nominal, não substitui measured_length_m.
+Não altera geometria, topologia, status de validação ou acessível automaticamente.
+
+Integração em dois passos: conferir prévia → integrar prévia aprovada. Se o segmento já é validado,
+há confirmação adicional. Usa API do Mapa, backup e histórico de operação; permite desfazer pelo Mapa.
+Guarda evidência original, hashes, mídia, sensores, decisão e contagem por tipo em registro de origem,
+com vínculo no segmento. O total e o estado aprovados aparecem nos atributos existentes do Mapa.
+Não existe ainda uma tela de laudo tátil detalhado dentro do Mapa; consulta e revisão ficam neste módulo.
+Mudança de projeto, segmento removido/dividido ou revisão concorrente bloqueiam a integração.
+Nova tentativa da mesma integração não duplica registros. Desfazer no Mapa não autoriza reaplicação silenciosa.
+
+Parecer ZIP: kind=review, review.json={execution,mission,review}, mídias e sensores originais.
+Serve como arquivo de auditoria/intercâmbio futuro. A integração atual é feita pela API local, não pela
+importação desse ZIP no importador legado do Mapa.
+
+7. EXECUÇÃO E TESTES
+
+Iniciar-vistoria-tatil.cmd abre http://127.0.0.1:8766/. Análise avulsa: /analysis.
+Dados: data/video-tatil/missions/missions.sqlite3 e media/ (arquivos nomeados por hash).
+Vídeos e relatórios anteriores continuam em data/video-tatil. Não há migração destrutiva.
+Preservar toda essa pasta em backup: os backups automáticos do Mapa não incluem missões locais ainda não integradas.
+
+Testes, a partir de video_tatil:
+  .venv\Scripts\python.exe -m unittest discover -s tests -v
+Testes de integração criam instâncias temporárias reais do Mapa; não escrevem no Mapa de produção.
+
+Geração de exemplos, a partir da raiz do projeto:
+  video_tatil\.venv\Scripts\python.exe video_tatil\tools\mission_examples.py --output output\contrato-missoes-v2 --data tmp\missions-demo
+Use diretório de demonstração novo/vazio se repetir. Não executar com o diretório de produção.
+
+Aceite da adaptação do Assistente de Campo:
+  A) Importar missão e mapa offline sem alterar IDs, revisões, sentido ou operador.
+  B) Completar coleta em modo avião, fechar/reabrir e recuperar o trabalho.
+  C) Exportar retorno com fotos, vídeo original e campos/sensores disponíveis.
+  D) Receber no Vistoria Tátil, processar vídeo, revisar e conferir a prévia.
+  E) Reenviar mesmo retorno: duplicata, sem perda da revisão. Alterar bytes: hash deve falhar.
+  F) Nova coleta com supersedes_id: preserva a anterior e exige outra revisão.
+  G) Simular segmento alterado no Mapa e confirmar bloqueio de sobreposição.
+  H) Validar codecs, limite de arquivos e armazenamento no iPhone real antes de uso de campo.

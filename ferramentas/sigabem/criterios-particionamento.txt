@@ -1,0 +1,425 @@
+{
+  "versao": 2,
+  "bem_proximo_m": 5,
+  "proximo_m": 20,
+  "grade_m": 2,
+  "entre_blocos_distancia_maxima_m": 60,
+  "entre_blocos_desvio_maximo_m": 12,
+  "cor": "#677b8c",
+  "nomes_por_id": {
+    "final/GRG-FINAL-REF-GRG-PMN-493035": "Contêineres da PROAES",
+    "final/GRG-FINAL-REF-GRG-PMN-493036": "Contêineres da PROAES",
+    "final/GRG-FINAL-REF-GRG-PMN-492760": "Instituto de Educação Física",
+    "final/GRG-FINAL-REF-GRG-PMN-492761": "Instituto de Educação Física",
+    "final/GRG-FINAL-REF-GRG-PMN-492762": "Instituto de Educação Física",
+    "final/GRG-FINAL-REF-GRG-PMN-492764": "Instituto de Educação Física",
+    "final/GRG-FINAL-REF-GRG-PMN-493025": "Colméia"
+  },
+  "ignorar_edificacoes_ids": [],
+  "observacao": "Versão simplificada. Todos os interiores continuam excluídos, mesmo quando o prédio não é referência. Prioridade: Bosque dos Ipês, Contêineres da PROAES, estacionamentos, ruas (2 m de cada lado), bem próximo de prédio maior (5 m), entre blocos, próximo de prédio maior (20 m), Figueira (somente próximo, raio 5 m), setores norte/leste/sul/oeste do campus. Áreas especiais não são fragmentadas pelas faixas de proximidade. Critérios detalhados em PARTICIONAMENTO-LEIA-ME.txt. O 378 completa o perímetro ativo do bosque; o 383 removido não é restaurado. Distância/área de cobertura não são aprovação de navegação. Entradas selecionadas de blocos, BCG, IACS e RU: raio proposto de 8 m. Prioridade após Bosque/PROAES, antes de estacionamentos, ruas e demais faixas. Entradas inativas ficam excluídas; com nó de navegação usa-se esse nó, sem vínculo usa-se o POI como referência aproximada. Não cria acesso físico nem vínculo ao grafo. Orla: faixa interna prioritária de 5/20 m ao longo do limite oeste e norte cadastrado; linha explícita editável em orla_linha. Apenas ruas explicitamente pavimentadas (rua_pavimentada=true e rua_terra!=true) geram regiões de rua; ruas de terra permanecem intactas no mapa. Correção: pilotis somente B/C/D (áreas cobertas cadastradas) e E (confirmação do usuário); IACS inclui vazios internos e faixa bem próximo de 8 m; Bosque expandido 5 m. Atualização D11: pilotis confirmados B/C/D/E/G/H/N/O; substitui a restrição histórica a B/C/D/E. Não confirma disponibilidade de acessos.",
+  "area_minima_referencia_m2": 700,
+  "referencias_adicionais": [
+    "Galeria de Arte",
+    "Colméia",
+    "Pista de Atletismo"
+  ],
+  "nao_usar_referencia": [
+    "cantina",
+    "catina",
+    "quadra",
+    "piscina",
+    "campo de futebol",
+    "edificação sem identificação"
+  ],
+  "rua_meia_largura_m": 2,
+  "proaes_margem_m": 8,
+  "figueira_raio_m": 5,
+  "direcoes": [
+    "norte",
+    "leste",
+    "sul",
+    "oeste"
+  ],
+  "bosque_segmentos": [
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385
+  ],
+  "bosque_fechamento_segmento": 378,
+  "entrada_raio_m": 8,
+  "entradas_referencia": {
+    "final/GRG-FINAL-POI-GRA-NO-003": "Próximo à entrada do Bloco A",
+    "final/GRG-FINAL-POI-GRA-NO-004": "Próximo à entrada do Bloco B",
+    "final/GRG-FINAL-POI-GRA-NO-005": "Próximo à entrada do Bloco C",
+    "final/GRG-FINAL-POI-GRA-NO-006": "Próximo à entrada do Bloco D",
+    "final/GRG-FINAL-POI-GRA-NO-007": "Próximo à entrada do Bloco E",
+    "final/GRG-FINAL-POI-GRA-NO-008": "Próximo à entrada do Bloco F",
+    "final/GRG-FINAL-POI-GRA-NO-009": "Próximo à entrada do Bloco G",
+    "final/GRG-FINAL-POI-GRA-NO-010": "Próximo à entrada do Bloco H",
+    "final/GRG-FINAL-POI-GRA-NO-011": "Próximo à entrada do Bloco M",
+    "final/GRG-FINAL-POI-GRA-NO-012": "Próximo à entrada do Bloco N",
+    "final/GRG-FINAL-POI-GRA-NO-013": "Próximo à entrada do Bloco O",
+    "final/GRG-FINAL-POI-GRA-NO-014": "Próximo à entrada do Bloco P",
+    "final/GRG-FINAL-POI-GRA-NO-015": "Próximo à entrada sul do IACS",
+    "final/GRG-FINAL-POI-GRA-NO-016": "Próximo à entrada norte do IACS",
+    "final/GRG-FINAL-POI-GRA-NO-017": "Próximo à entrada da BCG",
+    "final/GRG-FINAL-POI-GRA-NO-026": "Próximo à entrada do RU — Refeitório 1",
+    "final/GRG-FINAL-POI-GRA-NO-027": "Próximo à entrada do RU — Refeitório 2",
+    "manual/GRG-MRK-MVSOEQU6": "Próximo à entrada secundária do Bloco N"
+  },
+  "entrada_raios_por_id": {
+    "final/GRG-FINAL-POI-GRA-NO-026": 15,
+    "final/GRG-FINAL-POI-GRA-NO-027": 15
+  },
+  "orla_linha": [
+    [
+      -43.1359372,
+      -22.9010942
+    ],
+    [
+      -43.135846,
+      -22.9009262
+    ],
+    [
+      -43.1357977,
+      -22.9007878
+    ],
+    [
+      -43.1357401,
+      -22.9006569
+    ],
+    [
+      -43.1356502,
+      -22.9004901
+    ],
+    [
+      -43.1355848,
+      -22.9003772
+    ],
+    [
+      -43.1354522,
+      -22.9001262
+    ],
+    [
+      -43.1353705,
+      -22.8999724
+    ],
+    [
+      -43.1352948,
+      -22.8998378
+    ],
+    [
+      -43.1352425,
+      -22.8997217
+    ],
+    [
+      -43.1352197,
+      -22.899637
+    ],
+    [
+      -43.1352098,
+      -22.8995544
+    ],
+    [
+      -43.1352076,
+      -22.8994597
+    ],
+    [
+      -43.1352116,
+      -22.8993906
+    ],
+    [
+      -43.1352156,
+      -22.8993337
+    ],
+    [
+      -43.1352398,
+      -22.899225
+    ],
+    [
+      -43.1352639,
+      -22.8991447
+    ],
+    [
+      -43.1353229,
+      -22.8990101
+    ],
+    [
+      -43.1353685,
+      -22.8988989
+    ],
+    [
+      -43.1354249,
+      -22.8987518
+    ],
+    [
+      -43.1355,
+      -22.8985517
+    ],
+    [
+      -43.1355563,
+      -22.8983676
+    ],
+    [
+      -43.1355858,
+      -22.8982626
+    ],
+    [
+      -43.1356086,
+      -22.8981848
+    ],
+    [
+      -43.135677,
+      -22.897955
+    ],
+    [
+      -43.1356956,
+      -22.8978546
+    ],
+    [
+      -43.1356931,
+      -22.8978191
+    ],
+    [
+      -43.1356868,
+      -22.8977922
+    ],
+    [
+      -43.1356612,
+      -22.8977552
+    ],
+    [
+      -43.1356291,
+      -22.8977323
+    ],
+    [
+      -43.1355013,
+      -22.8976789
+    ],
+    [
+      -43.1353082,
+      -22.8976202
+    ],
+    [
+      -43.1349796,
+      -22.8975226
+    ],
+    [
+      -43.1349032,
+      -22.8974985
+    ],
+    [
+      -43.1348053,
+      -22.8974608
+    ],
+    [
+      -43.1343855,
+      -22.8972866
+    ],
+    [
+      -43.1340435,
+      -22.8971631
+    ],
+    [
+      -43.1335808,
+      -22.8970185
+    ],
+    [
+      -43.1326636,
+      -22.8967369
+    ],
+    [
+      -43.132313,
+      -22.8966029
+    ],
+    [
+      -43.1321847,
+      -22.8965726
+    ],
+    [
+      -43.1320968,
+      -22.8965365
+    ],
+    [
+      -43.1317831,
+      -22.8964577
+    ],
+    [
+      -43.1316852,
+      -22.8964305
+    ],
+    [
+      -43.1316624,
+      -22.8964243
+    ],
+    [
+      -43.1316275,
+      -22.8964175
+    ],
+    [
+      -43.1315913,
+      -22.8964159
+    ],
+    [
+      -43.1315621,
+      -22.8964166
+    ],
+    [
+      -43.131533,
+      -22.8964169
+    ],
+    [
+      -43.1315068,
+      -22.8964119
+    ],
+    [
+      -43.1314538,
+      -22.8963922
+    ],
+    [
+      -43.1313566,
+      -22.8963557
+    ],
+    [
+      -43.1312077,
+      -22.8963014
+    ],
+    [
+      -43.1309684,
+      -22.8962242
+    ],
+    [
+      -43.1305895,
+      -22.8961068
+    ],
+    [
+      -43.1302938,
+      -22.8959981
+    ],
+    [
+      -43.1299464,
+      -22.8958819
+    ],
+    [
+      -43.129579,
+      -22.8957633
+    ],
+    [
+      -43.1293724,
+      -22.8956806
+    ],
+    [
+      -43.1292585,
+      -22.8956163
+    ],
+    [
+      -43.1291834,
+      -22.8955583
+    ],
+    [
+      -43.1291449,
+      -22.8955361
+    ],
+    [
+      -43.1291123,
+      -22.8955261
+    ],
+    [
+      -43.1290767,
+      -22.8955252
+    ],
+    [
+      -43.1290476,
+      -22.8955292
+    ],
+    [
+      -43.1290298,
+      -22.895536
+    ],
+    [
+      -43.1289792,
+      -22.8955688
+    ],
+    [
+      -43.1289346,
+      -22.895591
+    ],
+    [
+      -43.1288843,
+      -22.8956089
+    ],
+    [
+      -43.1287421,
+      -22.8956336
+    ],
+    [
+      -43.128545,
+      -22.8956546
+    ],
+    [
+      -43.1283197,
+      -22.8956744
+    ],
+    [
+      -43.1277659,
+      -22.8956665
+    ],
+    [
+      -43.1277502,
+      -22.8956855
+    ],
+    [
+      -43.1277298,
+      -22.8956965
+    ],
+    [
+      -43.1277119,
+      -22.8957006
+    ],
+    [
+      -43.1276785,
+      -22.8956999
+    ],
+    [
+      -43.1276607,
+      -22.8956944
+    ],
+    [
+      -43.1276119,
+      -22.8956937
+    ]
+  ],
+  "orla_proximo_m": 20,
+  "orla_bem_proximo_m": 5,
+  "nomes_regioes_por_id": {
+    "partition/0c82b3b1-9e8a-52be-bb5d-2ba71d7ddf15": "Próximo do pilotis do Bloco E",
+    "partition/f8195f1a-5d81-510c-a85f-d30a605d0b6b": "Bem próximo do pilotis do Bloco E"
+  },
+  "preencher_vazios_edificacoes_ids": [
+    "final/GRG-FINAL-REF-GRG-PMN-493023"
+  ],
+  "bem_proximo_por_referencia_m": {
+    "IACS": 8
+  },
+  "bosque_margem_m": 5,
+  "blocos_com_pilotis": [
+    "Bloco B",
+    "Bloco C",
+    "Bloco D",
+    "Bloco E",
+    "Bloco G",
+    "Bloco H",
+    "Bloco N",
+    "Bloco O"
+  ],
+  "referencias_externas_ids": [
+    "0582d061-df1a-4653-ab8d-adb30e5983cd"
+  ],
+  "proximo_por_referencia_m": {
+    "Pista de Atletismo": 50
+  }
+}

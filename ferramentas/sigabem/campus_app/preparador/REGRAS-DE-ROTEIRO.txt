@@ -1,0 +1,21 @@
+REGRAS DE ROTEIRO DO SIGABEM — revisão 2026-11-08
+
+Onde são armazenadas
+- editorial.py: regras executáveis de divisão em trechos, identificação de decisões, referências, linguagem e proximidade. Versão do gerador registrada em cada sugestão.
+- fluency.py: proposta de fluidez local e solicitação/importação de resposta do ChatGPT, sempre sujeita a revisão. O gerador normal é um script local, sem uso de tokens.
+- workspace/projects/<id>.json: editorial_profile (frases e meta de segmentos), rotas, textos personalizados, eventos, aprovações, editorial_archive e histórico de propostas. Cada sugestão registra o perfil utilizado e a versão do gerador.
+- workspace/editorial-library.json: biblioteca compartilhada de trechos aprovados, vinculada à fonte, sequência, sentido, contexto e versão do gerador.
+- Este documento: registro legível das decisões; a implementação executável continua nos arquivos acima. Não é um prompt consumido automaticamente.
+
+Regras adotadas
+1. O mapa é a fonte da verdade. Não inventar conexões, marcos, atributos ou distâncias.
+2. Usar apenas “bifurcação”, sem classificação em T ou Y. Preservar direção e ordem das decisões. Cruzamentos continuam distintos.
+3. Orientação/chegada por trecho. Divisão geométrica isolada não cria checkpoint. Destino final usa nome oficial. Confirmação exige referência identificável.
+4. Agrupar decisões consecutivas de curva, bifurcação/cruzamento e entrada/saída de rampa quando separadas por menos de1metro ao longo da geometria do trajeto, inclusive através de segmentos intermediários retos. Limiar padrão1metro; ajustável na seção09 Regras do roteiro entre0 e10metros. Zero desativa o agrupamento por distância. Campo editorial_profile.close_decisions_m.
+5. Avisar “as próximas orientações são bem próximas, em sequência” e encadear com “logo em seguida”. No mesmo limite de saída da rampa, usar “logo ao final da rampa”; na entrada, identificar “na entrada da rampa”. Não converter metros em passos nem presumir sentido de subida.
+6. Não separar o grupo próximo com confirmação intermediária. Preservar orientações, avisos e checkpoint de chegada; seguir até a próxima referência adequada. Modo segmento a segmento preserva cada instrução, distinguindo avançar de confirmar chegada.
+7. Proximidade registrada por índices da sequência, distância calculada e origem map_route_geometry. É inferência cartográfica, não medição ou validação em campo. Curvas consideradas aqui são mudanças entre segmentos, não todas as inflexões internas de uma polilinha.
+8. Rede contínua tem prioridade; descontinuidades e barreiras somente na categoria necessária à conexão. Advertir sobre ausência de piso tátil, escadas e inacessibilidade cadastrada.
+9. Mudança de regra vale para novas sugestões. Não sobrescrever silenciosamente projetos, áudios, personalizações ou aprovações existentes. Nova geração arquiva a versão anterior; mudanças de texto exigem conferir/regenerar somente áudios afetados, com Ana/F3/1.15. Nunca aprovar escuta automaticamente.
+
+Limite atual: a biblioteca exige mesma versão do gerador, evitando reintroduzir frases de regras antigas. A seção09 Regras do roteiro permite editar proximidade, meta de segmentos, união de comandos em frente, aviso de proximidade, conector de sequência, confirmações e despedida. Salvar grava editorial_profile no projeto; Restaurar padrões altera o formulário e exige salvar. Regras fundamentais ficam expostas para consulta. Biblioteca exige também o mesmo perfil, para não sobrepor preferências novas com textos antigos. Regras fundamentais de fidelidade ao mapa e aprovação continuam no código.

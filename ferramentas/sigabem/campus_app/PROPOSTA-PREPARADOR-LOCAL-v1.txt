@@ -1,0 +1,163 @@
+SigaBem — proposta do preparador local, v1
+ATUALIZAÇÃO: proposta histórica. As decisões posteriores e o módulo implementado
+estão em preparador/LEIA-ME.txt. O mapa é autoritativo; o roteiro fornecido era
+exemplo. Estúdio separado com seletor de voz e ritmo editável foi autorizado.
+Data: 04/11/2026. Estado: proposta para alinhamento, interface não implementada.
+
+ESCOPO E DECISÕES CONFIRMADAS
+Ferramenta local separada do aplicativo e do editor. Consumir exportações do
+editor, conservar o original e identificar revisão e SHA-256. Não publicar.
+Usar “pacote” na ferramenta; “Bundles” permanece o termo do aplicativo.
+Preservar entregas anteriores. Cada exportação terá versão e diretório próprios.
+Ana exclusivamente: Supertonic 2, F3, velocidade 1,15, 10 passos, local,
+sem fallback. voice-selection.json é a política vigente. Preservar origem,
+revisão, atribuição, OpenRAIL-M e avisos reais do modelo.
+Revisão editorial, audição e validação em campo são estados independentes.
+
+INSPEÇÃO E DIVERGÊNCIAS
+Inspecionados compilador, geradores, roteiros, política de voz, exportador do
+editor, contrato e importador atuais, testes e pacote histórico Dii 0.6.2237-1.
+Consulta somente leitura ao banco atual: revisão 2237, igual à fonte desse ZIP.
+Entradas A e B conservam os nomes aprovados e possuem nós explícitos.
+Os 14 segmentos da sequência histórica existem e encadeiam seus nós de A a B.
+Isso demonstra associação cadastral, não valida orientação ou condição física.
+
+Associação histórica dos trechos, a revisar antes da nova entrega:
+1: 143, 141, 140, 139, 113.
+2: 114, 115, 116.
+3: 130, 131, 132.
+4: 133, 417.
+5: 138.
+
+Trecho 1: pilot_content.py, instruções individuais e ZIP dizem curvas à
+esquerda e depois à direita. A referência agora aprovada diz direita e depois
+esquerda. Manter a nova referência editorial, mas sinalizar a divergência de
+associação/direção; não inverter geometria nem corrigir segmentos por inferência.
+Trecho 3: legado termina após a última curva; referência aprovada termina no
+final da descida. Somente 130 tem rampa=true; 131 e 132 têm rampa=false.
+O cadastro não basta para confirmar que o final da descida coincide com o fim
+do trecho 3. Revisar o checkpoint e a descrição individual dos segmentos.
+Trechos 2 e 4: associação histórica é reutilizável como candidata; alterações
+de redação não constituem validação física. Classificação Y segue pendente
+de confirmação em campo, conforme histórico.
+Trecho 5: adotar a pergunta aprovada “Chegou ao seu destino?”.
+Despedida antiga: “Obrigado pela companhia. Siga Bem.”; nova:
+“Até a próxima. Siga Bem!”. Chegada e encerramento permanecem separados.
+A descrição geral antiga fixa 142 metros e três alternativas. Não copiar
+esses valores como constantes: recalcular a partir da fonte importada,
+identificar estimativa por polilinha e omitir valores não confiáveis.
+
+TELAS E FLUXO PROPOSTOS
+1. Projeto e fonte: criar/reabrir preparação, importar GeoJSON completo do
+editor com extensão gragoata (projeto, revisão, nós e registros), mostrar
+identificação, hash, contagens, lacunas e diferenças ao trocar a fonte.
+GeoJSON genérico sem dependências suficientes não vira rota por aproximação.
+ZIP portátil do editor pode ser um segundo adaptador; não é necessário para
+o primeiro fluxo. Não usar o banco ativo como entrada normal da ferramenta.
+2. Trajetos: selecionar origem/destino, inspecionar alternativas e sequência
+de segmentos; desenho somente leitura e lista textual equivalentes. Ordenar
+por comprimento disponível e confiável, com ressalva para valores desconhecidos.
+Primeiro escopo: A-B-1 completo; A-B-2 e A-B-3 como alternativas em preparação.
+3. Roteiro: descrição geral, cinco trechos e instruções individuais; ponto de
+início/fim e confirmação explícitos. Mostrar divergências e revisão editorial.
+Biblioteca de trechos por IDs de segmentos ordenados e sentido, com revisão;
+edição compartilhada mostra trajetos afetados e permite criar uma variante.
+4. Voz e pronúncias: texto exibido separado do texto de síntese; gerar, ouvir,
+regenerar selecionados, acompanhar fila e erros. Ana identificada de forma
+fixa. Dicionário versionado por modelo/voz, substituições por palavra inteira,
+prévia e aprovação auditiva. “campus” sem substituição aprovada; candidatas
+“câmpus” e “cãmpus” não são ativadas automaticamente.
+5. Revisão e exportação: metadados, contagens calculadas, descrição, estados
+editorial/auditivo/campo, erros e avisos com links ao item, validação do ZIP
+final e exportação de versão inédita. Publicação permanece fora deste módulo.
+Todas as etapas devem funcionar por teclado, com rótulos, foco visível,
+mensagens acessíveis e salvamento local de rascunhos.
+
+COMPONENTES E ARQUITETURA PROPOSTOS
+Serviço Python em loopback e interface HTML/CSS/JavaScript local, sem serviço
+externo ou dependência do servidor do editor. Diretório campus_app/preparador,
+com projetos, fontes imutáveis, roteiros, cache e saídas versionadas separados.
+Serviço restrito à origem local, sem aceitar caminhos arbitrários do cliente.
+Persistência JSON com gravação atômica é suficiente para o primeiro usuário.
+compile_map.py: reaproveitar funções de grafo e alternativas, adaptando a
+entrada exportada; não usar ancoragem por proximidade para liberar trajetos.
+pilot_content.py: referência da associação existente; não executar como fonte
+editorial final porque contém as divergências documentadas.
+audition_free_voices.py e audition_f3_*.py: extrair integração Supertonic com
+auto_download=False, modelo local e parâmetros aprovados, sem executar rotinas
+de comparação nem gerar outras vozes. Verificar arquivos/licença do modelo.
+generate_audio.py: reaproveitar conceito de cache, não o motor Piper.
+build_voice_bundle.py: reaproveitar criação exclusiva, metadados e conferência
+de integridade, não a voz Dii nem a convenção de modelo de arquivo único.
+map_info.py: reaproveitar descrição com adequação dos metadados da nova voz.
+package_bundle.py não serve como validador final: só aceita esquema 1 e tem
+cobertura menor que o importador atual.
+
+CONTRATO COMPARTILHADO PROPOSTO
+Preservar format=campus-accessible-navigation e schema_version=2.
+Base normativa executável: frontend-validation/src/lib/package/schema.ts,
+compatibility.ts e importer.ts. Fixar hashes/revisão dessas fontes na evidência
+de validação e documentar o perfil em especificação compartilhada versionada.
+Não editar o aplicativo neste trabalho. Usar adaptador de validação que invoque
+os módulos atuais em ambiente de teste separado, sem duplicar suas regras.
+Compatibilidade atual: sigabem, min_app_version 0.6.0, recursos conhecidos
+map-info-v1, recorded-audio-v1, voice-info-v1. Confirmar novamente na entrega.
+IDs de POI aceitos atualmente: A/B/C. Expandir o projeto interno é possível;
+exportar outros IDs exige conciliação prévia com o chat do aplicativo.
+
+ZIP: manifest.json, MAPA.txt (descrição humana já usada), audio/*.wav,
+VOZ-LICENCA.txt e inventário adicional de integridade proposto.
+Manifesto: IDs/nome/local/versão, generated_at, source_revision, map_info,
+pois/routes/sections/instructions/segments/audio, compatibility e voice_info.
+Contagens derivadas dos arrays, sem números independentes que possam divergir.
+Registrar hash do arquivo fonte, versão do exportador e evidência de validação.
+voice_info preserva campos obrigatórios atuais e acrescenta modelo, F3,
+speed=1.15, total_steps=10 e geração local como metadados adicionais.
+Pendente de acordo no contrato: semântica de model_sha256/config_sha256 para
+Supertonic, que possui múltiplos arquivos. Proposta: inventários canônicos
+ordenados de arquivos e hashes, separados por modelo/configuração; registrar
+algoritmo e inventários, nunca atribuir a um arquivo hash de outro artefato.
+
+audio.text e text_hash devem continuar descrevendo o texto correto exibido.
+Guardar synthesis_text e seu hash separadamente, junto à revisão do dicionário,
+modelo, estilo F3 e parâmetros. O cache considera todos esses insumos.
+Alteração de texto, pronúncia, voz ou parâmetros invalida o áudio afetado.
+O importador confere text_hash contra audio.text, mas não demonstra que a fala
+corresponde à instrução: o preparador fará comparação entre referências e
+textos, verificação de proveniência da geração e revisão por audição.
+O inventário adicional protege descrição/licença e demais arquivos; hash do
+ZIP final fica em relatório externo para evitar autorreferência. Hash não
+é assinatura nem prova autoria. O app atual verifica hashes de áudio, não
+se deve declarar que ele valida o inventário adicional.
+
+VALIDAÇÃO E CRITÉRIOS DE ENTREGA
+Referências/IDs únicos, origem/destino, nós explícitos, conectividade sequencial,
+sentido, partição dos trechos, checkpoints e cobertura das instruções.
+Ausência de instruções ou áudio em rota pronta é erro; alternativas declaradas
+em preparação permanecem indisponíveis para ensaio, com lacunas explícitas.
+Ana exclusiva, proveniência e cache atuais, WAV decodificável/não vazio,
+hashes dos arquivos, limites e caminhos seguros do ZIP.
+Importador atual limita a 50 MB comprimidos, 200 MB expandidos e 2000 entradas.
+Reabrir ZIP e executar o importador real; teste negativo com referência ausente,
+áudio alterado, roteiro desatualizado, desconexão e recurso incompatível.
+Preservar publication_status=interface_test, status=draft, eligible=false
+enquanto não houver validação física suficiente; interface_test=true somente
+para o trajeto efetivamente preparado. Aprovação editorial não libera caminhada.
+Divergências físicas ficam explícitas no relatório de ensaio; impedem promoção
+a rota aprovada. Erros estruturais ou de compatibilidade impedem exportação.
+
+ETAPAS APÓS ALINHAMENTO
+1. Fixar especificação/perfil v2, formato de entrada e decisões pendentes;
+criar casos de contrato usando os validadores existentes.
+2. Implementar importação, projeto persistente, grafo diagnóstico e associação
+A-B; validar entrada sem alterar a fonte.
+3. Implementar telas de roteiro, revisão e biblioteca orientada por sentido.
+4. Integrar Ana, dicionário, cache, fila e audição; nenhuma outra voz.
+5. Implementar metadados, validação final e ZIP inédito; verificar importação
+em ambiente local isolado e testar o fluxo de teclado.
+
+ALINHAMENTO SOLICITADO
+Aprovar ou ajustar as cinco telas e o escopo A-B-1 completo com alternativas
+em preparação. Resolver as divergências físicas em etapa própria, sem apagar
+o roteiro aprovado; conciliar a semântica dos hashes Supertonic com o contrato.
+Nenhuma implementação de interface ou nova geração foi realizada nesta etapa.

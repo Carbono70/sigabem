@@ -1,0 +1,39 @@
+INFORMAÇÕES DO MAPA — 15/11/2026
+
+O Editor mantém seção Informações do mapa com nome, local e descrição.
+Registro canônico: map-metadata/df90f491-054c-4bd1-8c94-f74153cdd5c3,
+kind source, type map_metadata, schema_version1. Nome/local definidos pelo
+usuário em paralelo foram preservados. Descrição pode usar modelo ou texto livre.
+Modelo padrão: Mapa do Campus do Gragoatá (versão{date_ddmmaa}.{map_revision})
+da Universidade Federal Fluminense em Niterói, RJ
+(uma única linha, sem quebra entre as duas partes).
+
+DDMMAA tem6dígitos. Exportação resolve modelo com data em America/Sao_Paulo
+e revisão do MESMO snapshot. Exemplo real validado:
+Mapa do Campus do Gragoatá (versão151126.2468) da Universidade Federal
+Fluminense em Niterói, RJ
+(texto também em uma única linha). A revisão2468 inclui esta atualização.
+Exportar não modifica o registro bruto nem cria revisão para atualizar a data.
+
+GeoJSON transporta projeção resolvida em gragoata.map_metadata; ZIP portátil
+em manifest.json.map_metadata. Dados canônicos brutos/revisões/hashes permanecem
+intactos em records. O Empacotador guarda projeção em source.snapshot.map_metadata.
+Não calcula data/revisão por conta própria nem interpola textos personalizados.
+Template bruto sem projeção solicita reexportação; fontes legadas sem metadata
+continuam utilizáveis sem apagar campos de identificação.
+
+Na importação, o Empacotador preenche nome/local/descrição vazios ou padrões e
+atualiza valores ainda iguais aos anteriormente importados. Campos personalizados
+são preservados. Usar informações do mapa, na Fonte cartográfica, reaplica os três
+campos explicitamente. Alterar campos no Empacotador não altera o mapa.
+Snapshot já carregado continua congelado; novas informações chegam ao importar
+uma nova exportação do Editor. Projetos antigos não foram migrados automaticamente.
+
+Validação:143testes Python aprovados. Navegador em workspace isolado importou
+GeoJSON realr2468, conferiu3campos preenchidos, reimportação com personalização
+preservada e reaplicação explícita. Sem erros JavaScript. ZIP portátil REAL
+também importado e conferido com projeção na mesma revisão do mapa.
+Evidências em dados/empacotador/qa/map-information-browser-report.json e
+map-information-portable-report.json. Editor validado pelo chat responsável.
+Empacotador ativado após verificar ausência de operações em andamento.
+Nenhum projeto anterior sobrescrito e nada publicado.

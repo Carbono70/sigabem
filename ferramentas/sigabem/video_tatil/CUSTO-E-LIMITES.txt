@@ -1,0 +1,35 @@
+CUSTO DO PROCESSAMENTO LOCAL
+Contagem, evidências, revisão, CSV, JSON e PDF usam zero tokens e zero chamadas
+de API. Não há cobrança por vídeo. Existem custos normais de CPU, energia,
+armazenamento e tempo de conferência. A instalação baixa bibliotecas gratuitas.
+Uma rede neural não é necessária para esta primeira versão. Mais adiante,
+um modelo local treinado com imagens anotadas poderá ajudar em outros materiais,
+curvas e obstáculos. Isso exige amostra de treinamento e validação independente.
+
+REFERÊNCIA DO RELATÓRIO ANTERIOR DO SEGMENTO 260
+A sessão exploratória que analisou o original e preparou o relatório consumiu,
+pela diferença dos contadores da sessão entre o pedido e a confirmação de 179:
+  Entrada total: 5.285.122 tokens
+  Entrada em cache: 5.179.648 tokens
+  Entrada sem cache: 105.474 tokens
+  Saída: 33.740 tokens
+Modelo registrado: GPT-6 Astra. O esforço de raciocínio já está na saída;
+não deve ser somado novamente. A sessão incluiu exploração e desenvolvimento,
+não apenas a criação mecânica de um PDF. A repetição do contexto explica o
+volume alto de entrada em cache.
+
+Usando a referência Standard de créditos publicada e consultada em 02/11/2026:
+  250 créditos / milhão de tokens de entrada sem cache
+   25 créditos / milhão de tokens de entrada em cache
+1.250 créditos / milhão de tokens de saída
+Equivalente estimado: 198,03 créditos.
+Isso NÃO é uma fatura nem comprovação de créditos efetivamente cobrados.
+Plano, assinatura e nível de serviço podem alterar a contabilização.
+Não há conversão segura para reais ou dólares sem conhecer o preço efetivo
+do pacote/contrato. Também não é uma previsão fixa para relatórios futuros.
+Fonte oficial: https://learn.chatgpt.com/docs/pricing
+
+O PDF da ferramenta é um resumo estruturado com notas da revisão. Ele não
+substitui ainda o diagnóstico visual detalhado de cor, limpeza e conservação.
+Se essa etapa voltar a usar IA remota, haverá consumo adicional; esta versão
+não realiza essa chamada e não depende dela.

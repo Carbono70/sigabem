@@ -1,0 +1,70 @@
+IDENTIFICAÇÃO LOCAL DO PAVIMENTO — 09/11/2026
+
+Uso: Analisar evidências > Piso do entorno > abrir vídeo > Identificar pavimento
+no vídeo. Sugestões existentes aparecem ao reabrir. Também acessíveis na Biblioteca.
+O modelo analisa recortes candidatos junto à faixa, sem exigir bordas ou largura.
+Conferir se o recorte mostra o piso em que as placas estão inseridas; as laterais
+podem ter materiais diferentes. “Ver contexto no quadro” destaca a região usada.
+Selecionar o material e “Salvar minha decisão”: confirma, corrige ou mantém
+indeterminado. Não preenche silenciosamente campos aprovados nem modifica o Mapa.
+
+MÉTODO
+OpenAI CLIP ViT-B/32, executado em CPU com PyTorch/Transformers. Pesos oficiais:
+https://huggingface.co/openai/clip-vit-base-patch32
+Documentação: https://huggingface.co/docs/transformers/model_doc/clip
+Revisão fixa: 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268.
+Carregamento com local_files_only=True, weights_only=True e modo offline.
+Sem código remoto, API generativa, upload de imagens ou cobrança de tokens.
+Baixa os pesos uma vez; o instalador separado exige internet. Uso normal offline.
+Script de instalação: ../Instalar-identificador-pavimento.ps1.
+
+Algoritmo clip-pavement-v2: descrições de materiais + catálogo inicial de nove
+recortes reais interpretados visualmente pelo assistente. São exemplos provisórios,
+não confirmações atribuídas ao usuário nem ensaios de composição física.
+Catálogo: data/video-tatil/models/pavement-references/catalog.json.
+Pesos e verificação SHA-256: data/video-tatil/models/clip-vit-base-patch32/installation.json.
+O catálogo é verificado por hash antes de uso. A classe visual inclui concreto,
+pavers/blocos de concreto, paralelepípedos, mosaico de pedras e asfalto; também
+há hipóteses de vegetação, relevo tátil e obstrução, para permitir abstenção.
+Sem catálogo, só o modelo genérico fica disponível, com menor capacidade local.
+
+LIMITES
+Modelo genérico não especializado em engenharia de pavimentos. A semelhança
+visual não é uma probabilidade de acerto. Não há acurácia certificada.
+Recortes podem incluir a própria faixa, vegetação, água ou material lateral.
+A localização da faixa usa relevos e textura, sem pressupor cor específica.
+O algoritmo não garante que a faixa candidata seja a correta.
+Vídeos são amostrados (padrão 12 quadros); transições curtas podem não aparecer.
+Mistura de sugestões pode refletir as duas laterais, não transição no caminho.
+Água, sombra, desgaste e baixa nitidez limitam o reconhecimento. Casos ambíguos
+ficam indeterminados. A composição pedra/cimento pode exigir informação de campo.
+Asfalto não dispõe de exemplos locais no catálogo inicial.
+
+ARMAZENAMENTO E REVISÃO
+Resultados em data/video-tatil/surrounding-floor/<hash>/suggestions/.
+Cada resultado identifica algoritmo, pesos, catálogo, tempos, recortes e limites.
+Cache evita repetir cálculos. Os resultados do protótipo v1 ficam preservados.
+Sua decisão fica em review.json, com revisão concorrente, referência ao resultado
+e ao recorte, sugestão original e valor escolhido. Correções não reescrevem
+previsões, não treinam o modelo silenciosamente e não aprovam geometria.
+Relatório JSON contém tanto automatic quanto review; impressão mostra ambos.
+
+VERIFICAÇÃO REAL
+Dois vídeos longos: campus 13:44:18 e passeio urbano 06:51:06 de 08/11/2026.
+Foram usados para desenvolvimento e referências; NÃO constituem teste independente.
+Na versão v2, sínteses: concreto no campus e misto no outro vídeo, com numerosos
+recortes indeterminados. Rótulos pontuais ainda incluem erros e exigem conferência.
+Teste adicional: dez vídeos dos segmentos 14,27,143,206,212,224,226,228,428,429,
+ausentes do catálogo. Nove sínteses sugeriram concreto e 206 ficou indeterminado.
+Não há rótulos independentes confirmados pelo usuário para calcular acurácia.
+Conexões de rede foram bloqueadas no teste, inclusive no carregamento dos pesos.
+Primeiro processamento com referências: cerca de 20–21 s incluindo carregamento;
+vídeos seguintes: 3,5–9 s na amostragem do teste (4 quadros por segmento).
+Vídeo longo com 12 quadros: cerca de 4,2 s com modelo já carregado e quadros em cache.
+São tempos observados, não garantia para outra resolução, duração ou equipamento.
+
+Resultados: output/pavimento-automatico-20261109/avaliacao.json e
+output/pavimento-automatico-20261109/videos-independentes.json.
+Nenhuma decisão humana foi criada nos vídeos reais durante os testes.
+Testes sintéticos validam abstenção, cache, correção, conflito de revisão,
+separação da previsão, gravação sem medida e interface desktop/móvel.

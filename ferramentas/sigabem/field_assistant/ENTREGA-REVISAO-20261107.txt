@@ -1,0 +1,59 @@
+ASSISTENTE DE CAMPO — COBERTURA, CORES, OCORRÊNCIAS E ZIP
+07/11/2026 — America/Sao_Paulo. Somente prévia, sem publicação/backend/SQL.
+
+IMPLEMENTAÇÃO
+Cobertura explica qual parte do segmento foi vistoriada; não é completude
+das fotos nem estado de conservação. Valores full/partial/unknown preservados.
+Cor por amostras nomeadas, Outra e Não sei; respostas textuais/legadas intactas.
+Botões com impedimento ficam desativados e indicam motivo; foto de ocorrência
+é opcional e não acrescenta bloqueio de envio.
+Ocorrências têm foto existente, usar/refazer/capturar/anexar/seguir sem foto.
+
+INTEGRIDADE
+Corrigida gravação de confirmação baseada em objeto de mídia desatualizado:
+confirmMedia(id) lê registro atual em transação, alterando apenas legibilidade.
+Teste reproduziu perda de referência de hash com o procedimento antigo.
+Isso NÃO comprova a causa do erro ocorrido no aparelho do usuário.
+Hashes ausentes, divergentes, tamanho/partes inconsistentes são diferenciados.
+Não se remove comparação nem se reescreve hash divergente para liberar envio.
+Diagnóstico e download dos bytes disponíveis preservam evidências; download
+de arquivo divergente/incompleto não significa integridade comprovada.
+Execução congelada permanece intacta; nova coleta vinculada usa supersedes_id.
+
+COLETA JÁ SALVA
+Após publicação desta revisão, no MESMO aparelho/navegador/origem da coleta,
+abrir a vistoria finalizada e Diagnosticar originais locais. Baixar diagnóstico
+e arquivos disponíveis. Não limpar armazenamento/desinstalar para tentar
+resolver o problema. Reportar status da mídia e aparelho/navegador/PWA.
+Não há recuperação automática de referência ausente ou corrupção verdadeira.
+Nova coleta permite reaproveitar/anexar originais confiáveis explicitamente,
+sem reescrever a execução antiga. A prévia tem armazenamento separado.
+
+VERIFICAÇÕES
+149 testes locais / 19 arquivos passaram antes dos ajustes finais de câmera.
+20 missões importadas → 5 devoluções → Python recebeu 5 e deduplicou 5.
+Rejeição de referências de foto inválidas: aprovada.
+ZIP sintético 100 MiB preservou hash, tamanho final 104858203 bytes.
+Dados e arquivos utilizados nos testes são sintéticos, fora do acervo real.
+Lovable reportou testes Chromium simulados, não ensaios físicos no aparelho.
+Relatório técnico detalhado: app-20261106/docs/ENTREGA-REVISAO-20261107.txt.
+
+CORES
+Amostras ilustrativas; a NBR16537:2024 seção5.6 considera o contraste de
+luminância com o piso adjacente, sem definir uma cor universalmente correta.
+Não medir LRV nem concluir conformidade pela amostraRGB/foto.
+https://ampid.org.br/site2020/wp-content/uploads/2024/01/NBR-16537-2024.pdf
+
+VERIFICAÇÃO FINAL
+Revisão Lovable: 56e8df55c119256c1be89741a277b0cdde221160.
+Prévia atualizada; publicação não realizada nesta entrega.
+31 testes direcionados passaram após correções de concorrência da câmera.
+Após a reorganização final, 9 testes de condições/interface passaram (2 arquivos).
+Compilação final concluída: dist/client e dist/server gerados pelo Vite/Nitro.
+Recepção Python final: 5 ZIPs recebidos e 5 reimportações deduplicadas;
+apenas armazenamento temporário utilizado.
+IndexedDB versão 3 adiciona índice media_id aos chunks de forma aditiva.
+Diagnóstico processa uma mídia por vez, sem carregar chunks de outras mídias.
+Escolher continuar sem foto ou fechar painel invalida a captura pendente:
+um resultado atrasado não volta a anexar foto à ocorrência.
+Não foi realizado ensaio físico com a vistoria problemática do usuário.

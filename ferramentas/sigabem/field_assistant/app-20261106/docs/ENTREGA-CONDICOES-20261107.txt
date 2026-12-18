@@ -1,0 +1,54 @@
+ENTREGA — 07/11/2026 — SOMENTE PRÉVIA
+
+Fim -> Condições agora chama Informar condições; vídeo mantém Continuar e
+consulta congelada mantém Continuar revisão.
+Condições exige respostas explícitas: umidade, conservação, limpeza,
+continuidade, cor de alerta, cor direcional, juntas e origem da dimensão.
+Não sei informar usa unknown já existente. Ausência/vazio/espaços não são
+respostas nem viram unknown automaticamente. Selects mostram Selecione…;
+paletas vazias não selecionam unknown. Outra limpa imediatamente a escolha
+anterior e exige texto não branco até80. Cores continuam independentes.
+Fonte mission/measured/reported exige número válido 5..100; unknown dispensa.
+Dimensão e juntas ficam abertas. Campos indicam aria-required/invalid e erro.
+Pendências visíveis junto ao avanço mesmo antes de clicar; Revisar na etapa
+Condições permanece acionável para retorno de validação, não avança inválida.
+Tabs para Revisar e DB finalize compartilham a validação em novas execuções
+marcadas complete_flow. Frozen e históricos sem marcador mantêm seus dados.
+Observações, descrição/categoria/foto de ocorrência e criar ocorrência seguem
+opcionais. Não há novos enums/schema/manifest ou respostas presumidas.
+
+Retorno a etapas anteriores não valida todos os campos e não bloqueia dimensão
+dirty inválida. Texto transitório é retido no painel para retornar e corrigir;
+blur/avanço continuam normalizando dimensão apenas quando válida. Autosave e
+retry persistentes permanecem. Resumo distingue Sem resposta e Não sei informar.
+
+ARQUIVOS
+src/lib/tactile/condition-validation.ts (novo validador compartilhado)
+src/lib/tactile/evidence-gates.ts, colours.ts, AGENTS.md
+src/components/tactile/ConditionsStep.tsx, ColourPicker.tsx, ExecutionPanel.tsx
+src/test/tactile-required-conditions.test.ts (novo)
+src/test/tactile-complete-flow.test.ts, tactile-block-colours.test.tsx,
+tactile-conditions.test.tsx
+tests/browser/tactile-required-conditions.py
+roadmap.md; docs/evidencias-condicoes-20261107/*.png
+
+RESULTADOS
+221 testes passaram em 29 arquivos. Build automático OK.
+Testes por campo: ausente/vazio/branco recusados, unknown explícito aceito;
+três fontes exigem5..100, unknown dispensa, tabs/DBfinalize impedem bypass,
+Outra limpa valor anterior, branco inválido, reload não inventa respostas,
+históricos/frozen/ZIP e integridade preservados.
+Browser Chromium390x844 sintético: botão Informar condições; condições vazias
+com pendências visíveis; avanço inválido não sai; tab Revisar bloqueada;
+seleção explícita de unknown; measured2 -> retorno Fim livre -> retorno
+Condições com2 preservado ->25,5; Outra branca não libera tab; respostas
+retomadas após reload; finalizar/baixarZIP com unknown explícitos/25.5;
+seis telas frozen sem escritas/câmera e zero pageerrors.
+O mesmo ensaio repetiu câmera automática, tracks/toggle, desenhos56px,
+STOP/persist/player/aceite/retry e hash do clipe antigo preservado.
+
+LIMITES
+Somente dados sintéticos, sem exclusão real/publicação/backend/SQL/subagentes.
+Safari físico/hashes divergentes continuam pendentes dos aparelhos/bytes reais;
+Windows/precache remoto/distribuição permanecem fora deste ajuste.
+Nenhum hash histórico, enum, contrato ou original foi reescrito.

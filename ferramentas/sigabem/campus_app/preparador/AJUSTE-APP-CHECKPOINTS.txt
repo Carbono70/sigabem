@@ -1,0 +1,29 @@
+AJUSTE PARA O CHAT DO APP — CHECKPOINTS POR TRECHO
+
+O empacotador agora exporta confirmable:false nas instruções internas e true
+somente nos finais de trecho. Campos e esquema existentes; nenhuma extensão
+de contrato necessária. O nome final vem do POI cadastrado no mapa.
+
+Compatibilidade conferida no código atual do workspace:
+- src/lib/package/schema.ts já exige confirmable booleano.
+- src/lib/navigation.ts: consultNext só avança consultIndex; confirmAt recusa
+  false; nextConfirmableIndex ignora false; em modo trecho, checkpoint é o
+  último true do grupo. startSession de interface_test usa trecho por padrão.
+- src/routes/percurso.tsx já usa Continuar instruções quando canConfirm=false.
+- verify-checkpoints.cjs testa essas funções reais com o ZIP exportado e
+  importado pelo parsePackageFile real (18 rotas, 174 checkpoints).
+
+Ajuste de apresentação necessário no app (NÃO realizado neste chat):
+Na condição next >= 0, percurso.tsx mostra sempre “Me avise quando chegar lá.”,
+mesmo quando canConfirm=false. Exibir essa frase somente em checkpoint real
+(canConfirm && !review). Nas instruções internas mostrar “Avançar para a próxima
+instrução”/“Continuar instruções”, sem sugerir confirmação de posição.
+No modo detalhado, substituir “Cheguei. Próximo segmento” por confirmação do
+checkpoint/trecho e descrever a posição confirmada por checkpoint, não por toda
+divisão geométrica. Preservar consultIndex versus confirmedIndex.
+
+O padrão por trecho já vale para ensaio com grupos neste checkout. Para
+orientação futura, startSession ainda tem fallback detalhado fora de ensaio;
+se o produto quiser trecho como padrão também ali, alinhar o default no app.
+Verificar a revisão publicada antes de afirmar que a apresentação foi corrigida
+em produção. Não alterar aprovação, eligible, segurança ou validação de campo.

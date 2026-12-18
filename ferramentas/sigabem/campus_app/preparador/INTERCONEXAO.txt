@@ -1,0 +1,42 @@
+TESTAR INTERCONEXÃO — 14/11/2026
+
+Disponível após seleção de destinos na Fonte cartográfica e em Trajetos.
+Examina n*(n-1) pares direcionados, sem gerar/salvar trajetos ou aprovações.
+API POST /api/interconnection exige id/revision; cria trabalho em memória,
+consultável por /api/job/ID. Projeto é copiado para diagnóstico consistente.
+O botão salva antes eventuais edições pendentes já feitas no formulário, como
+os demais comandos do Empacotador; o diagnóstico não grava seu relatório.
+Resultado registra revisão/hash da fonte, revisão do projeto e seleção usada.
+Mudança no projeto/seleção invalida a apresentação anterior; executar novamente.
+
+Sem localidades: todos os POIs selecionados são origens e destinos.
+Com localidades: curadoria explícita define destinos; grupo RU é desdobrado
+nas unidades aprovadas, sem escolher uma delas automaticamente. Acesso
+alternativo do IACS não vira outra localidade: basta um par de acessos habilitados
+e selecionados permitir trajeto entre as localidades. Todos os pares de unidades
+aprovadas são examinados; uma unidade sem acesso apto continua como pendência.
+Nenhum POI não associado é promovido silenciosamente a localidade.
+
+Usa build_graph/route_options do Empacotador, nós explícitos e mesma ordem de
+fallback: tátil contínuo; descontinuidade sem barreira; escada/barreira cadastrada.
+Cada par informa calculável, acesso pendente, desconectado ou mesma chegada
+sem trajeto não vazio. Escadas e continuidade não confirmada aparecem no relatório.
+Mesmo nó não é contado como trajeto não vazio: o gerador exige segmentos.
+Nenhuma ligação por proximidade/coordenadas é inventada.
+
+Limites: fonte importada não é revisão ao vivo do Editor; grafo atualmente
+analítico bidirecional, sem certificação de sentidos físicos. O teste verifica
+ida/volta separadamente e não transforma conectividade em acessibilidade,
+aprovação editorial, escuta ou validação em campo. Usa geometria para distância,
+sem suposição de dimensões de pisos; 224/226/228 seguem pendentes.
+Não verifica se os áudios/roteiros já foram produzidos, mas se existe trajeto
+que o mecanismo pode calcular na rede cadastrada para cada par.
+
+Verificações: testes sintéticos de todos os pares e não mutação, assimetria de
+grafo, componentes separados, acesso sem nó, proximidade sem conexão, escada,
+chegada compartilhada, alternativas de acesso e unidades RU separadas.
+Ensaio JS da interface cobre acionamento, apresentação de pendências, escape
+de nomes e invalidação por revisão. Não houve reinício nem ensaio visual de serviço.
+Resultado combinado desta atualização: 29 testes Python passaram (interconexão,
+unidades, localidades, rede e proximidade); ensaios JS de interface e do contrato
+real consumidor IACS v1/RU v2 passaram; sintaxe Python/JS conferida.

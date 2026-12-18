@@ -1,0 +1,373 @@
+REVISOR DE ANOTAÇÕES — proposta v0.1
+Data: 05/11/2026. Planejamento; nenhum aplicativo implementado.
+
+1. BASE INSPECIONADA E LIMITES DESTA PROPOSTA
+
+Base principal: campus_app/preparador/docs/modo-anotado/CONTRATO-PROPOSTO-v0.1.md,
+EXEMPLO-REAL-A-B.json e EXEMPLO-LOCALIZACAO-C4.json, no mesmo diretório.
+Também inspecionados: frontend-validation/src/lib/package/schema.ts,
+importer.ts, compatibility.ts, docs/EMPACOTADOR-UPLOAD-v1.md, todos sob
+campus_app; CONTRATO-CAMPO-v1.txt; relatos recentes dos chats EMPACOTADOR,
+EDITOR DE MAPAS e APP SIGABEM indicados na solicitação.
+
+O bundle de navegação existente usa campus-accessible-navigation, schema 1/2.
+O documento do Empacotador propõe review_resources opcional no schema 2 e
+um ZIP de retorno sigabem-field-review, schema_version 1. Esta proposta
+detalha ESSE retorno; não cria outro formato concorrente. Campos novos abaixo
+são candidatos ao contrato compartilhado, ainda sujeitos a alinhamento.
+O importador atual conserva manifesto e áudio; não conserva esquemas.
+Aceitar campos extras não significa oferecer o modo anotado.
+O antigo gragoata-field serve a missões/resultados de outro fluxo: não será
+aceito como revisão SigaBem por simples renomeação ou conversão implícita.
+
+O exemplo A → B referencia pacote gragoata-1e0fb879273e4c63, versão 1.0.1,
+campus df90f491-054c-4bd1-8c94-f74153cdd5c3, revisão 2237 e rota
+8a2c687aeecf4838. O chat do Editor informa revisão 2239: já existe um caso
+real de versões diferentes, mas isso não prova alteração em cada objeto.
+O exemplo C4 é sintético e não comprova ocorrência em campo.
+
+Modo normal segue padrão/canônico, sem controles de anotação. Recursos no
+bundle não ativam o modo anotado. Anotar requer usuário pré-cadastrado e
+autorizado ao repositório; não requer publicador; cadastro simples não basta.
+O revisor não atribui essas permissões e não toma hash por prova de autoria.
+Nenhum comando de revisão avança ou confirma posição física no SigaBem.
+
+2. ARQUITETURA LOCAL PROPOSTA
+
+Módulo independente no projeto, com interface local e armazenamento SQLite
+próprio, sem escrita no banco do Editor ou nos projetos do Empacotador.
+Arquivos originais e anexos ficam em acervo local indexado por SHA-256.
+Importação, visualização, filtros, reprodução e exportação não dependem de
+rede, IA, tokens, CDN, mapas externos ou serviços de síntese de voz.
+
+Camadas: leitor/validador do contrato compartilhado; acervo de evidências;
+índice de consulta; análise e histórico de decisões; comparador opcional de
+fontes locais; exportador de encaminhamentos. A escolha do toolkit e da
+distribuição instalável fica para a implementação, após fechar o contrato.
+
+Separação de dados:
+- Importações: arquivo recebido, hash, data, resultado, partes e proveniência.
+- Relatos: payload original imutável, IDs, referências e anexos originais.
+- Contexto: snapshots de esquema/textos/objetos, com versões e hashes.
+- Análise: notas do revisor, classificação, decisões e propostas separadas.
+- Histórico: eventos com autor local, instante, motivo e estado anterior/novo.
+- Encaminhamentos: seleção aprovada, destino, versão-base e recibos futuros.
+
+Gravação atômica por pacote/parte validada; lote pode conter sucessos e
+falhas independentes. Falha de disco ou encerramento não deve produzir
+relato parcialmente salvo. Backup inclui banco, originais e anexos; exportar
+encaminhamento não substitui backup e não remove o material recebido.
+
+3. TELAS PROPOSTAS — ESBOÇOS DE CONTEÚDO, NÃO APLICATIVO
+
+T1 — Entrada / Importações
+  REVISOR DE ANOTAÇÕES                 [Importar arquivos] [Backup]
+  Pacote | mapa/versão | relatos novos | repetidos | integridade | contexto
+  arquivo-1.zip | ... | 3 | 0 | válido | completo
+  arquivo-2.zip | ... | 0 | 3 | válido | anexos pendentes
+  [Ver diagnóstico] [Importar válidos] [Cancelar]
+Escolha múltipla de arquivos, além de arrastar. Prévia antes da gravação;
+diagnóstico por arquivo com caminho e motivo, sem expor credenciais.
+Duplicado, incompatível, inválido e incompleto são resultados diferentes.
+
+T2 — Caixa de revisão
+  [Mapa] [Versão] [Rota] [Trecho] [Categoria] [Situação] [Limpar filtros]
+  [Busca textual] [Temporalidade] [Conflitos] [Anexos ausentes]
+  Relato | origem | trecho | localização textual | categoria | situação
+  [Abrir selecionado] [Preparar encaminhamento]
+Filtros combináveis; contagem anunciada; lista/tabulação sem mapa obrigatório.
+Mapa/versão sempre visíveis: relatos de versões distintas não se misturam
+silenciosamente. Número exibido de segmento não substitui o ID original.
+
+T3 — Detalhe de uma anotação
+  A → B / pacote 1.0.1 / fonte 2237 / ID da anotação
+  [Anterior] [Próxima] [Voltar aos resultados]
+  RELATO ORIGINAL (somente leitura): texto, instante, autor declarado,
+  categoria, observado/hipótese/desconhecido e situação da coleta.
+  LOCALIZAÇÃO: [Esquema] [Descrição equivalente]
+  "Área C4, esquema proposal-1, localização aproximada; não é posição GPS."
+  [Ampliar] [Reduzir] [Ajustar visualização] — C4 continua a mesma área.
+  CONTEXTO: rota/trecho/segmento/instrução, texto original e referências.
+  ÁUDIO: [Reproduzir original] [Pausar] ou "Áudio original não incluído".
+  FOTOS: miniaturas nomeadas, legenda, ampliar e indicação de arquivo ausente.
+  ANÁLISE DO REVISOR: notas, temporalidade, destino e proposta de correção.
+  [Salvar análise] [Alterar situação com justificativa] [Ver histórico]
+Esquema destaca a área inteira da célula, com contorno e preenchimento.
+Ponto marcado recebe símbolo de aproximação, não aparência de medição exata.
+Legenda/texto não dependem de cor. Texto equivalente descreve localização,
+ordem do percurso, referências, ramificações e dados desconhecidos.
+
+T4 — Comparação com fonte atual (opcional)
+  [Selecionar exportação local do Editor ou bundle atual]
+  Original revisado | Atual selecionado
+  Revisão/IDs/hashes | Revisão/IDs/hashes
+  Resultado: idêntico / alterado / removido / dividido / não resolvido.
+  [Registrar correspondência proposta] [Manter conflito aberto]
+Mostrar diferenças de geometria, conectividade, atributos, texto e áudio
+separadamente. O esquema original permanece acessível. Sem fonte atual:
+"Comparação não realizada", jamais "sem conflitos".
+
+T5 — Encaminhamentos
+  [Editor: geometria/dados] [Empacotador: roteiro] [Empacotador: áudio]
+  Seleção | proposta | versão-base | conflitos | evidências | situação
+  [Prévia do relatório] [Exportar encaminhamento]
+Uma anotação pode gerar itens em mais de um destino, unidos pelo mesmo ID.
+Exportar não significa aplicar, publicar, corrigir ou gerar novo áudio.
+
+T6 — Histórico / acompanhamento
+  recebida → em análise → aceita → correção realizada → verificada
+  Ramificações: precisa de esclarecimento; rejeitada; reabertura justificada.
+  Evento | revisor | data | motivo | evidência | versão do resultado
+
+Acessibilidade transversal: ordem de foco previsível, foco visível, títulos
+semânticos, campos rotulados, tabelas com cabeçalhos, erros ligados aos campos,
+atalhos opcionais, retorno do foco após diálogos e ausência de armadilhas de
+teclado. Abrir esquema, foto ou áudio não dispara reprodução nem muda seleção
+silenciosamente. Informação espacial disponível por texto; fotos com legenda
+original e descrição adicional humana separada, sem inventar conteúdo visual.
+
+4. CONTRATO DE IMPORTAÇÃO — PERFIL PROPOSTO DO FORMATO COMPARTILHADO
+
+Envelope: ZIP sigabem-field-review, schema_version:1, com review.json na raiz.
+Não usar o manifest.json do bundle de navegação como se fosse review.json.
+
+Estrutura lógica, com nomes finais de subpastas a alinhar:
+  review.json                  metadados, annotations e referências
+  integridade.json             caminho, tamanho, tipo e SHA-256 dos arquivos
+  relatorio.txt                representação humana, nunca fonte dos vínculos
+  review/index.json            índice dos recursos pertinentes
+  review/schemes/...           snapshots estruturados e SVG estático opcional
+  photos/...                  fotografias efetivamente exportadas
+  audio/...                   somente áudios pertinentes incluídos, opcionais
+
+integridade.json cobre todos os arquivos de conteúdo, inclusive review.json,
+exceto ele próprio. Seu hash e o hash do ZIP são calculados e registrados
+externamente pelo importador. Sem hash circular, sem alegação de assinatura.
+Não executar HTML/SVG recebido; relatório padrão TXT e exibição sanitizada.
+
+Campos já previstos pelo Empacotador, aqui com obrigatoriedade proposta:
+- format, schema_version, review_id, session_id, created_at, completed,
+  source_bundle e annotations: obrigatórios; completed:false é normal e válido.
+- source_bundle: package_id, version, sha256 e source_revision; acrescentar
+  campus_id para identificar o mapa. map_name apenas para exibição. Manter
+  version do retorno mapeado explicitamente a package_version do manifesto.
+- annotations: annotation_id, timestamps, category, relato original,
+  referências aplicáveis, location opcional e photo_refs (pode ser vazio).
+  Nomes definitivos de relato/timestamps/referências ainda não congelados
+  na proposta-base: devem ser fixados conjuntamente, não inferidos por cliente.
+- Categorias preservam o vocabulário proposto: bueiro, falha, obstrução,
+  evento, conectividade, bifurcação, rampa, trecho, roteiro, áudio, outro.
+- Referências reutilizam route_id, section_id, segment_id, instruction_id,
+  node/POI IDs e audio_id existentes. Ausência legítima é explícita; não
+  obrigar segmento para crítica geral de roteiro nem inventar ID para bifurcação
+  faltante. Identificar o objeto existente relacionado e descrever a ausência.
+- Áudio: audio_id, sha256, text_hash e texto efetivamente relacionado; incluir
+  também referência ao áudio de trecho, visão geral ou despedida quando for
+  esse o alvo. Não pressupor que todo áudio pertence a uma instrução.
+- Fotos: ID, caminho, MIME, tamanho, SHA-256, legenda e vínculo com anotação;
+  instante e dados de captura apenas quando conhecidos. Não exigir GPS nem
+  inferir posição da foto a partir de célula ou EXIF.
+
+Complementos candidatos a alinhar no mesmo schema em preparação:
+- temporalidade: temporária, permanente ou desconhecida; instante observado,
+  período/validade quando informado e grau observado/hipótese/desconhecido.
+  Categoria não determina automaticamente temporalidade.
+- Registro de disponibilidade por recurso: incluído, omitido intencionalmente,
+  indisponível na origem ou esperado em outra parte; razão e hash esperado.
+- Versão do aplicativo exportador e capacidades obrigatórias/opcionais do
+  retorno. Versão maior desconhecida ou capacidade obrigatória desconhecida
+  bloqueia importação operacional; preservar arquivo para diagnóstico.
+- Exportações parciais: novo review_id por exportação, mesmo session_id e IDs
+  das anotações preservados. Divisão de UMA exportação usa o mesmo review_id,
+  com part_id, part_index, part_count e índice/hash lógico comum. Essa distinção
+  precisa de aceite do APP para não confundir reexportação com colisão.
+- Digest de anotação: acordar serialização canônica JSON determinística e
+  incluir relato, referências e hashes dos anexos; excluir caminhos de transporte,
+  partes e decisões locais. Comparar conteúdo, não nome de arquivo ZIP.
+
+Cada parte deve carregar metadados mínimos e descrever recursos ausentes;
+partes podem chegar fora de ordem. Anexos recebidos depois completam o acervo
+sem alterar relato. Índices divergentes do mesmo review_id geram conflito.
+
+5. REFERENCIAL ESPACIAL E CONTEÚDO MÍNIMO
+
+Reutilizar location v1: scheme_id, scheme_version, scheme_sha256,
+coordinate_system, extent, orientation, grid, cell, position_normalized,
+method, uncertainty e source_geometry_refs; descrição textual complementar.
+O referencial fica no próprio location ou em snapshot imutável incluído e
+verificado. Só hash, URL ou ID de segmento é insuficiente para localização.
+
+Origem normalizada superior esquerda, u/v entre 0 e 1; colunas A…Z, AA…;
+linhas de cima para baixo. Célula interior inclui borda esquerda/superior e
+exclui direita/inferior; u/v=1 pertence à última coluna/linha. Zoom, dispositivo,
+recorte de visualização e pan não redefinem extensão, origem ou grade.
+
+No exemplo 8x8 existente, C4 cobre u=[0,25;0,375), v=[0,375;0,5).
+method:cell conserva position_normalized:null e uncertainty.kind:cell_area,
+com bounds [0.25,0.375,0.375,0.5]. Não gerar centroide como local observado.
+method:pointer/keyboard conserva posição marcada, célula correspondente e
+uncertainty.kind:approximate_point; precisão métrica desconhecida não é zero.
+method:text permite localização apenas descrita. Sem localização, declarar
+"não informada", não atribuir início do segmento. Célula/ponto incoerentes
+devem produzir diagnóstico, não correção silenciosa.
+
+Para EPSG:4326, ordem longitude/latitude explícita. Para esquema distorcido,
+scheme-local e georeference:null, salvo transformação documentada e válida
+para aquele esquema/versão, com domínio e erro conhecidos. Não interpolar
+GPS de desenho arbitrário. Transformar uma área não elimina sua incerteza.
+source_geometry_refs preserva IDs, revisão/hash e geometria pertinente da
+fonte; vínculo não significa que o usuário marcou ponto exato sobre a linha.
+
+Mínimo autossuficiente de cada revisão: identidade/hash da fonte; identificação
+do sentido e nomes de origem/destino; trecho e instruções pertinentes com texto
+literal; referências de áudio e presença/ausência; relato/fotos; referencial
+espacial completo, descrição equivalente e geometria contextual pertinente
+(nós/ramos necessários à compreensão). Copiar uma vez cada recurso usado por
+várias anotações. Não duplicar todo o mapa nem todos os áudios.
+
+Para a v1, copiar integralmente o pequeno esquema pertinente já versionado.
+Não recortar sua extensão para diminuir o arquivo: isso mudaria C4. A tela
+pode recortar a visualização mantendo as coordenadas globais. Se futuramente
+um esquema parcial for necessário, preservar referencial pai e vínculos, com
+capacidade própria alinhada. Pacote legado sem esquema admite revisão textual
+com ausência explícita; recurso prometido e faltante não é legado válido.
+
+6. VALIDAÇÃO, INTEGRIDADE E DUPLICAÇÃO
+
+Pipeline: inspecionar ZIP sem executar → validar limites/paths → verificar
+hashes → validar schema/capacidades → resolver referências → classificar
+duplicações/conflitos → prévia → gravação atômica.
+
+Propor inicialmente os limites atuais do app: 50 MiB comprimidos, 200 MiB
+expandidos, 2.000 entradas por parte. Medir também bytes realmente expandidos;
+validar orçamento acumulado de lote/espaço livre e dimensões de imagem.
+Limites de WhatsApp não constituem contrato e não são presumidos.
+Rejeitar paths absolutos, ../, drives, barras ambíguas, links, nomes repetidos
+ou colidentes no Windows, arquivos ativos e formatos inesperados. Verificar
+MIME pelo conteúdo, UTF-8, coordenadas finitas, enums, IDs únicos, referências,
+hashes de texto/áudio e coerência do snapshot com sua identidade.
+
+Erro estrutural/hash incorreto: pacote recusado operacionalmente, original
+preservado em área de diagnóstico; não mostrar evidência adulterada como válida.
+Omissão declarada de áudio/foto: importar com aviso de contexto incompleto.
+Parte faltante: importar registros verificáveis como incompletos e impedir
+conclusão de verificação que dependa daquela evidência. Recurso gráfico inválido
+nunca deve ser usado; relato recuperável só em fluxo explícito de diagnóstico,
+sem fabricar localização ou esconder a falha de integridade.
+
+Deduplicação em camadas:
+- Mesmo SHA-256 do ZIP: já recebido, sem nova cópia lógica.
+- Mesmo review_id/part_id e mesmo conteúdo: idempotente.
+- Mesmo annotation_id e digest: um relato, múltiplas proveniências registradas.
+- Mesmo ID com conteúdo diferente: conflito de identidade; guardar ambas as
+  versões imutáveis, bloquear fusão automática e permitir análise humana.
+- IDs diferentes e texto/fotos semelhantes: possível duplicação, apenas aviso.
+IDs são avaliados também com identidade do projeto/fonte para diagnosticar
+colisões entre mapas; não unir relatos de projetos distintos por coincidência.
+Correção posterior do autor deve criar novo registro com relação explícita
+ao anterior, a alinhar com APP; jamais sobrescrever relato já recebido.
+
+7. ESTADOS, DECISÕES E CONFLITOS
+
+Importação válida cria recebida. Iniciar revisão leva a em análise. Dali:
+aceita, rejeitada ou precisa de esclarecimento; esclarecimento retorna a
+em análise com resposta anexada, sem editar o relato original.
+Aceita significa procedência reconhecida, não correção aplicada.
+Correção realizada exige referência ao artefato/revisão resultante e ações
+concluídas; verificada exige conferência registrada, método, revisor e data.
+Falha de conferência retorna a em análise com justificativa. Reabrir decisão
+sempre acrescenta evento. Rejeição exige motivo; nenhum estado apaga evidências.
+Quando há vários encaminhamentos, acompanhar cada um e só declarar conclusão
+global após os itens necessários. Ocorrência temporária resolvida em campo
+pode ter evidência própria, sem exigir criação de POI ou mudança permanente.
+
+Comparar versão-base e atual por identidade da fonte, revisão e hashes dos
+objetos pertinentes, além de texto/áudio. Versão global diferente é alerta;
+objeto demonstravelmente inalterado pode continuar compatível. Sem dados
+suficientes: conflito não resolvido, não presumir equivalência.
+Segmento removido: exibir original e ausência. Dividido: usar linhagem explícita
+pai→filhos e revisões; mostrar todos os candidatos/interseções e a incerteza.
+Não escolher filho por proximidade nem pelo centro da célula. Fusões seguem
+a mesma regra. Sem linhagem, correspondência humana registrada é proposta,
+nunca reescrita retroativa. Renumeração não invalida ID estável.
+Mudanças de nós, geometria, sentido, grade e esquema são avaliadas separadamente.
+
+8. ENCAMINHAMENTOS E RETORNO
+
+Exportar uma derivação do mesmo acervo: originais sigabem-field-review
+preservados, relatório legível e documento estruturado de decisões separado.
+Nome/schema exato deste documento deve ser incorporado ao contrato compartilhado
+com Editor e Empacotador; não anunciar importação existente nesses aplicativos.
+
+Cada item precisa: ID estável do encaminhamento, annotation_ids e hashes,
+destino/domínio (geometria/dados, roteiro, áudio), justificativa, proposta,
+referências originais, versão/hash-base, contexto/anexos, localização/incerteza,
+temporalidade, conflitos, pré-condições, critérios de verificação e histórico.
+Destinatário compara a base antes de editar. Não exportar comandos executáveis
+ou patches automaticamente aplicáveis nesta versão.
+
+Editor recebe geometria, conexões, rampas e dados permanentes/temporários
+explicitamente distinguidos. Empacotador recebe roteiro e áudio como itens
+separados; mudança de texto pode exigir novo áudio, mas não o regenera.
+Novo áudio mantém Ana, F3, aceleração 15%; áudio original preserva a voz real
+que havia no pacote. Só reproduzir arquivo que corresponda ao hash original,
+incluído ou localizado em bundle local; não substituir por áudio atual de ID igual.
+
+Recibo futuro deve ligar encaminhamento, resultado, revisão/pacote/hash novo
+e responsável. Nesta primeira versão, evidência de retorno pode ser registrada
+manualmente; ela não muda automaticamente para verificada.
+
+9. PLANO E CRITÉRIOS DO PRIMEIRO TESTE A → B
+
+Etapa 1 (esta entrega): proposta, telas e contrato com pendências explícitas.
+Etapa 2 futura: congelar exemplos e schema conjunto; aprovar matriz de erro,
+partes, IDs e referencial. Não iniciar implementações divergentes.
+Etapa 3 futura: importação/acervo local, consulta acessível e estados.
+Etapa 4 futura: comparação de versões e encaminhamentos sem aplicação automática.
+Etapa 5 futura: ensaio completo de A → B, incluindo sessão interrompida.
+
+Cenários de aceite previstos, ainda NÃO executados:
+1) Anotar C4 e ponto aproximado via teclado/toque; exportar antes de concluir;
+   reabrir offline em outra tela/zoom e manter a mesma área/referencial.
+2) Relato sem localização, erro de bifurcação sem ID próprio e crítica ao áudio
+   de trecho; todos compreensíveis com textos pertinentes sem mapa instalado.
+3) Foto, áudio presente e áudio omitido; tocar apenas original verificado.
+4) Reimportar ZIP, reexportar sessão e receber partes fora de ordem: zero
+   duplicação de relatos e nenhuma perda de análise local.
+5) Hash errado, arquivo faltante não declarado, ZIP inseguro, capacidade
+   desconhecida e colisão de ID: diagnóstico e nenhuma gravação parcial.
+6) Fonte 2237 versus fonte atual selecionada; simular divisão/remoção com
+   exemplos de teste identificados como sintéticos, sem alterar mapa real.
+7) Esquema distorcido sem transformação: nenhuma coordenada GPS inferida.
+8) Aceitar → encaminhar → registrar correção → verificar; exportar sozinho
+   não avança estado de correção nem navegação física.
+9) Navegar tudo por teclado/leitor de tela; verificar foco, mensagens, texto
+   espacial equivalente e filtros. Interromper gravação/reabrir/recuperar backup.
+10) Desconectar rede: importar, consultar, filtrar e exportar sem IA/tokens.
+
+10. PENDÊNCIAS DE ALINHAMENTO REGISTRADAS
+
+APP SIGABEM: campos definitivos de annotation, estabilidade dos IDs, digest
+canônico, regra review_id/session_id/partes, preservação dos recursos locais,
+exportação parcial, evidência de autorização sem credenciais e comportamento
+offline/expiração/revogação. Preservar e permitir recuperar/exportar relatos
+já feitos; não tomar a política offline sugerida pelo Empacotador como aprovada.
+
+EMPACOTADOR: índice/hashes finais, pacote mínimo pertinente, versão/capabilities,
+congelamento de grade/extent e nomenclatura de fonte. Há variação entre
+source.source_sha256 no texto e source_bundle_sha256 no exemplo; definir
+distintamente hash do snapshot e do ZIP, sem usar um no lugar do outro.
+Definir version do retorno versus package_version da fonte, mantendo mapeamento
+explícito. Validar identidade do esquema quando contexto/grade mudar.
+
+EDITOR: confirmar identidade persistente do mapa, revisões por objeto,
+estabilidade de IDs, exportação de linhagem após divisão/fusão/remoção,
+geometria original e atributos de rampa; formato de comparação e recibo.
+No momento da consulta, seu diagnóstico estava em andamento; não há aceite
+conjunto presumido. Não confundir revisão 2239 informada com base do exemplo 2237.
+
+TODOS: fixar schema legível por máquina e fixtures de ida/volta; política de
+EXIF/retenção (proposta: remoção de EXIF no exportador apenas como cópia derivada
+declarada, nunca edição silenciosa do recebido); limites de anexos/partes;
+documento de decisões/encaminhamentos e critérios para evidência incompleta.
+Essas pendências não alteram os contratos vigentes nem habilitam o modo anotado.

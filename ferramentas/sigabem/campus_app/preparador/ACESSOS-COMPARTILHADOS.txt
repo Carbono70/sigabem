@@ -1,0 +1,29 @@
+ACESSOS COMPARTILHADOS — 15/11/2026
+
+shared_arrival agora atende à interconexão: acesso elegível com identidade de nó
+explícita, pertencente à rede. Não usa proximidade geométrica. Se as localidades
+compartilham um nó elegível, não se cria percurso artificial entre outros acessos.
+Campos connected e shared_access distinguem os casos; unavailable conta somente
+access_pending/disconnected. all_pairs_have_route preserva o nome do contrato
+anterior, mas representa interconexão atendida por trajeto OU acesso compartilhado.
+
+A geração em lote registra shared_access sem incrementar unavailable nem gerar
+rota vazia/desnecessária. A revisão de interconexão não bloqueia por esse motivo.
+Gates de inatividade, disponibilidade, referências, acesso habilitado e ligação
+explícita permanecem em vigor; não há aprovação física ou caminhada automática.
+
+internal_locality_texts schema1 mantém registros por locality_id, com arrival_text
+e departure_text inicialmente vazios e review_status draft. Repetir o teste não
+sobrescreve textos preenchidos. Campos ficam em Localidades e acessos, na seção
+Chegada e saída dos destinos internos. Não vinculados automaticamente como áudio
+ou instrução executável: são rascunhos para preenchimento posterior. Não substituem
+os textos de entrada/saída já existentes. Não exigem atualização do mapa/app.
+
+Projeto f3ed864672bd490b, fonte2465: 1406pares,1374 com percurso de rede,
+32 compartilhados,0 impedimentos. São26localidades com52campos internos vazios.
+Backup integral: backups/f3ed864672bd490b-before-shared-access-r3.json
+(inicialização da revisão3 para4).
+Dados fonte, seleção, rotas, textos anteriores e áudios comparados e preservados.
+Evidência: dados/empacotador/qa/shared-access-activation.json.
+Validação:137testes aprovados, incluindo fluxo/API, falta de nó, preservação de
+rascunhos e geração sem rota artificial. Nada publicado.

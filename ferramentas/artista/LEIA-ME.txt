@@ -1,0 +1,104 @@
+ATELIÊ / GRAGOATÁ — aplicativo independente, versão inicial 1.0
+
+DOCUMENTAÇÃO TÉCNICA CONSOLIDADA — 28/11/2026
+Abra dados/documentacao/sistema/11-ferramentas-complementares.html a partir da raiz instalada.
+O índice geral está em dados/documentacao/sistema/index.html e inclui
+explicações da implementação e referência integral do código com linhas.
+As instruções e entregas históricas abaixo permanecem preservadas.
+
+
+Abrir: execute Iniciar.cmd. Endereço local: http://127.0.0.1:8877
+Encerrar: execute Parar.cmd. Fechar a aba não encerra o servidor local.
+O aplicativo usa Python 3.12+ e bibliotecas padrão, sem instalação adicional
+para editar, salvar ou exportar. Todos os recursos de execução são locais.
+
+INDEPENDÊNCIA
+Este aplicativo possui seus próprios arquivos, banco e referências copiadas.
+Não escreve no Cartógrafo nem no Mapa de acessibilidade do Gragoatá.
+Nenhuma importação nos aplicativos de origem é feita ao exportar um fundo.
+O material produzido será entregue em arquivos para uso posterior.
+
+DESENHO INICIAL
+511 objetos propostos: 30 contornos de edificações copiados, pista de atletismo,
+25 caminhos, 5 ruas, 6 estacionamentos, 22 gramados, 420 candidatas de copa e
+2 objetos de fundo. O desenho não contém carros.
+Áreas e vegetação precisam de revisão; as copas sugeridas não são um inventário
+de árvores. A ortofoto é de 2019. A data de aquisição do mosaico é desconhecida.
+A referência sem carros foi produzida por Imagegen e pode reconstruir detalhes;
+use as imagens originais para verificar posições e limites.
+
+COMEÇAR
+O editor abre a amostra da pista e dos blocos. Campus inteiro mostra o conjunto.
+Selecione a camada à esquerda antes de desenhar. O olho controla visibilidade;
+o cadeado bloqueia a edição. A opacidade da camada selecionada aparece abaixo.
+As três referências fotográficas têm opacidade independente; use Sobrepor,
+Fotografia ou Comparar para consultá-las.
+
+V seleciona e move; Shift + clique seleciona vários objetos.
+H ou Espaço + arrastar move a vista. A roda do mouse muda o zoom.
+P cria áreas; L cria caminhos; T insere árvores; E edita vértices.
+Enter ou duplo clique conclui um desenho; Esc cancela.
+Na edição de vértices, clique nos pontos pequenos para inserir e Alt + clique
+em um vértice para removê-lo. Shift restringe o desenho a direções de 45 graus.
+A curva usa três cliques: início, controle e fim.
+Retângulos e elipses são desenhados por arraste; podem ser girados depois.
+Setas deslocam a seleção; Shift + seta aumenta o passo.
+Ctrl+D duplica; Delete envia para a lixeira; Ctrl+Z desfaz; Ctrl+Shift+Z refaz.
+
+PROPRIEDADES
+Com um objeto selecionado, o painel direito permite alterar nome, camada,
+cores, espessura e transparência. Árvores têm raio de copa. Girar / tamanho
+transforma a seleção. Marque Revisado após conferir a interpretação.
+Sem seleção, o painel controla o estilo padrão e a ordem visual da camada.
+O estilo individual prevalece sobre o padrão. Grama fica abaixo dos prédios
+e árvores acima, mesmo pertencendo ao mesmo grupo Vegetação.
+As operações de união e divisão apresentam uma confirmação com o número de
+objetos resultantes; recortes criam vazios verdadeiros nos polígonos.
+
+SALVAMENTO E RECUPERAÇÃO
+O banco é data/atelie.sqlite3, exclusivo desta aplicação. Cada alteração cria
+uma revisão transacional com cópia do documento. A mensagem Salvo aparece
+somente após confirmação pelo servidor. Histórico permite restaurar uma revisão
+como nova edição. Lixeira recupera objetos removidos com seus identificadores.
+A recuperação do navegador conserva mudanças ainda não confirmadas.
+Em conflito entre janelas, a gravação é interrompida e sua cópia pode ser
+exportada em JSON. Não recarregue sem preservar essa cópia.
+Backups SQLite verificados são criados ao iniciar e a cada 30 minutos enquanto
+o servidor estiver aberto, na pasta própria data/backups deste aplicativo.
+Exporte periodicamente o projeto portátil e guarde-o em outro dispositivo.
+Não há retenção automática: o banco cresce com o histórico de revisões.
+
+EXPORTAÇÕES
+SVG: vetor por grupos/camadas, com coberturas, sombras e copas.
+PNG: imagem artística das camadas visíveis, com ou sem fundo transparente.
+GeoJSON: coordenadas WGS84; curvas densificadas e controles nos metadados.
+JSON: projeto editável; fotografia permanece em arquivos separados.
+ZIP portátil: projeto.json, referências locais, lista de revisões e snapshot
+historico-completo.sqlite3 com o histórico integral.
+Para recuperar o ZIP: extraia, preserve assets e abra projeto.json pelo menu
+Exportar > Abrir projeto JSON em uma instalação deste aplicativo.
+O histórico completo acompanha o ZIP como banco de arquivo. Abrir o JSON cria
+uma nova revisão e não substitui o histórico do banco em uso.
+Pacote de fundo: PNG, world file .pgw e georreferencia.json (EPSG:3857).
+As imagens exportadas estão em Web Mercator, não em latitude/longitude linear.
+O pacote fornece os limites WGS84 para localização e a transformação métrica.
+Exportar só produz arquivos. Nenhuma aplicação de origem é alterada.
+
+LIMITES DESTA VERSÃO
+O resultado inicial é uma interpretação para revisão, não um levantamento.
+Nenhuma árvore ou superfície foi conferida em campo. Algumas passagens podem
+estar encobertas nas fotos. A divisão usa uma linha reta definida por dois pontos.
+O encaixe atua em vértices, não em uma rede topológica compartilhada.
+Não inclui PDF/GeoTIFF nativos; SVG e PNG podem ser impressos em outros programas.
+O editor suporta computador com mouse; a experiência principal é para desktop.
+
+PASTAS
+web/: interface, renderizador e bibliotecas locais.
+assets/: cópias fotográficas independentes e derivado sem carros.
+data/: desenho inicial, banco real e logs deste aplicativo.
+audit/: cópia da base de origem usada na preparação, registros e verificações.
+scripts/: preparação reproduzível do desenho inicial (Pillow e NumPy).
+tests/: verificações isoladas de persistência, exportação e geometria.
+
+O arquivo PROJETO.txt registra a proposta inicial. A orientação posterior do
+usuário prevalece: não criar importadores nem mudar qualquer aplicativo de origem.

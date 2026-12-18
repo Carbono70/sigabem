@@ -1,0 +1,30 @@
+CAMINHADA — entrega integrada — 08/11/2026
+
+Implementação concluída na prévia Lovable, revisão f338ef06fde9c11867b2d31c16abff3619b63bf4. Agente concluído e compilação de produção aprovada; publicação não realizada.
+
+Escopo: novo tipo Caminhada, independente de segmentos/piso tátil. Submodos Caminho acessível e Circulação geral. Missão com início/fim (aberto ou circuito), operador, passagens ordenadas e linha sugerida opcional. Pontos manuais ficam na missão, sem modificar o Mapa operacional.
+
+EMPACOTADOR: seção10 Caminhada, http://127.0.0.1:8775. Criação/exportação com mapa offline, pontos de referência ou manuais, sentidos, operador/contato opcional e reexportação estável. Documento campus_app/preparador/CAMINHADA.txt.
+
+Assistente: https://lovable.dev/projects/1f9621f7-48b5-4959-b71d-931129c38687. Importação/preview, lista de execuções datadas com exclusão confirmada, localização manual, vídeo contínuo e passagens manuais, ocorrências/bloqueios/desvios, fotos opcionais durante/depois, sensores disponíveis e ZIP offline. Pular um ponto não inventa visita: retorno parcial honesto. Gravar novamente cria nova execução e preserva a anterior. Originais, congelamento e diagnóstico mantidos; sem upload automático.
+
+PISO TÁTIL: http://127.0.0.1:8766/walking. Prévia antes do recebimento, vídeo/eventos/fotos e planejado separado do GPS observado. Pontos visitados/bloqueados/não visitados, revisão humana, conflito e deduplicação com fingerprint dos arquivos vinculados (inclui telemetria). Não aplica contagem de placas táteis, certificação de acessibilidade ou atualização automática do Mapa.
+
+Contrato canônico: video_tatil/CONTRATO-CAMINHADA-v1.txt. Envelope gragoata-field schema2, módulo walking versão1; perfis táteis existentes preservados. Circuito não corrige nem garante precisão do GPS. Referências de tempo não são criadas para sensores indisponíveis.
+
+Prova inicial de intercâmbio: revisão66cc8132912913c9a78d7a33a3b09cf8be8af35a.
+- Fonte real EMPACOTADOR: cinco missões sintéticas, ZIP61a02dc4439d79c9c093fcf2f39c7d201c29a7f8beb25602e5d18a3f4e0ec2a0, em campus_app/preparador/verification/walking/fixture/mission-exports.
+- Exportador real do Assistente em navegador isolado com gravador/relógio controlados: vídeo MP4 original6s/31859bytes/SHA1ce50edffd46f9de1692688a0709a67e15b8bc72af5263f44badcf7b97004d47. Cinco retornos, incluindo parcial com bloqueio e ocorrência com foto PNG opcional.
+- field_assistant/results-walking-66cc813/app-report.json e receiver-report.json: PASS. Missões literais/operador/tempos/status e bytes conferidos; prévia sem escrita; reenvio sem duplicatas.
+- PISO verificou independentemente os cinco arquivos em base temporária; vídeo decodificado integralmente e reproduzido no Chrome, salto para eventos, foto e parcial/bloqueado. Prova output/contrato-caminhada-v1/prova-app-66cc813/receiver-independent.json e ui/verification.json.
+- Testes locais de preparação24/3arquivos e integração35/4arquivos passaram. Lovable informou303/43arquivos no ensaio EMP; revisão de reprodução posterior informou307testes. Ensaios UI separados usaram MediaRecorder nativo/canvas, sem mídia operacional.
+
+Fechamento da versão final:
+- Lovable informou329testes aprovados e build de produção OK. Corrigidos cache de reprodução (sensores/notas não reabrem vídeo), preservação/download readonly de fotos e mapa com posição GPS recente antes de gravar, um círculo de precisão e centralização na missão. Validações de IDs/textos/tempos/referências/limites alinhadas à fonte Python fornecida, mantendo serialização e originais aprovados.
+- Ensaio local final em Chrome isolado com fonte espelhada da revisão f338ef06 regenerou cinco ZIPs pelo código real: field_assistant/results-walking-final/result-*.zip. browser-report.json registra fonte e metadados literais; receiver-report.json registra PASS nas cinco missões. Missões/operador/tempos/status/bytes e ausência de duplicação novamente conferidos em WalkingStore temporário.
+- Verificação local final: 69testes em10arquivos passaram (Caminhada, paridade, fontes EMP, fotos readonly, reprodução, GPS ao vivo, rotas offline, contrato3 e relógio de gravação).
+- Prova independente66cc813 permanece preservada separadamente; não foi apresentada como teste de câmera física nem como publicação. As revisões posteriores não alteraram a serialização aprovada.
+- Serviço8766 confirmado ativo com correção do fingerprint de telemetria, semjob e sem importação de fixtures operacionais. EMP8775 também atualizado.
+
+Publicação não realizada. Ensaio físico Safari/iPhone, permissões/câmera/armazenamento, compartilhamento nativo real e reabertura offline instalada ainda precisam ser testados. Roteiro: field_assistant/TESTE-FISICO-CAMINHADA.txt. Não foi alegada paridade integral de todas as geometrias GeoJSON arbitrárias; as bases reais do emissor usado passaram no ciclo completo.
+Limites mantidos: ZIP200MiB e conteúdo expandido256MiB; não há recompressão ou divisão automática de uma caminhada. Os testes sintéticos curtos não validam capacidade de vídeos longos no aparelho.

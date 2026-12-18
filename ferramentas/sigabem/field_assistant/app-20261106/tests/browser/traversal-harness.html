@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ensaio sintético local de percurso</title></head><body><div id="root"></div><script type="module">
+import RefreshRuntime from '/@react-refresh';
+RefreshRuntime.injectIntoGlobalHook(window);window.$RefreshReg$=()=>{};window.$RefreshSig$=()=>type=>type;window.__vite_plugin_react_preamble_installed__=true;
+await import('/@vite/client');
+import React from '/node_modules/.vite/deps/react.js';
+import ReactDOM from '/node_modules/.vite/deps/react-dom_client.js';
+import '../../src/styles.css';
+import * as db from '../../src/lib/tactile/db.ts';
+import { parsePackage } from '../../src/lib/tactile/contract.ts';
+import { createTraversal, readTraversal } from '../../src/lib/tactile/traversal-store.ts';
+import { TraversalController } from '../../src/lib/tactile/traversal-controller.ts';
+import { Capture } from '../../src/lib/tactile/capture.ts';
+import { SensorSession } from '../../src/lib/tactile/sensors.ts';
+const { PreparedTraversal } = await import('../../src/components/tactile/PreparedTraversal.tsx');
+const h=React.createElement;
+const parsed=await parsePackage(new Uint8Array(await (await fetch('/tests/fixtures/tactile/missions-profile-2.zip')).arrayBuffer()));
+await db.importParsed(parsed);
+const snapshot=(await db.all('snapshots')).find(s=>s.mission.id===parsed.missions[0].id);
+const params=new URLSearchParams(location.search);
+const id=params.get('id');
+const work=id ? await db.get('executions',id) : await db.start(snapshot,snapshot.mission.segments[0].id);
+const draft=id ? await readTraversal(id) : await createTraversal(work.id,{version:1,captureMode:'express',traversalMode:'sequence',segments:[{id:'synthetic-a',revision:1,label:'Segmento sintético A',direction:'A-B'},{id:'synthetic-b',revision:1,label:'Segmento sintético B',direction:'B-A'}]});
+const sensors=new SensorSession(work.id);
+const capture=new Capture(work.id,sensors,()=>{});
+const canvas=document.createElement('canvas');canvas.width=480;canvas.height=270;
+const context=canvas.getContext('2d'); let frame=0;
+const timer=setInterval(()=>{context.fillStyle=frame++%2?'#227766':'#eecc66';context.fillRect(0,0,480,270);},80);
+capture.stream=canvas.captureStream(12);
+const controller=new TraversalController(draft,capture);
+if(id) await controller.resume();
+window.traversalTest={controller,capture,db,id:work.id,sensors};
+const mount=document.getElementById('root');
+ReactDOM.createRoot(mount).render(h(PreparedTraversal,{controller,camera:h('video',{ref:node=>{if(node){node.srcObject=capture.stream;void node.play();}},autoPlay:true,muted:true,playsInline:true,'aria-label':'Câmera sintética',className:'w-full aspect-video'}),renderMap:s=>h('div',{'aria-label':'Mapa de ensaio offline',className:'min-h-32 border border-border p-4'},s.label),renderEvidence:()=>null,startTake:()=>capture.start(),confirmVideo:id=>db.confirmMedia(id),renderVideo:id=>h('video',{controls:true,'aria-label':'Reprodução do vídeo',ref:node=>{if(node) void db.mediaBlob(id).then(blob=>{node.src=URL.createObjectURL(blob);});},className:'w-full aspect-video'}),onReady:row=>{window.traversalTest.ready=row;}}));
+window.addEventListener('pagehide',()=>{clearInterval(timer);capture.dispose();});
+</script></body></html>

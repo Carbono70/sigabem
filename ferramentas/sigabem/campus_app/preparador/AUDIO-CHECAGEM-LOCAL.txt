@@ -1,0 +1,82 @@
+CHECAGEM LOCAL DE ÁUDIO — ENSAIO E FERRAMENTA REUTILIZÁVEL
+
+O checker audio_quality.py transcreve gravações existentes com um modelo independente,
+sem conhecer o texto esperado. Compara depois a transcrição com synthesis_text.
+Não reescreve roteiros, não gera voz, não aprova áudios e não publica pacotes.
+Disponível na etapa 08 — Áudios, seção Checagem automática dos áudios.
+A ferramenta CLI continua disponível para ensaios independentes.
+
+AMBIENTE ISOLADO
+runtime/envs/audioqa e runtime/packages/audioqa, separados do estúdio de voz.
+Whisper small multilíngue convertido por Systran, CPU int8, português explícito,
+beam_size 5, sem prompt, sem hotwords, sem condicionamento ao texto anterior.
+Modelo e bibliotecas são baixados uma vez. A execução posterior usa arquivos locais,
+sem cobrança de API. Usa CPU/memória/energia; não significa custo computacional zero.
+Modelo fixado por revisão e SHA256: runtime/models/audioqa/faster-whisper-small/model-lock.json.
+Dependências efetivamente carregadas são registradas no relatório; PyAV 16.0.1 é
+necessário para esta combinação (a versão 19 apresentou incompatibilidade).
+
+USO NA INTERFACE
+Escolha o pacote em elaboração e abra 08 — Áudios. Selecione um trajeto, gravações
+marcadas na lista ou todas as gravações atuais. O filtro de texto é literal.
+O máximo por rodada é explícito; o resultado informa se a seleção foi limitada.
+Inicie a checagem e acompanhe a fila. É possível interromper a operação.
+Análises anteriores ficam em dados/empacotador/audio-quality/ID/ANÁLISE, fora
+dos arquivos de projeto e versões. Alertas têm botões para ouvir os pontos suspeitos.
+As transcrições são de clipes únicos referenciados pela seleção, não de clipes
+antigos sem uso. Não substitui a conferência das junções das playlists.
+
+USO CLI (a partir da raiz do SigaBem)
+1. Criar uma seleção de até 100 clipes únicos de um projeto, sem modificar o projeto:
+runtime/envs/voz/Scripts/python.exe -B ferramentas/sigabem/campus_app/preparador/audio_quality_project.py dados/empacotador/projects/ID.json --output dados/empacotador/qa/meu-teste/cases.json --contains "aproximadamente|voltar" --limit 50
+2. Executar a checagem:
+ferramentas\sigabem\campus_app\preparador\Conferir-audios-local.cmd dados\empacotador\qa\meu-teste\cases.json dados\empacotador\qa\meu-teste\resultado
+3. Abrir report.html. Áudios são incorporados ao HTML e os botões levam aos pontos
+suspeitos, com margem para ouvir o contexto. Tempos de palavras são estimativas.
+
+CACHE
+Um registro por SHA256 do áudio + arquivos do modelo + versão/configuração do ASR.
+O roteiro esperado não é passado ao reconhecedor. Trocar a referência permite comparar
+de novo usando a mesma transcrição; mudar áudio/modelo/configuração invalida o cache.
+A recorrência acústica usa energia e espectro em 24 bandas. Janelas semelhantes
+são transcritas separadamente, sem o roteiro como dica; só depois se compara a
+quantidade esperada de ocorrências. Repetições previstas no texto são preservadas.
+Fala fora dos tempos reconhecidos também produz alerta de cobertura. Não é uma
+garantia de detectar toda repetição, especialmente com prosódia diferente, fala
+contínua ou cortes ambíguos. Casos ambíguos permanecem para escuta.
+O cache de transcrição e o de sinal têm identidades e versões separadas.
+O cache tem hash próprio; a execução rejeita corrupção ou arquivo original divergente.
+Nada altera flags reviewed, aprovação de escuta, rotas ou versões históricas.
+
+INTERPRETAÇÃO
+WER é distância lexical por palavras, não nota de pronúncia ou segurança.
+Números em algarismos versus por extenso, letras de blocos e pontuação podem divergir.
+Este checker não implementa equivalência semântica numérica nem corrige a síntese.
+Um ASR pode entender uma pronúncia ruim, inventar palavras ou omitir repetições.
+Por isso: diferença pede revisão; correspondência mantém a escuta pendente.
+
+CORPUS DO ENSAIO
+dados/empacotador/qa/audio-roundtrip-20261116/corpus/cases.json
+8 gravações reais (incluindo cópias/compressões da mesma síntese) e 4 controles
+artificiais. Não são 12 trajetos independentes nem uma medição de acurácia geral.
+As amostras originais 03/04 já existiam; nenhuma conversão numérica foi implementada.
+Controles alteram apenas cópias: palavra removida, frase duplicada, silêncio e
+referência intencionalmente discordante. São claramente identificados no relatório.
+Os resultados devem orientar uma revisão humana e não habilitar navegação física.
+
+REFERÊNCIAS
+https://github.com/SYSTRAN/faster-whisper
+https://huggingface.co/Systran/faster-whisper-small
+https://github.com/openai/whisper/blob/main/model-card.md
+
+INTEGRAÇÃO E LIMITES
+A API só aceita IDs de projeto/análise e gravações do catálogo local. O processo
+de checagem é separado do servidor, com rede bloqueada e sem janelas visíveis.
+A fila impede sobreposição com geração de áudio. O relatório é paginado, e a
+interface não incorpora os WAVs em base64. Cada execução tem diretório próprio.
+Alterar um projeto depois não altera seu relatório antigo. A interface indica
+quando a revisão do projeto é diferente. O resultado nunca marca reviewed=true.
+
+RELATÓRIO DO BLOQUEIO
+O diagnóstico está em dados/empacotador/qa/audio-quality-integration-20261115/
+BLOQUEIO-DIAGNOSTICO.txt. Não há conversão automática de números neste trabalho.

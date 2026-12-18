@@ -1,0 +1,171 @@
+PREPARADOR LOCAL DO SIGABEM — 04/11/2026
+
+INCLUSÃO DE TODOS OS TRAJETOS
+Na etapa Trajetos, após selecionar os POIs, use “Incluir todos os trajetos no
+pacote”. São examinados todos os pares ordenados de pontos diferentes:
+n pontos geram n*(n-1) pares, com ida e volta independentes. Não inclui A→A.
+“Alternativas por par de pontos” tem padrão 3, aceita inteiros de 1 a 20 e é
+salvo por projeto em alternatives_per_pair. O controle também vale para a
+busca individual de alternativas. Alternativas seguem comprimento estimado.
+O lote completa cada par até a quantidade escolhida, quando houver caminhos.
+Trajetos existentes contam para essa quantidade e nunca são sobrescritos,
+duplicados ou removidos ao reduzir o valor. Novos roteiros ficam vazios e em
+preparação: o lote não gera instruções físicas, áudios nem aprova ensaio.
+Resultado persistido em last_bulk_routes: novos, existentes, pares sem caminho
+e motivos (incluindo ligações ausentes e quantidade menor que a solicitada).
+Processamento em segundo plano com progresso por par; gravação única ao final.
+Se outra janela alterar a revisão durante o processamento, o lote é recusado
+sem sobrescrever essas alterações. O usuário pode recarregar e repetir.
+Verificação: 19 testes aprovados; teste do trabalho em segundo plano criou
+18 trajetos para A/B/C e uma segunda execução acrescentou zero duplicatas.
+
+ATUALIZAÇÃO: CATÁLOGO COMPLETO E DIAGNÓSTICOS LEGÍVEIS
+Todos os registros de pontos de interesse (símbolos, não fotos/legendas) são
+carregados, independentemente de poi_active/poi_destination. Na fonte 2237:
+55 pontos, antes reduzidos pelo filtro de destinos. A/B/C não é limite de
+seleção ou de busca de trajetos no preparador.
+Marque os pontos em “Pontos de interesse deste pacote”, na Fonte ou em Trajetos.
+selected_poi_ids guarda a escolha local. Nenhum ponto é pré-selecionado em
+projeto novo; projetos antigos preservam como seleção os extremos de trajetos
+já montados. Pontos usados em trajetos não podem ser desmarcados antes de
+remover esses trajetos. O filtro de nomes e “Localizar ponto no mapa” ajudam
+a escolher. Pontos sem ligação podem ser selecionados, mas a geração exige
+nós explícitos na fonte; o preparador não inventa conexões.
+Os campos active/destination da fonte são exibidos como cadastro original e
+não comandam a escolha local. No pacote, os POIs selecionados recebem esses
+campos como true, preservando os valores da fonte em source_flags. O mapa e
+seu arquivo original permanecem intactos. Não muda a condição de ensaio.
+Todos os POIs selecionados integram o manifesto, inclusive se ainda não usados
+por uma rota. O validador do aplicativo continua recusando IDs fora de A/B/C;
+esta incompatibilidade é informada somente como impedimento da exportação,
+não como desativação de pontos no preparador. Não se renomeiam outros pontos
+como A/B/C para contornar o contrato. A generalização do app está pendente
+para o chat responsável pelo aplicativo; o app não foi modificado aqui.
+Fontes já preservadas são relidas localmente pelo importador v2, mantendo
+SHA-256, revisão e data de importação. Backup do projeto anterior à migração
+em workspace/backups. Não é preciso reexportar para obter o catálogo completo
+quando o arquivo original já contém os POIs. Snapshots legados limitados não
+podem recuperar POIs ausentes: nesse caso, importe uma exportação completa.
+Diagnósticos agora mostram número de segmento, extremidade A/B (da geometria,
+não os blocos), explicação, ação sugerida e localização gráfica da ponta.
+O objeto original e o código técnico permanecem disponíveis nos detalhes.
+SHA-256 é explicado como identificação do arquivo, não erro. A contagem separa
+ocorrências e segmentos afetados. source_diagnostics não altera a fonte.
+Verificação: 15 testes de domínio/contrato aprovados; seleção A/D e busca de
+três alternativas verificadas na interface, sem criar trajeto no projeto.
+
+Abrir Iniciar-preparador-SigaBem.cmd na raiz do projeto.
+Endereço: http://127.0.0.1:8775 (somente nesta máquina).
+Requer o ambiente existente campus_app/.venv-audition e Node no PATH;
+o validador usa as dependências já instaladas em frontend-validation.
+
+FLUXO
+1. Crie um pacote e importe GeoJSON completo ou ZIP portátil exportado pelo
+editor. O snapshot sanitizado legado também é aceito. A revisão fica visível.
+2. Escolha origem/destino e busque alternativas. Ou clique nos segmentos na
+ordem desejada; a lista textual permite a mesma operação por teclado.
+3. Adicione o trajeto ao pacote. Divida trechos, escreva instruções por trecho
+e segmento, revise as confirmações usando o desenho e as setas de sentido.
+4. No estúdio, escolha Ana, ajuste o ritmo, experimente pronúncias e gere os
+áudios. Depois da escuta, marque cada gravação aprovada. Gere pendentes após
+mudar texto, ritmo ou dicionário. O padrão é 1,15x / 10 passos / F3.
+5. Marque os trajetos completos para ensaio, confira metadados, valide e
+exporte um ZIP com versão inédita. Alternativas em preparação exigem descrição
+e respectivo áudio, mas não são habilitadas para ensaio no aplicativo.
+
+Salve pelo botão Salvar; mudar de etapa também salva. Há aviso ao fechar com
+alterações não salvas. Rascunhos ficam em workspace/projects, fontes originais
+em workspace/sources, áudios em workspace/audio, versões em workspace/exports.
+Para copiar para outra máquina, preserve toda a pasta workspace. Não há nuvem.
+Crie um novo projeto ao trocar a revisão da fonte, preservando a preparação
+anterior. A biblioteca guarda cópias de textos por fonte, sequência e sentido;
+reutilizar uma cópia não altera textos de outro trajeto automaticamente.
+
+DECISÕES VIGENTES (substituem a proposta v1)
+O mapa é a fonte da verdade. O texto A-B fornecido inicialmente era exemplo,
+não roteiro autoritativo. Não carregar comandos de curva do legado como fatos.
+O usuário monta os trajetos. Os testes técnicos usam espaço separado.
+Estúdio de voz é seção própria, com seletor extensível. Hoje somente Ana está
+disponível; ritmo é editável por autorização do usuário, padrão 1,15x.
+Não há fallback. “Campus” permanece sem substituição pré-aprovada.
+Ana preserva identidade F3, Supertone, Supertonic 2 e licença OpenRAIL-M.
+Os modelos não são redistribuídos dentro do ZIP; a licença e atribuição são.
+
+CONTRATO E LIMITES
+Perfil preparador-local-v1 sobre campus-accessible-navigation schema_version 2.
+Mantém nomes de campos e referências do aplicativo; não cria formato paralelo.
+Exporta manifest.json, MAPA.txt, VOZ-LICENCA.txt, modelo-inventario.json,
+integridade.json e audio/*.wav. Relatório externo registra SHA-256 do ZIP e
+hashes das fontes dos validadores usados. Campos adicionais são metadados;
+o app atual verifica áudio/text_hash e compatibilidade, não o inventário extra.
+model_sha256 = SHA-256 do JSON canônico {caminho relativo: hash} dos quatro
+arquivos ONNX; config_sha256 usa os JSON de configuração e estilo F3.
+JSON canônico: chaves ordenadas, UTF-8, sem espaços de separação. Inventário
+por arquivo e hash_method documentam a semântica, sem fingir modelo monolítico.
+audio.text/text_hash sempre representam texto exibido. synthesis contém texto
+falado, parâmetros, dicionário e fingerprint dos arquivos do modelo.
+O importador real é executado por validate-app.cjs sem modificar o aplicativo.
+Áudios iguais são compartilhados por referência, sem caminhos duplicados.
+
+O app atual aceita IDs de POI A/B/C. Outros pontos podem ser vistos e usados
+na preparação quando conectados, mas a exportação é bloqueada até evolução
+coordenada do contrato do aplicativo. Nenhuma mudança no aplicativo é feita.
+O grafo usa apenas os segmentos táteis importados e exclui escadas, herdando
+esse recorte do compilador existente. Sentidos são hipóteses de navegação;
+não se inventam ligações por proximidade nem medidas/tempos de campo.
+Distâncias são estimativas de polilinha, explicitamente identificadas.
+Pacotes exportados permanecem interface_test; rotas draft/eligible=false.
+Não há promoção a rota aprovada, publicação, assinatura nem distribuição.
+
+TESTES
+python campus_app/preparador/test_preparador.py
+A suíte usa verification/fonte-editor.geojson exportada pelo editor durante
+a verificação local; não modifica o banco. O teste de ZIP usa áudio sintético
+de teste, separado da geração real da Ana verificada adicionalmente.
+Registros de verificação local ficam em verification; não são entregas.
+
+SUGESTÕES E BIBLIOTECA EDITORIAL
+Os trajetos novos recebem automaticamente trechos, instruções por segmento,
+confirmações e despedida. Junções, mudanças de rampa e o limite configurável
+(padrão: 5 segmentos) sugerem os limites. A geometria é a fonte da sugestão;
+a orientação e as referências podem ser corrigidas pelo coordenador.
+Em Roteiro, use Aprovar roteiro e arquivar após conferir o resultado.
+Frases, terminologia e estilo permite personalizar as confirmações do projeto.
+Gerar nova sugestão guarda a versão anterior; Versões arquivadas permite
+restaurá-la como rascunho. Roteiros anteriores com textos não são sobrescritos.
+A biblioteca compartilhada fica em workspace/editorial-library.json. Trechos
+aprovados podem ser reutilizados na mesma fonte, sequência, sentido e contexto,
+sempre sujeitos à aprovação do roteiro resultante. Alterar o texto invalida a
+aprovação editorial. Lacunas entre colchetes precisam ser completadas.
+Aprovação editorial não substitui escuta dos áudios nem validação em campo.
+
+ENVIAR AO REPOSITÓRIO (protocolo v1)
+1. Abra a etapa 06 Enviar ao repositório e selecione um ZIP de workspace/exports.
+2. Use Validar e ver resumo. O importador real do aplicativo verifica o ZIP e
+   seus áudios. O resumo é extraído desse arquivo, não do projeto em edição.
+3. Entre com a conta publicadora existente. Leitores não ganham permissão de
+   escrita. A senha, o JWT e o refresh token ficam somente na memória da janela.
+4. Confira o resumo e clique Enviar e publicar. O envio usa o Cloud configurado
+   no contrato, o bucket privado existente e as quatro RPCs de autorização,
+   reserva, finalização e abandono. Não altera o pacote ativo do aplicativo.
+5. Aguarde o recibo. finalized e already_published são os únicos sucessos.
+   O recibo local fica em workspace/receipts e pode ser baixado pela interface;
+   contém identidade, versão, hash, tamanho, sequência, data da confirmação e
+   caminho quando retornado. Nunca contém senha, tokens ou URL assinada.
+
+Cancelar é permitido antes da finalização. Se a finalização perder a conexão,
+o servidor pode ter publicado: repita exatamente o mesmo ZIP e versão para
+confirmar sem duplicar. Não mude a versão para resolver resultado incerto.
+Conflito de versão com outro conteúdo exige uma nova exportação/versionamento.
+Um upload que perdeu a resposta tenta finalizar, conforme o contrato. Uma
+finalização incerta nunca é abandonada. Abandono malsucedido é informado.
+O limite é 50 MiB. Não há criação de contas, bucket, backend ou permissões.
+Novas sínteses são aceitas somente com Ana/F3 e velocidade 1.15. Nenhum áudio
+é regenerado no envio; artefatos anteriores permanecem intactos.
+
+TESTES DO ENVIO
+node --test campus_app/preparador/test_publisher.cjs
+campus_app/.venv-audition/Scripts/python.exe -m unittest discover -s campus_app/preparador -p "test_*.py"
+O protocolo Cloud usa respostas SIMULADAS nesses testes. O teste do ZIP de
+referência executa o importador REAL, localmente, sem chamadas ao Cloud.
+Leia verification/ENVIO-RESULTADOS.txt para o escopo de verificação desta entrega.

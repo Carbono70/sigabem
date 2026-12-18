@@ -1,0 +1,60 @@
+PREFERÊNCIAS DE TRAJETO —0.18.0 PUBLICADA E VERIFICADA
+
+Projeto exclusivo de homologação:93aa528a-84cf-4339-b361-1bda95fdab68.
+Fonte final:0d10a11f6e0694b9a1119ff32d664916cfde24b0.
+Implementação inicial:d0d15147b9ab6dd23aa570ae6ee29728bae8d176.
+Endereço pretendido:https://sigabem-homologacao.lovable.app.
+Produção0.11 não modificada; fontea00af08a63be863e2da2acd333b8604df95f6928.
+
+Implementado e publicado apenas na homologação:
+- Primeira configuração antes dos pontos, com quatro condições (descontinuidade
+  tátil, escadas/degraus, rampas, travessias/circulação de veículos) e distância.
+- Preciso evitar / Prefiro evitar / Sem preferência; salvar explícito;
+  cancelamento não conclui; revisão em Preferências e nos resumos da jornada.
+- Aviso: Estas escolhas ficam salvas nas Preferências deste aparelho.
+  Você pode revisá-las mais tarde.
+- Dados em ca.prefs.routePreferences e routePreferencesCompleted; migração
+  conserva fonte/saída/áudio/contraste/detalhe. Restaurar reinicia o marcador.
+- Ausência exige atributos explícitos de todos os segmentos; desconhecido não
+  atende exigência. Veículos distingue duas dimensões; tátil exige interrupção
+  explicitamente ausente para certificar continuidade nos dados.
+- Filtro rígido antes de distância; preferências graduais e desempate; falta de
+  compatível explicada sem afirmar inexistência de caminho físico. Inspeção de
+  incompatibilidades não libera início; provider e preparo repetem a proteção.
+- Sessões iniciadas permanecem retomáveis e não avançam ao alterar escolhas.
+- Correção independente: empate no melhor grupo de preferências não pode
+  promover um terceiro trajeto pior só por ele ser mais curto.
+
+Validação Lovable:587 testes passaram/3 suites opcionais ignoradas na rodada
+inicial. Depois da correção isolada:51 focados, tipos e build passaram;68 recursos
+PWA. Relatado browser sintético local,320x568,fonte200%,alto contraste e URL offline.
+Validação independente local:15 casos do código puro final passaram; relatório
+qa/route-preferences-pure.json com hashes das fontes executadas. Sem novos áudios.
+Perfil fictício pré-atualização preparado:qa/route-prefs-upgrade-before.json.
+
+Limitações:
+- O override temporário não foi adicionado; as escolhas são persistentes.
+- O candidato sigabem.route-choice/1 do novo empacotador ainda não é mapa
+  navegável; não foi inventada extensão nem aplicada pontuação não transportada.
+  O desempate por comprimento existente permanece como fallback declarado.
+- Nenhum pacote/mapa real foi importado nos testes desta rodada.
+- Preview externo exige login Lovable; não foi contornado.
+- Antes da autorização específica, a conferência pública encontrou0.17.1.
+  Após a autorização e publicação, a interface0.18.0 foi conferida com sucesso.
+- QA independente:primeiro uso/cancelamento/salvamento/reload/edição, filtro,
+  bloqueio de URL incompatível e ausência de opção compatível passaram.
+- Perfil preparado em0.17.1 preservou exatamente mapa/sessão/posição e atributos
+  antigos de preferências; completar novas exigências manteve retomada permitida.
+- Relatório:qa/route-preferences-live.json,ok=true,zero erros de página.
+  Telemetria POST da hospedagem bloqueada; apenas dados fictícios sem áudios.
+- Sem teste físico de iPhone/leitor de tela real ou aprovação de caminhada.
+
+HISTÓRICO DO BLOQUEIO — RESOLVIDO
+A revisão automática rejeitou a ação lovable.deploy_project deste projeto.
+Motivo retornado: repetição de publicação previamente negada, QA público ainda
+falhando, instrução de não publicar antes de revisão independente e autorização
+considerada insuficiente para publicar homologação pública compartilhada.
+Não houve contorno por navegador, outra ferramenta ou agente. O usuário autorizou explicitamente: Pode publicar.
+Deployc07db894-734c-4f06-ac7d-b344aed26da5 iniciado e confirmado no endereço público.
+Homologação HTTP200/0.18.0; produção HTTP200/0.11.0.
+Relatório de versões:qa/route-preferences-public-versions.json.

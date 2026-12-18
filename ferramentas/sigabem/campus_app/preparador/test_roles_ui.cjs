@@ -1,0 +1,15 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const app=fs.readFileSync(__dirname+'/dist/app.js','utf8');
+const code=app.slice(app.indexOf('function poiOptions('),app.indexOf('function bulkRoutesView('));
+const ctx={p:{selected_poi_ids:['campus','pics'],role_diagnostics:{required:true,pois:{campus:{origin:'undecided',destination:'excluded'},pics:{origin:'undecided',destination:'included'}}}},source:()=>({pois:[{id:'campus',name:'Entrada do Campus'},{id:'pics',name:'PICS'}]}),esc:String};
+vm.createContext(ctx);vm.runInContext(code,ctx);
+assert.ok(!vm.runInContext("poiOptions('','destination')",ctx).includes('Entrada do Campus'));
+assert.ok(vm.runInContext("poiOptions('','destination')",ctx).includes('PICS'));
+assert.ok(vm.runInContext("poiOptions('','origin')",ctx).includes('PICS'));
+assert.ok(!vm.runInContext("poiOptions('','origin')",ctx).includes('Entrada do Campus'));
+ctx.p.role_diagnostics.pois.campus.origin='included';
+assert.ok(!vm.runInContext("poiOptions('','origin')",ctx).includes('Entrada do Campus'));
+assert.ok(!vm.runInContext("poiOptions('','destination')",ctx).includes('Entrada do Campus'));
+ctx.p.role_diagnostics.required=false;
+assert.ok(vm.runInContext("poiOptions('','destination')",ctx).includes('Entrada do Campus'));
+console.log('Interface: mesma lista para origem/destino, sem exceção histórica para Campus; legado preservado.');

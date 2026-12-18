@@ -1,0 +1,91 @@
+Caminhada — preparação local isolada, 08/11/2026
+
+Estado: estrutura executável local; NÃO integração interoperável pronta.
+Não publicado; nenhum backend/SQL, evidência real ou contrato tátil alterado.
+SHA consultado após verificações: 4463929640169c134478659d3dff79577d6c17e5
+(Identifica o HEAD consultado, não promessa do SHA gerado após este relatório.)
+
+Arquivos novos:
+src/lib/walking/AGENTS.md
+src/lib/walking/model.ts
+src/lib/walking/store.ts
+src/lib/walking/controller.ts
+src/lib/walking/runtime.ts
+src/lib/walking/trace.ts
+src/lib/walking/preparation.ts
+src/components/walking/WalkingPanel.tsx
+src/components/walking/WalkingMap.tsx
+src/components/walking/WalkingViewport.tsx
+src/routes/caminhada.tsx
+src/test/walking.test.ts
+tests/browser/walking-harness.html
+tests/browser/walking.py
+
+Arquivos existentes alterados:
+src/lib/tactile/capture.ts — porta de persistência com implementação tátil
+original como padrão. Walking usa seu próprio armazenamento; attach mantém
+validação das fotos, bytes próprios e hash independente da captura.
+AGENTS.md — referência curta às regras de isolamento walking.
+roadmap.md — entrega local concluída, integração canônica pendente.
+Metadados de memória registram requisitos autorizados (não são contrato).
+
+Disponível:
+- Caminho acessível e Circulação geral; início/fim abertos ou circuito,
+  pontos obrigatórios ordenados e linha sugerida opcional, sem segmentos táteis.
+- Banco separado gragoata-walking-local; não fabrica Work ou missões táteis.
+- /caminhada mostra apenas registros locais existentes. Não há semeadura,
+  missão fictícia ou botão de importação provisória na interface de produção.
+- Componentes recebem plano local explicitamente; ensaio cria planos sintéticos
+  somente pelo harness interceptado pelo Playwright, fora da UI de produção.
+- Confirmar início manualmente; câmera e início de gravação explícitos;
+  vídeo contínuo, passagens manuais com tempo inteiro crescente, marca no topo.
+- Ocorrências com categorias fornecidas, bloqueio/desvio, edição em patches
+  otimistas e fila com retry; foto opcional durante vídeo quando ImageCapture
+  disponível, ou anexo original durante/depois. Ausência de foto não bloqueia.
+- Parada independente da captura de foto; finais incompletos preservados e
+  nova tomada desde o início. Falha de begin não ressuscita recording no retry.
+- MediaRecorder/chunks reais, sensores opcionais SensorSession e persistência
+  periódica; reload não reconstrói relógio de vídeo. Originais/tomadas preservados.
+- Geografia OpenLayers lazy sem tiles externos; contexto recebido, planejado
+  tracejado e GPS observado separado; círculos com precisão fornecida, lacunas
+  quebram linhas e tomadas nunca são ligadas. GPS não confirma passagens.
+- Congelamento revalida vídeo selecionado/ocorrências/fotos e referências frescas
+  após verificação de bytes, com fencing transacional de revisão.
+- Consulta com playback e fotos verificadas; diagnóstico JSON com build/origem
+  local, download dos bytes de tomadas disponíveis sem alegação de integridade.
+- Porta de adaptador de ZIP usa worker STORE existente e commit preparado
+  transacional; share em segundo gesto, recibo separado, sem alegar recebimento.
+  Sem adaptador canônico, prepareWalking recusa ANTES de congelar/emitir ZIP.
+
+Verificações executadas:
+bunx vitest run — 40 arquivos, 284 testes passaram (13 novos walking).
+Verificação automática de tipos/compilação — build OK 2026-11-08T09:16:21Z.
+python3 tests/browser/walking.py — dois submodos, GPS negado, confirmação,
+gravação contínua, passagens, bloqueio/desvio, aceitar vídeo e freeze reais;
+reload com nova tomada e preservação, anexo PNG original visível durante vídeo
+sem parar recorder e segundo anexo depois de parar; zero pageerrors.
+Viewport Chromium móvel 390x844, canvas sintético alimentando MediaRecorder real.
+Capturas/relatório em docs/evidencias-caminhada-20261108/.
+Harness/script em tests/browser são reprodutíveis; executar a partir da raiz.
+Dados do ensaio exclusivamente sintéticos e no contexto isolado do navegador.
+
+Próxima etapa, após contrato/fixtures canônicos:
+1. Adaptador de importação walking e validação literal do envelope/mapa/plano,
+   revisão/idempotência e snapshots da missão-fonte preservados.
+2. Mapeamento dos modelos internos para os nomes exatos do retorno canônico,
+   intervalos/pontos/ocorrências e política de sensores/limites fornecida.
+3. WalkingExchangeAdapter: arquivos e manifesto canônicos, seleção explícita
+   de vídeo aceito e fotos vinculadas, sensores filtrados por mídia/intervalo.
+4. Habilitar importação/início na lista geral só após validação da especificação;
+   hoje o fluxo geral permanece intacto e /caminhada não tem link novo global.
+5. ZIP roundtrip e crossparser com fixtures reais PISO/empacotador e receptor.
+
+Limitações honestas:
+- Nenhum ZIP walking, fixture intercambiável ou contrato provisório produzido.
+- Worker/commit/share preparados por porta, mas troca walking e compartilhamento
+  nativo real não ensaiados sem contrato. Não declarar integração pronta.
+- Ensaio não é iPhone/Safari físico; ImageCapture depende de suporte do aparelho.
+- Offline geográfico sem rede usa vetores recebidos; instalação/PWA precache
+  final walking exige ensaio após publicação autorizada. Não publicado agora.
+- Não há correção de trajetos, aproximação automática de pontos, certificação
+  de acessibilidade, inferência de GPS ou edição de hashes históricos.

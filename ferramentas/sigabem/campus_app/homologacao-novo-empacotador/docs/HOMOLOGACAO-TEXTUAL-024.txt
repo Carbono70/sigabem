@@ -1,0 +1,35 @@
+HOMOLOGAÇÃO SIGABEM 0.24.0 — PUBLICAÇÃO DE 01/12/2026
+
+Endereço: https://sigabem-homologacao.lovable.app
+Commit: b42fbde090d17bf720f81084375dd3ef56661d2d
+Publicação: e624bd0f-a2f7-4263-bdad-0ae24c3dbcc4
+
+Preparação de saída visível no ensaio textual; os textos aprovados continuam
+preferenciais. Os textos em revisão são identificados. Transições em rascunho
+permitem simular as etapas, sem aprovação para caminhada. Transições rejeitadas,
+estrutura inválida, acessos desabilitados e demais guardas continuam bloqueados.
+Distâncias arredondadas, sem nomes de métodos internos e sem resumo repetido.
+
+A versão 2026.12.01-01 do ZIP sem áudio exige esta homologação ou posterior.
+Reabra a página e confira “Versão do aplicativo: 0.24.0” em Preferências antes
+de importar o ZIP. Não apague o armazenamento do navegador para atualizar.
+
+Validação da Lovable: 665 testes passaram, 3 opcionais ignorados; após ajustes
+finais, 44 testes focados passaram. Build automático OK. Tipos não tiveram
+resultado separado informado. Navegador Chromium com mapa fictício importado,
+início explícito e sete confirmações concluídas. Nenhum mapa real foi enviado.
+
+Validação independente: cópia das fontes puras do commit publicado importou
+localmente as 2.236 rotas do ZIP real e concluiu o ensaio A–F com sete trechos.
+Status draft, eligible false, bindings e fontes foram preservados.
+HTTP 200 e versão 0.24.0 nos arquivos JavaScript públicos conferidos; textos
+corrigidos e recursos no precache público verificados. Não houve teste visual
+independente do site após a publicação.
+
+Evidências em output/publicacao-homologacao-20261201:
+- recibo-publicacao.json
+- verificacao-publica.json
+- ensaio-pacote-real.json
+
+Esta entrega não modificou o projeto de produção, o Editor, dados do mapa,
+assinaturas de aprovação ou o ZIP já entregue. Não houve geração de áudio.

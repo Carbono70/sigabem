@@ -1,0 +1,150 @@
+RASCUNHO SUPERADO — NÃO IMPLEMENTAR ESTES NOMES DE CAMPOS
+O chat PISO TÁTIL implementou collection/locator/bundle.json/base.json e
+telemetria capabilities/samples durante esta sessão. Usar CONTRATO-ALINHADO.txt
+e fixtures-local-v2/. Este texto é preservado apenas como histórico do rascunho.
+
+ASSISTENTE DE CAMPO / VISTORIA TÁTIL — PERFIL COORDENADO 2
+05/11/2026. Extensão proposta para implementação nas duas pontas.
+Não declara suporte do Vistoria Tátil antes de seu chat implementar esta versão.
+Base normativa de intercâmbio: video_tatil/CONTRATO-MISSOES-v2.txt (tactile v1).
+
+COMPATIBILIDADE
+Preservar o leitor gragoata-field schema_version=1 do Assistente.
+Acrescentar schema_version=2/module_id=tactile/module_version=1 (legado local)
+e module_version=2 (este perfil). Versões desconhecidas são recusadas.
+Retorno sempre usa a versão da missão original, sem promoção silenciosa.
+IDs/revisões/sentido/agente originais nunca são reescritos.
+O perfil 1 admite missões multissegmento; cada execução continua por segmento.
+O perfil 2 exige exatamente um item em segments por missão. O array missions
+pode conter várias missões e a execução de cada uma independe das demais.
+Projeto único por pacote; missões podem ter agentes distintos, exibidos sem
+substituição por identidade de conta do repositório.
+Snapshots imutáveis por project_id/mission_id/revision, com comparação de
+conteúdo canônico. Nova revisão coexiste, execuções antigas continuam presas
+à origem. Mesmo ID+revisão com outro conteúdo é conflito, não atualização.
+
+ENVELOPE E SEGURANÇA
+Mesmo manifest.json da versão local, alterando apenas module_version para 2.
+ZIP <=200 MiB; expandido <=256 MiB; <=4.000 arquivos além do manifesto.
+STORE preferencial para mídia. SHA256 de todos os bytes, lista exata dos membros,
+sem caminhos inseguros, duplicatas, links, criptografia, JSON com chaves repetidas.
+IDs de segmento são opacos até 512 caracteres e podem conter /; nunca viram
+caminhos. IDs técnicos seguem o contrato anterior. Coordenadas WGS84 finitas.
+Limite de foto 32 MiB/36 MP. Preservar formato/original, sem recompressão implícita.
+O tamanho real é conferido antes de preparar ZIP. Não há corte em 60 segundos.
+Multipartes NÃO habilitado nesta versão: acima do limite preservar originais,
+explicar que a transferência excepcional depende do protocolo futuro comum.
+Não dividir bytes de vídeo e declarar retornos independentes falsamente.
+
+MISSÃO — mantém todos os campos v1 e acrescenta
+collection_requests: {
+  start_context_photo: boolean, end_context_photo: boolean,
+  start_alert_photo: boolean, end_alert_photo: boolean,
+  occurrence_photos: boolean, video: boolean, wetness: boolean,
+  tile_dimension: boolean,
+  sensors: {gps:boolean, compass:boolean, inclination:boolean,
+            altitude:boolean, steps:boolean, pace:boolean}
+}
+Pedidos são explícitos no perfil 2. Foto de alerta é condicional à presença.
+No perfil 1, adaptar somente em memória profile.required_media e perguntas;
+não alterar snapshot. Fotos de alerta extras podem usar detail_photo.
+
+segment_guides: {"<segment_id>": {
+  overview:{file:"guides/<uuid>-overview.png",extent:[w,s,e,n],projection:"EPSG:4326"},
+  detail:{file:"guides/<uuid>-detail.png",extent:[w,s,e,n],projection:"EPSG:4326"}
+}}
+Obrigatório para cada missão perfil 2. PNG válido, imagem leve, hash no envelope.
+map.geojson obrigatório. Extremos A/B são primeira/última coordenada da linha.
+contexts[id].start_description descreve A; end_description descreve B, como
+no perfil 1. Em B-A, início físico=B e fim físico=A, inclusive fotos e marcos.
+As imagens de guia não são evidências; não vão no ZIP de resultados.
+
+return_contact: {email:string, name?:string}. Opcional; editável pelo coordenador.
+Padrão desta implantação Gragoatá: contact@example.invalid, configurável no
+Assistente. Outros projetos não recebem destinatário universal implícito.
+capture_parameters opcional: {gps_tolerance_m:25,gps_max_accuracy_m:30,
+gps_max_age_ms:15000,pace_min_interval_ms:15000}. Valores são parâmetros
+experimentais de captura, não critérios da ABNT. O app limita faixas absurdas.
+campaign continua sendo texto, podendo ser vazio; rótulo Grupo de missões (opcional).
+
+RESULTADO — UM ZIP POR EXECUÇÃO
+results.json={executions:[execução]} com exatamente um item no perfil 2.
+Manter campos obrigatórios do v1, acrescentando project_id e source_package_id.
+Identidade: id, mission_id, mission_revision, segment_id, segment_rev, operator_id,
+project_id, source_package_id. captured_at ISO com fuso; direction=A-B|B-A;
+coverage=full|partial|unknown refere-se SOMENTE ao segmento da execução.
+Respostas textuais adicionais: context_confirmed=yes|no|unknown;
+alert_A e alert_B=present|absent|unknown; wetness=dry|damp|wet|mixed|unknown;
+tile_type=direcional|alerta|indeterminado. Nenhuma inferência por cor/brilho.
+No perfil 1, mixed não é inventado como opção válida: exportar wetness=unknown
+e wetness_detail=mixed, preservando a informação em texto e note.
+Falta de evidência não impede finalizar/exportar. Acrescentar
+missing_evidence:[{request:string,endpoint:"A"|"B"|null,reason:string}].
+Ausência de alerta, quando informada, dispensa close-up mas mantém contexto.
+Todos os pedidos ausentes têm pendência visível; não preencher zeros fictícios.
+
+media mantém kind=video|start_photo|end_photo|detail_photo e id/file.
+Campos adicionais: endpoint=A|B|null; purpose=context|alert|occurrence|video;
+origin=app|file|native_camera; legibility=confirmed|unconfirmed;
+captured_at opcional (não inventar hora de captura para arquivo externo),
+duration_s,width,height,fps,codec,rotation_deg opcionais realmente disponíveis;
+gps conforme v1, direction_deg/north_reference/direction_source opcionais.
+geometry/projeção da câmera não é substituída pela posição do segmento.
+Uma mídia ilegível fica preservada no acervo, pendente, sem sucesso fictício.
+media_sync=monotonic|unknown; arquivos anexados usam unknown, salvo evidência
+explícita de sincronização. Não inferir início de vídeo de lastModified.
+Vários clipes por execução são permitidos; não somar contagens sobrepostas.
+occurrences mantém v1; eventos sem mídia/tempo associado não inventam seconds.
+
+SENSORES — sensors/<execution_uuid>.json, schema_version=2 no perfil 2
+{schema_version:2,execution_id,time_origin:ISO,
+ availability:{gps:estado,compass:estado,inclination:estado,altitude:estado,
+               steps:estado,pace:estado},
+ streams:[{media_id,time_origin:ISO|null,sync:monotonic|unknown,
+   samples:[{t_ms,...}],gaps:[{start_ms,end_ms,reason}]}],
+ events:[{at:ISO,t_ms:number|null,media_id:string|null,type,detail?}],
+ steps:{total:number|null,source:native|motion_estimate|manual|unavailable,
+   method:string|null,method_version:string|null,quality:experimental|reported|unavailable,
+   start_at:ISO|null,end_at:ISO|null,gaps:[]}}
+Estado={status:not_requested|denied|unavailable|unreliable|collected,reason?:string}.
+Samples mantêm campos v1; acrescentam timestamp ISO, altitude_m:number|null,
+altitude_accuracy_m:number|null,altitude_reference=wgs84_ellipsoid|unknown,
+altitude_source=web_geolocation|unknown,screen_orientation opcional.
+Altitude negativa válida. Não significa cota do piso; pitch/roll são do aparelho.
+Rumo GPS permanece gps_heading_deg; não preenche rumo da câmera.
+Ausência de norte absoluto não é heading=0. Leituras antigas/imprecisas indicam
+incerteza. Falta de qualquer sensor não bloqueia gravação, etapas ou exportação.
+Não há contador nativo de passos na web. Estimativa só experimental, opt-in,
+sem equivalência em metros/placas e com validação física ainda pendente.
+Perfil 1 exporta arquivo de sensores schema_version=1 e pode preservar extensões
+como campos adicionais; sincronização desconhecida deve ficar explícita.
+
+IMUTABILIDADE E COMPARTILHAMENTO
+Após preparar ZIP, congelar evidência; correção exige novo id e supersedes_id.
+Persistir ZIP+hash+nome e reutilizar mesmos bytes enquanto execução inalterada.
+Eventos de transporte são locais, fora do payload congelado, para preservar hash.
+Compartilhar exige segundo toque explícito com File application/zip já pronto.
+Cancelamento preserva tudo. Share resolvido != entregue; recebido só no módulo local.
+mailto só destinatário/assunto/corpo codificados; nenhum attach/attachment.
+Links só HTTPS públicos fornecidos pelo agente; rejeitar credenciais e endereços
+locais/privados/blob/file. Não fazer upload nem enviar mensagens de teste.
+
+REPOSITÓRIO (INFRAESTRUTURA SEPARADA, DESATIVADA ATÉ INSTALAÇÃO)
+Cloud Auth/REST/RPC/Storage no padrão SigaBem, sem alterar recursos navigation.
+Novo bucket privado mission-distributions-private, limite 200 MiB; tabela
+mission_releases e membros por project_id/team_id; e-mail confirmado obrigatório.
+Autorização live no servidor, papéis reader/publisher. Nenhum grant automático.
+RPCs propostos: list_mission_releases, can_read_missions,
+reserve_mission_upload, finalize_mission_upload, abandon_mission_upload.
+Download assinado só para objeto publicado e escopo autorizado; GET sem JWT,
+origem assinada validada, limite/hash/identidade completos antes da transação local.
+O SQL e os endpoints serão entregues para instalação separada; não afirmar
+repositório operacional sem implantação/configuração. Nenhum vídeo/resultado
+é enviado a esse bucket. Logout preserva IndexedDB e arquivos de campo.
+
+ACEITE E COORDENAÇÃO
+Fixtures sintéticas separadas, nunca publicadas. Testar módulo 1 com importador
+local atual em banco temporário. Perfil 2 exige adaptação explícita do PISO TÁTIL;
+não editar esse módulo aqui. Entregar lista de campos e testes de rejeição/retorno.
+Ensaio físico obrigatório para câmera/share ~100 MB em iPhone 13 Pro Max Safari,
+PWA e Android. Testes simulados não satisfazem esse aceite.

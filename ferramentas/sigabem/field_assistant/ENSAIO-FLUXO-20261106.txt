@@ -1,0 +1,68 @@
+VISTORIA DE CAMINHO TÁTIL — ACEITE DO ROTEIRO COMPACTO
+Data:06/11/2026. Complementa ENSAIO-FISICO.txt. Este arquivo é um roteiro,
+não uma declaração de que os ensaios de hardware foram realizados.
+
+Preparar iPhone13ProMax Safari/PWA e Android; registrar versão do app/aparelho,
+navegador, permissões, espaço livre, resultado e evidência de cada caso.
+Usar somente missões sintéticas e contatos de teste, sem enviar mensagem real.
+
+CONFIGURAÇÃO
+Primeira execução mostra preferências; segunda missão reutiliza escolhas.
+Engrenagem reabre sem alterar o progresso. Revogar permissões no sistema e
+reabrir: preferência salva não deve virar autorização fictícia.
+Negar todos os sensores: percorrer as seis etapas e exportar normalmente.
+Ao sair da atividade, câmera/GPS não continuam ativos por preferência apenas.
+
+LOCALIZAR
+Mapa vetorial offline ocupa janela única: prédios, linhas, segmento destacado,
+A/B/seta corretos. B-A parte deB. Sem tiles externos/círculos decorativos.
+Textos começam desligados; ativar e aproximar para conferir rótulos legíveis.
+GPS opcional, círculo pontilhado proporcional à precisão em metros; leitura
+antiga/imprecisa não confirma local. Confirmação manual continua disponível.
+Fallback PNG somente se vetor indisponível, sem tratar bounds como extent PNG.
+
+INÍCIO/FIM
+Foto dominante, confirmação/refazer imediato. Alerta presente pede conjunto
+completo; ausente pede bloco extremo e vizinhos quando houver. Os vizinhos não
+entram na contagem. Identificação do primeiro/último bloco deve ser inequívoca.
+Contexto e aproximação de alerta mantêm papéis distintos; galeria não recebe
+hora/GPS atuais fictícios. Um pedido ausente gera motivo/pendência.
+
+FILMAR
+Começar a filmagem realmente inicia; duplo toque não cria dois clipes.
+Não desmontar câmera ao tocar etapas, voltar, trocar missão ou configuração.
+Cheguei ao final espera últimos chunks e só avança quando persistidos.
+Quota/erro não pode declarar sucesso; repetição preserva clipes e lacunas.
+Avisos de postura/ritmo/sensor/60s não interrompem a gravação.
+Marcar ocorrência guarda media_id+seconds corretos sem parar vídeo.
+Wake Lock quando disponível; bloquear/trocar app e confirmar relato honesto
+da interrupção, sem promessa de captura contínua em segundo plano.
+
+CONDIÇÕES
+Separar umidade, conservação, limpeza, cor, continuidade e juntas opcionais.
+Dimensão herdada indica missão; medida/informada indica origem correta;
+desconhecida omite valor. Nenhuma conversão em bloco quadrado ou precisão falsa.
+Ocorrência permite categoria/descrição/várias fotos sem perder vínculo do clipe.
+Excluir explicitamente clipe não deixa media_id/seconds apontando a outro vídeo.
+
+REVISAR/ENVIAR
+Salvar para depois permite reabrir. Enviar agora salva antes de preparar ZIP.
+Erro de ZIP após salvar deve informar ambos os resultados separadamente.
+Arquivo pronto oferece Compartilhar/Baixar/Cancelar; share no segundo gesto,
+ZIP pronto, MIMEapplication/zip, sem reconstrução dentro do gesto.
+Cancelar mantém tudo; reenvio inalterado preserva bytes/ID/hash.
+Correção de congelado cria supersedes_id e mantém original.
+Testar arquivo próximo100MB nos destinos; API disponível não comprova entrega.
+
+LAYOUT/ACESSIBILIDADE
+Seis telas isoladas, etapa textual, ícones nomeados, alvos44–48px.
+Retrato/paisagem, fonte200%, teclado aberto e safe areas: ação principal
+alcançável e nenhum formulário de outra etapa cobrindo mapa/câmera.
+Aviso prioritário curto; instrumentos adicionais recolhidos.
+
+TESTES DE INTERCÂMBIO
+interop/cross-conditions.ts usa pacote real gerado em acervo temporário,
+executa5de20 e exporta campos opcionais+ocorrências com vídeo/fotos.
+receive_conditions_results.py confere recepção e reenvio pelo módulo real.
+test_conditions_contract.py rejeita photo_ids inválidos preservando o válido.
+Esses testes automatizados NÃO substituem este ensaio físico.

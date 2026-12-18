@@ -1,0 +1,87 @@
+VISTORIA DE CAMINHO TÁTIL — MODOS E SEQUÊNCIAS
+07/11/2026
+
+IMPLEMENTADO NO COMPONENTE LOCAL
+- Emissão e importação do módulo 3: completo/expresso × individual/sequência.
+- Ordem e sentido explícitos; conexão pelos nós do snapshot do Mapa.
+- Guias de localização por etapa e preservação dos contratos 1 e 2.
+- Recepção de captura original, com registros de revisão separados por segmento.
+- Intervalos vinculados aos eventos da tomada aceita; retomadas descartadas
+  preservadas, sem entrar na análise. Reimportação não duplica execuções.
+- Correção de captura substitui todos os seus registros anteriores, inclusive
+  etapas não visitadas na correção; funciona em qualquer ordem de recebimento.
+- Decodificação local apenas da janela solicitada; cache separado por janela.
+- Sensores filtrados pelo tempo do vídeo, sem repartir passos totais.
+- Reprodução do intervalo na interface, mantendo acesso ao vídeo original.
+- Relatório e histórico identificam a janela; contagem exige revisão humana.
+- Sem aprovação, envio ou integração automática com o Mapa.
+
+VALIDAÇÃO CONCLUÍDA
+80 testes de regressão passaram. Um teste adicional do pipeline completo,
+com vídeo de piso sintético e janela 2–8 s, também passou: quadros corretos,
+tempos no original e relativos à etapa, cache e hash do original preservado.
+O teste de navegador criou e editou uma sequência, reordenou etapas, ajustou
+B–A, emitiu o ZIP, importou quatro modos, reproduziu somente o intervalo
+2–4 s da etapa 2 e conferiu o resumo de sensores e a largura em celular.
+
+Também foram importados os quatro modos do ZIP efetivamente gerado pelo
+Empacotador. Os retornos desse ensaio são referências sintéticas, não exports
+do Assistente. Nenhum ensaio usou ou modificou dados operacionais.
+
+EVIDÊNCIAS
+output/contrato-missoes-v3/local-verification.json
+output/contrato-missoes-v3/ui/verification.json
+output/contrato-missoes-v3/ui/*.png
+output/contrato-missoes-v3/assistant-exports-verification.json
+output/contrato-missoes-v3/assistant-receiver-independent.json
+output/contrato-missoes-v3/assistant-final-independent.json
+video_tatil/tests/test_mission_modes.py
+video_tatil/tests/mission_modes_ui.mjs
+video_tatil/tools/verify_modes_reference.py
+video_tatil/tools/verify_assistant_modes.py
+
+INTEGRAÇÃO COM EXPORTS DO ASSISTENTE — APROVADA EM ENSAIO
+Os quatro ZIPs efetivamente exportados pelo Assistente foram recebidos e
+verificados com o receptor Python real em bases temporárias. Fonte:
+field_assistant/app-20261106/tests/integration-results-modes/result-*.zip.
+Usam missões do ZIP real do Empacotador, não JSON de retorno montado manualmente.
+
+Resultado: quatro capturas, oito registros por segmento, zero novas execuções
+no reenvio; bytes de vídeos/fotos e evidências originais preservados. Um único
+arquivo de vídeo armazenado por hash, com intervalos 0–6 s nos individuais e
+0–2 / 2–4 / 4–6 s nas sequências. A comparação dos quadros decodificados com
+os quadros do original teve diferença zero nas quatro janelas. Todos os
+registros permaneceram pendentes, sem aprovação ou integração no Mapa.
+Hashes dos cinco ZIPs e do vídeo estão no relatório independente acima.
+
+Escopo: parser, importador, controlador, finalização e exportação reais do
+Assistente, com MediaRecorder/relógio controlados e mídia sintética. Não é
+teste físico de celular nem validação da precisão de contagem em campo.
+Ajustes posteriores que alterem o payload exigem repetir este ensaio.
+Nenhuma publicação foi realizada por este componente.
+
+REVALIDAÇÃO DA VERSÃO FINAL — APROVADA EM ENSAIO
+Revisão informada pelo chat do Assistente:
+d60f0626c7908f200d3d34e6e06b5c1dd6dd02ed.
+Quatro novos ZIPs: field_assistant/results-modes-final/result-*.zip.
+A conferência independente voltou a passar: oito registros, zero novas
+execuções no reenvio e oito duplicatas reconhecidas, mídia preservada e
+diferença zero nos quadros das quatro janelas. Os hashes dos ZIPs também
+conferem com browser-report.json da exportação final.
+
+Localização: location_check com confirmação manual somente na etapa 0;
+nas etapas seguintes permanece ausente/nulo, tanto no ZIP quanto nos
+registros recebidos. O GPS indisponível não impediu o recebimento. Nenhuma
+condição ou foto foi inventada para as missões expressas.
+
+Relatório: output/contrato-missoes-v3/assistant-final-independent.json.
+Os dois relatórios JSON da prova anterior foram preservados, com hashes
+SHA-256 inalterados. Todos os ensaios usaram bases temporárias; não houve
+importação operacional, aprovação, integração no Mapa ou publicação.
+A publicação do Assistente no Lovable permanece pendente do usuário.
+Mantém-se o escopo de mídia sintética e captura controlada descrito acima.
+
+USO
+http://127.0.0.1:8766/missions
+Recarregue a página depois da atualização do serviço. O diretório padrão
+de entrada continua sendo medidas-campo. Processamento sem tokens/APIs de IA.

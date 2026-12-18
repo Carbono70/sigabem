@@ -1,0 +1,97 @@
+PERFIL IMPLEMENTADO — sigabem-field-review / schema_version 1
+06/11/2026. Refinamento local da proposta compartilhada, não aceite conjunto.
+Base: campus_app/preparador/docs/modo-anotado/CONTRATO-PROPOSTO-v0.1.md.
+Validador executável: revisor/core.py::validate. Fixture: examples/*.zip.
+
+ZIP UTF-8, nomes relativos seguros. Obrigatórios review.json e integridade.json.
+integridade.json é objeto {"caminho": "sha256hex", ...}, cobrindo TODOS os
+arquivos exceto ele próprio. Também aceita valor {"sha256":"...","bytes":N}.
+Hash cobre bytes exatos; hash do ZIP registrado no acervo, nunca embutido nele.
+Arquivos extras preservados e verificados, nunca executados. Limites 50/200 MiB
+e 2.000 entradas. Não aceita o antigo gragoata-field nem dumps de IndexedDB.
+
+review.json:
+{
+  "format":"sigabem-field-review", "schema_version":1,
+  "review_id":"ID único da exportação", "session_id":"ID da sessão",
+  "created_at":"2026-11-06T10:00:00-03:00", "completed":false,
+  "source_bundle":{
+    "package_id":"ID original", "version":"package_version original",
+    "campus_id":"ID original do mapa", "source_revision":2237,
+    "sha256":"SHA-256 dos bytes do ZIP original de navegação"
+  },
+  "annotations":[...]
+}
+required_features ausente ou vazio; recursos obrigatórios desconhecidos recusados.
+part_id/part_index/part_count recusados nesta versão. Use exportações completas
+por seleção de anotações se o conjunto ultrapassar o limite.
+
+Cada annotation:
+{
+  "annotation_id":"ID estável", "created_at":"ISO com fuso",
+  "updated_at":"ISO com fuso", "category":"obstrução",
+  "description":"Relato original", "persistence":"temporary",
+  "location_text":"Referência textual opcional",
+  "context":{
+    "package_id":"opcional, deve corresponder à fonte",
+    "package_version":"opcional, deve corresponder à fonte",
+    "route_id":"ID original", "route_title":"Nome opcional",
+    "section":{"id":"ID original", "title":"Título", "text":"Texto"},
+    "instructions":[{"id":"ID original","text":"Texto literal",
+      "segment_id":"ID original quando aplicável","audio_id":"ID original"}]
+  },
+  "location":null, "photo_refs":[], "audio_refs":[]
+}
+section é opcional. instructions pode ser vazia para observação geral.
+Segmento, nó e POI não são inventados para representar elemento faltante.
+Campos adicionais são preservados no original e no encaminhamento.
+
+Categorias propostas: bueiro, falha, obstrução, evento, conectividade,
+bifurcação, rampa, trecho, roteiro, áudio, outro.
+Também aceita categorias do modelo atual do APP, sem reclassificar o relato:
+poi_condition, map_error, script, audio, observation.
+Temporalidade: temporary/permanent/unknown; ausente tratado como unknown.
+Não é inferida pela categoria. O campo description aproveita o modelo do APP;
+annotation_id corresponde ao id local, sem gerar outro identificador ao exportar.
+O modelo local atual ainda precisa acrescentar campus_id, source_revision,
+hash do bundle, referências/hashes de mídia e empacotamento ZIP.
+
+Localização não textual exige snapshot JSON sob review/ com scheme_id,
+scheme_version, source, route_id, coordinate_system, extent, orientation,
+grid, descrição e geometrias pertinentes. source usa package_version e deve
+corresponder ao source_bundle (version). O hash em location referencia esse
+arquivo exato. O exemplo compartilhado é aceito sem converter seu referencial.
+location segue a proposta: schema_version, scheme_id, scheme_version,
+scheme_sha256, method, cell, position_normalized, uncertainty; referencial
+completo no próprio location ou no snapshot. source_geometry_refs preservado.
+method cell: posição null, uncertainty.kind cell_area e normalized_bounds
+iguais aos limites da célula. pointer/keyboard: posição [u,v], célula coerente,
+uncertainty.kind approximate_point. text: description não vazia.
+Grade até 100×100; extensão finita válida. Não há conversão para GPS.
+
+photo_refs e audio_refs são objetos com id, availability e, se incluídos,
+path e sha256. availability: included/omitted/unavailable/pending.
+Ausência exige reason. Foto pode incluir caption; dados originais preservados.
+Áudio exige text literal e text_hash (SHA-256 UTF-8 desse texto), mesmo ausente.
+PNG/JPEG/WebP para foto; WAV para áudio. Ausência declarada admite consulta com
+aviso. Arquivo dito incluído e faltante/corrompido recusa o pacote inteiro.
+
+Deduplicação: ZIP idêntico não reimporta; anotação canonicamente igual e mesma
+source_bundle não duplica. Serialização: JSON com chaves ordenadas, sem espaços,
+Unicode literal e números finitos, implementada por dump em core.py. A fonte
+faz parte do digest. Mesmo annotation_id com outro conteúdo/fonte preserva
+variantes conflitantes. Não trata mudanças de texto como substituição autorizada.
+Mesmo review_id reutilizado com ZIP diferente é sinalizado como colisão;
+reexportar gera novo review_id e mantém session_id/annotation_id.
+
+ENCAMINHAMENTO (SIDECAR EXPERIMENTAL, NÃO PACOTE DE IMPORTAÇÃO)
+ZIP com decisoes.json, relatorio.txt, integridade.json e originais/<hash>.zip.
+decisoes.json: format sigabem-review-decisions, schema_version 1, created_at,
+automatic_application false, items com key, annotation original, source,
+conflict, decision, schemes e history. decision contém status, reviewer,
+reason, target (mapa/roteiro/áudio), notes, proposal e evidence.
+key é identidade do item no acervo; annotation_id permanece identidade externa.
+Não existe endpoint de aplicação no Editor/Empacotador nesta entrega.
+O destinatário deve comparar a fonte e revisar manualmente. A exportação não
+altera situação nem gera áudio. Pendência conjunta: congelar este sidecar,
+pré-condições por objeto, recibos e múltiplos itens/destinos por anotação.

@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+globalThis.proj4=require('../web/vendor/proj4.js');require('../web/geometry.js');
+const A=[-43.132,-22.899],B=[-43.131,-22.899],M=Geo.metric(A),round=Geo.geographic(M);
+assert(Math.abs(A[0]-round[0])<1e-10);assert(Math.abs(A[1]-round[1])<1e-10);
+const end=Geo.geographic([M[0]+100,M[1]]);assert(Math.abs(Geo.length([A,end])-100)<1e-7);
+const c=Geo.geographic([M[0]+50,M[1]+30]);const curved=Geo.curve(A,c,end);
+assert.equal(curved.length,65);assert(Geo.length(curved)>100);assert.deepEqual(curved[0],A);assert.deepEqual(curved.at(-1),end);
+const split=Geo.curveSplit(A,c,end,.4),left=Geo.curve(A,split.left,split.point),right=Geo.curve(split.point,split.right,end);
+assert(Geo.distance(Geo.metric(left.at(-1)),Geo.metric(right[0]))<1e-8);
+assert(Math.abs(Geo.length(left)+Geo.length(right)-Geo.length(curved))<.02);
+const at=Geo.nearest([A,end],Geo.geographic([M[0]+25,M[1]+8]));assert(Math.abs(at.fraction-.25)<1e-8);assert(Math.abs(at.distance-8)<1e-7);
+const circle=Geo.regular(A,10),hex=Geo.regular(A,10,6);assert.equal(circle.coordinates[0].length,65);assert.equal(hex.coordinates[0].length,7);assert.deepEqual(hex.coordinates[0][0],hex.coordinates[0].at(-1));
+const translated=Geo.translateGeometry({type:'LineString',coordinates:[A,end]},5,-4);assert(Math.abs(Geo.length(translated.coordinates)-100)<1e-7);
+assert(Math.abs(Geo.metric(translated.coordinates[0])[0]-M[0]-5)<1e-7);
+console.log('PASS: projection roundtrip, metric distance, curve, exact split continuity, nearest fraction, circle, hexagon, block translation.');

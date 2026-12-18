@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),filters=require('../web/route-filters.js');
+const layer=(id,parent,filter)=>({id,kind:'layer',data:{type:filter?'filter':'route',parent,filter,visible:true}});
+const layers=[layer('rotas',null),layer('rua','rotas','rua'),layer('terra','rua','rua_terra'),layer('pavimentada','rua','rua_pavimentada'),layer('acessivel','rotas','acessivel')];
+const visible=id=>{let l=layers.find(l=>l.id===id);while(l){if(!l.data.visible)return false;l=layers.find(x=>x.id===l.data.parent)}return true};
+const dirt={rua:true,rua_terra:true},paved={rua:true,rua_pavimentada:true};
+assert(filters.shown(dirt,layers[1],layers,visible));assert(filters.shown(paved,layers[1],layers,visible));
+layers[2].data.visible=false;assert(!filters.shown(dirt,layers[1],layers,visible));assert(filters.shown(paved,layers[1],layers,visible));
+layers[3].data.visible=false;assert(!filters.shown(paved,layers[1],layers,visible));
+layers[2].data.visible=true;layers[1].data.visible=false;assert(!filters.shown(dirt,layers[1],layers,visible));
+assert(!filters.matches({rua_terra:true,rua:false},layers[2],layers));
+assert(filters.shown({...dirt,acessivel:true},layers[4],layers,visible));
+const createdDirt=filters.defaults(layers[2],layers),createdPaved=filters.defaults(layers[3],layers),createdStreet=filters.defaults(layers[1],layers);
+for(const d of [createdDirt,createdPaved,createdStreet]){assert(d.rua);assert(!d.caminho);assert(!d.piso_tatil)}
+assert(createdDirt.rua_terra&&!createdDirt.rua_pavimentada&&createdDirt.style.dashed);
+for(const d of [createdPaved,createdStreet])assert(d.rua_pavimentada&&!d.rua_terra&&!d.style.dashed);
+const existing={number:33,number_namespace:'road',geometry:{type:'LineString',coordinates:[[1,2],[3,4]]},style:{color:'#FFD400',width:4,dashed:true},nodeA:'n',curve:{control:[2,3]}};
+const geometry=JSON.stringify(existing.geometry),curve=JSON.stringify(existing.curve);filters.street(existing,'pavimentada');
+assert(!existing.style.dashed&&existing.rua_pavimentada&&!existing.rua_terra);assert.equal(existing.style.color,'#FFD400');assert.equal(existing.style.width,4);assert.equal(JSON.stringify(existing.geometry),geometry);assert.equal(JSON.stringify(existing.curve),curve);assert.equal(existing.nodeA,'n');assert.equal(existing.number,33);
+filters.street(existing,'terra');assert(existing.rua_terra&&!existing.rua_pavimentada&&existing.style.dashed);
+existing.rua=false;filters.street(existing,null);assert(!existing.rua_terra&&!existing.rua_pavimentada&&!existing.rua);
+console.log('PASS: nested street visibility, independent filters, inherited creation defaults, exclusive classification, solid/dotted styles and preserved geometry/identifiers.');

@@ -1,0 +1,77 @@
+Preparação interna expresso / sequência — 07/11/2026 — somente prévia
+
+IMPLEMENTADO, EXECUTÁVEL E ISOLADO
+- captureMode full|express e traversalMode single|sequence no viewmodel local v1.
+- Sequência aceita 2..100 segmentos únicos com sentido A-B/B-A; single exige um.
+- Expresso: Localizar > Filmar > Revisar > salvar estado local ready. Localização
+  explícita e vídeo completo salvo/aceito; sensores opcionais, sem respostas falsas.
+- Full single mantém ordem de seis telas; full sequence mantém gravação contínua
+  seguida de início/fim/condições de cada segmento. Fotos aceitas são conferidas
+  contra mídia desta execução, condições usam a validação existente.
+- Ledger local por tomada com eventos únicos, posição, mídia, instante relativo
+  observado antes de await; intervalos derivados só dos eventos confirmados.
+- Passagem pendente é salva antes do commit de evento+posição. Commit transacional
+  completo precede atualização da interface. Duplo toque é idempotente.
+- STOP congela o relógio imediatamente. Sua finalização e o ledger são serializados
+  para não disputar o fallback de locks. STOP concorrente com passagem preserva a
+  marca observada e interrompe a tomada; não declara percurso completo.
+- Falhas de ledger retêm evento/instante e bloqueiam avanço/conclusão; retry explícito.
+- Autosave de evidências com revisão local, retenção do edit em falha e retry; outra
+  aba com revisão antiga é recusada. Ready também valida dentro da persistência.
+- Retake preserva eventos/mídias anteriores e inicia outro ledger na posição zero.
+- Reabertura marca tomadas recording como interrupted, sem recriar relógio. Nova
+  tomada completa é exigida. Pendências históricas interrompidas permanecem locais.
+- Store additive traversal_drafts, IndexedDB v4, excluída atomicamente com execução;
+  existência/state do proprietário é conferida em transação para impedir recriação.
+- Componentes com props explícitos: câmera montada entre passagens, mapa do segmento
+  atual, botões grandes Próximo segmento/Encerrar percurso, tabs/gates/retry/player.
+- Capture.observe fornece leitura síncrona do relógio real da tomada; runtime
+  prepara Capture/SensorSession/controller sem instalar adaptador de emissão.
+
+ARQUIVOS
+src/lib/tactile/traversal-model.ts
+src/lib/tactile/traversal-store.ts
+src/lib/tactile/traversal-controller.ts
+src/lib/tactile/traversal-runtime.ts
+src/components/tactile/PreparedTraversal.tsx
+src/lib/tactile/db.ts (store aditivo e cascade/fencing)
+src/lib/tactile/capture.ts (observe síncrono)
+src/lib/tactile/AGENTS.md
+src/test/tactile-traversal.test.ts (12 testes)
+src/test/tactile-traversal-ui.test.tsx (1 teste)
+tests/browser/traversal-harness.html
+tests/browser/tactile-traversal.py
+docs/testes/traversal-20261107/ (3 capturas + report.json)
+roadmap.md
+
+VERIFICAÇÃO
+- 248 testes / 35 arquivos passaram, incluindo regressões completas anteriores.
+- oj typecheck -b --noEmit passou; compilação automática build OK 22:38:56 UTC.
+- Testes: ausência de localização/aceite, eixos/limites/unicidade, gates/tabs/ready
+  direto, atraso deliberado, rollback, retry com mesmo ID/tempo, STOP concorrente,
+  retake, reload, full por segmento, autosave falho, eventos imutáveis, exclusão e
+  revisão antiga. UI testa câmera não desmontada e scroll só por nova etapa.
+- Chromium 390x844: componente real + Capture real + MediaRecorder canvas sintético
+  + IndexedDB real. Vídeo contínuo 44319 bytes / 2,2155s, begin/next/finish, aceite
+  e leitura de ready no banco; Work.answers permaneceu {}. Reabertura de outra
+  tomada preservou duas marcas e retornou interrupted com observe null. Zero erros.
+- Página de teste interceptada pelo Playwright, sem rota de produto. Mapa do ensaio
+  é marcador sintético textual, NÃO prova integração do mapa geográfico de sequência.
+- Referência HEAD consultada na validação: 4377bd1d58b2 (documentação posterior pode
+  ter outra revisão automática). Nenhum dado real usado/alterado, nada publicado.
+
+FALTA LIGAR APÓS CONTRATO3
+1. Adaptador explícito pacote/missões/base/locators > TraversalPlan e criação do owner;
+   regra real de conectividade e contexto/mapa offline por segmento orientado.
+2. Integrar PreparedTraversal ao /vistoria/lista sem reinterpretar snapshots antigos;
+   ligar slots aos atuais mapa/fotos/condições/sensores e permissões/câmera/config.
+3. Definir envelope/execuções/intervalos/telemetria/cobertura e adaptar finalização,
+   results.json, manifest/ZIP/recepção. Ready local NÃO é Work.finalized nem envio.
+4. Definir persistência da telemetria de sequência e revisão congelada com receptor;
+   runtime deixa política explícita, não escreve campos provisórios em Work/contrato.
+5. Teste cruzado emissão EMPACOTADOR > captura > ZIP > recepção PISO TÁTIL, offline
+   instalado, conectividade/mapa real e iPhone/Android físicos, depois da ligação.
+
+Contratos1/2, schemas/importadores/exportador e snapshots antigos não foram alterados.
+Nenhuma importação/exportação3 está habilitada. Hashes/recovery WebKit preservados.
+Não há backend/SQL, subagentes, publicação nem promessa de interoperabilidade3.

@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict');
+globalThis.proj4=require('../web/vendor/proj4.js');require('../web/geometry.js');require('../web/route-editing.js');
+const A=[-43.132,-22.899],m=Geo.metric(A),at=(x,y)=>Geo.geographic([m[0]+x,m[1]+y]),B=at(100,0),control=at(50,35);
+const data={type:'route',number:42,geometry:{type:'LineString',coordinates:Geo.curve(A,control,B)},curve:{type:'quadratic',control},nodeA:'n',status:'validado',style:{width:4},observacoes:'Preservar'};
+const saved=JSON.stringify(data),moved=RouteEditing.vertex(data,0,at(-25,0));
+assert.deepEqual(moved.geometry.coordinates.at(-1),B);assert.deepEqual(moved.curve,data.curve);assert.equal(moved.geometry.coordinates.length,65);assert(Geo.length(moved.geometry.coordinates)>Geo.length(data.geometry.coordinates));assert.equal(JSON.stringify(data),saved);
+assert(Geo.length(RouteEditing.vertex(data,0,at(25,0)).geometry.coordinates)<Geo.length(data.geometry.coordinates));
+const pivot=RouteEditing.pivot(data),rotated=RouteEditing.rotate(data,pivot,Math.PI/2);
+assert(Math.abs(Geo.length(rotated.geometry.coordinates)-Geo.length(data.geometry.coordinates))<1e-6);
+assert(Geo.distance(Geo.metric(rotated.geometry.coordinates[0]),[m[0]+50,m[1]-50])<1e-6);
+assert(Geo.distance(Geo.metric(rotated.curve.control),[m[0]+15,m[1]])<1e-6);
+assert.equal(rotated.number,42);assert.equal(rotated.status,'validado');assert.deepEqual(rotated.style,data.style);assert.equal(rotated.observacoes,data.observacoes);
+const reverse=RouteEditing.rotate(rotated,pivot,-Math.PI/2);
+data.geometry.coordinates.forEach((p,i)=>assert(Geo.distance(Geo.metric(p),Geo.metric(reverse.geometry.coordinates[i]))<1e-6));
+const e={id:'r',kind:'feature',layer_id:'routes',data},neighbor={id:'neighbor',kind:'feature',layer_id:'other',data:{...structuredClone(data),number:43,nodeA:undefined,nodeB:'n',geometry:{type:'LineString',coordinates:Geo.curve(at(-100,0),at(-50,20),A)},curve:{type:'quadratic',control:at(-50,20)}}},node={id:'n',kind:'node',layer_id:'routes',data:{coordinate:A}};
+const entities=new Map([e,neighbor,node].map(e=>[e.id,e])),plan=RouteEditing.plan(e,moved,entities);
+assert.equal(plan.size,3);assert.deepEqual(plan.get('r').geometry.coordinates[0],plan.get('n').coordinate);assert.deepEqual(plan.get('neighbor').geometry.coordinates.at(-1),plan.get('n').coordinate);assert.deepEqual(plan.get('neighbor').curve,neighbor.data.curve);assert.deepEqual(plan.get('neighbor').geometry.coordinates[0],neighbor.data.geometry.coordinates[0]);
+assert.throws(()=>RouteEditing.plan(e,moved,entities,id=>id==='other'),/bloqueada/);assert.equal(RouteEditing.plan(e,data,entities).size,0);
+const straight={...data,curve:undefined,nodeA:undefined,geometry:{type:'LineString',coordinates:[A,at(50,10),B]}};
+assert.deepEqual(RouteEditing.vertex(straight,2,at(120,0)).geometry.coordinates.slice(0,2),straight.geometry.coordinates.slice(0,2));
+assert.throws(()=>RouteEditing.plan({...e,data:straight},RouteEditing.vertex({...straight,geometry:{type:'LineString',coordinates:[A,B]}},1,A),new Map([['r',{...e,data:straight}]])),/5 cm/);
+// Emit the real frontend plan for the SQLite integration test.
+if(process.argv.includes('--fixture'))console.log(JSON.stringify({entities:[e,neighbor,node],changes:[...plan].map(([id,data])=>({...entities.get(id),data,expected_rev:1})),rotationChanges:[...RouteEditing.plan(e,rotated,entities)].map(([id,data])=>({...entities.get(id),data,expected_rev:1}))}));
+else console.log('PASS: endpoint extension/shortening, exact fixed end, curve preservation, rigid rotation, reverse rotation, attributes, shared-node plan, locked neighbor, degenerate rejection.');

@@ -1,0 +1,30 @@
+{
+  "zip_base64": "UEsDBBQAAAAIAAAAIQAXE+KqEQIAAIRbAAAUAAAAYXNzZXRzL21hcC1waG90by5qcGft0TdQVEEcx/Hdty+ujN7jHu+Op87BHQfvGJk5grFRQE+hA7MdmO3AgDpjAWK6DrN2nNkOFFMlirFxMAI2YgKtQMXUPN9jDI2FOmP3++98qt3Z2e+s0+M8I77KREWCUEoIdRdxnpJyIouSLImyLMmKIqvcx7mmcWPsuDRfwAgGA4ZpWhOjIWt8ZIJpZk3KiuTmxfJjmaGCeIEdj9ox27uEKorCVe7n3G9bpmX/9ThXia6yZnkWo2Ei6JTp1OkiIfedEh0d8n2owNz3KqrGx7gHOnxEoIwJIpMkUXR3t7n7RNSl9OzCUtlfVaOE64yixpZWNVLW1plR3T2UU1xb36RxMxDMtKK5eXYsv2TylKnTps8onz0nMXdeReX8BQsXLV6ydNnyFStXrV6zdt36DRs3NWzesnV7846du3bvSe7dt//AwUOHjxxNHTt+4uSp02fOtp8733Hh4qXLV65d77px89btO3fvP3j46PGTnt6+/ucvXr56PTD45u3wu/cfRj5++vzlq9dFCaM/5rddutsliCITFa+LCg3eAV2Usgvl9NIqpabOHy5qVI2ylta2Ti1SXD2UUVvfzc2ckv7osJc2WvZnYU3/VPYz7FdXH0lj1P08ppOZZGAwlRy5F7dTSQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L84vd8AUEsDBBQAAAAIAAAAIQDYkkocRQIAAFsEAAANAAAAbWFuaWZlc3QuanNvbn1Ty27bMBD8FYNnO6FkW7F9awsU6Lk5tSiMFbmyNpVIgaScGoG/poeih36Ff6xLSo6dNCjggzi7O7OP8ZOAXpMVm6/fpkJB2/V+S1pshD+YUGMgJaaisq6FwOCQMAOl0HsqG5wZ2NMOAlnDeTs06CCg3qbsXObFLMtmeX4v5xsp+feFs8j44HoVazzrPgllTUWswHxiwyHknNgCcbLHlDj2lIBdiyYMADIQ8EcU+5RYT79OP+2kIhVOfxTBjTjyWC102xY1gdg8ia62wcYPaGLZB+hgQiYgOYi8OPH8Ov3mwbl6KspDQO4yny/y1VTUSLuay9ZSMi21uA2HDmOrLezw9qHDHdd0EGrGwHsM/pbVZ0n05qGLUV9Dviw4Ppd6sSjWmazuVnqlyiWUusozrDDLV7CGdTZf6mpd5qB0NZdVkXFE5qjnRZaXxR1zPZKOUlkh5ZGZVY0tbPfofLzHJjvGXtR3bu3VTWedw6pJs1xSnutEFlFLw3VSJTBieEH8+XFcrp28E8fpGC/fir9P2+/6suFlpiv6AKFnWtFArHC2T9sdPKDpbAmu0ugDmcFYA70mrjYKty1PJq/fGGr72rLI01EyVAWNZ0dFvjZ5M8S7tWQGbdM3zeg399KcvLPYDNuQ+7GO+cy4Ccur2hM+8vOzHVyDxgPZ6BiHyrYM6mFkh+DjDIPOxc6J2kfqi6MThgk7L0o7qOKRAoXmxXbTbv+5+LPC1e38f8Z6S/ssdc+T1Jc/06g4FFzR44Db3vEtHO7pbL6/UEsBAhQDFAAAAAgAAAAhABcT4qoRAgAAhFsAABQAAAAAAAAAAAAAAICBAAAAAGFzc2V0cy9tYXAtcGhvdG8uanBnUEsBAhQDFAAAAAgAAAAhANiSShxFAgAAWwQAAA0AAAAAAAAAAAAAAICBQwIAAG1hbmlmZXN0Lmpzb25QSwUGAAAAAAIAAgB9AAAAswQAAAAA",
+  "receipt": {
+    "format": "sigabem.non-recording-assembly/1",
+    "archive_sha256": "a971f52665813c9f85c3d78f019c27f0a3684f86ff448c3083dab2669fec2509",
+    "archive_bytes": 1350,
+    "manifest_sha256": "f535d22835a82f82675d8acfb8c47ee7541fd8ee77dfbdb93e05702a300e98d5",
+    "entries": [
+      {
+        "path": "assets/map-photo.jpg",
+        "bytes": 23428,
+        "sha256": "30d446910f78d8cb5abdf21efe128a9a9135df9b2acdf30f61fe102ed3612b67",
+        "compressed_bytes": 529,
+        "crc32": "aae21317"
+      },
+      {
+        "path": "manifest.json",
+        "bytes": 1115,
+        "sha256": "f535d22835a82f82675d8acfb8c47ee7541fd8ee77dfbdb93e05702a300e98d5",
+        "compressed_bytes": 581,
+        "crc32": "1c4a92d8"
+      }
+    ],
+    "validator_source_sha256": "4d0f0e189e0bf14501489a6e15fb070b14dea73d767df0bcb0349c1eaa4b48f5",
+    "recording_files_included": false,
+    "operational_export_available": false,
+    "approval_granted": false,
+    "meaning": "Conferência interna da montagem manifesto/capa; não libera uma preparação bloqueada nem implementa pacote operacional sem áudio."
+  }
+}

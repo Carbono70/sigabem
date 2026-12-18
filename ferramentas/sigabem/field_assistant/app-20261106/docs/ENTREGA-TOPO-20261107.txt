@@ -1,0 +1,55 @@
+Navegação desde o topo — somente prévia — 07/11/2026
+
+Causa
+O router tinha scrollRestoration:true: histórico podia restaurar offsets anteriores.
+Abrir/retomar execução, voltar à lista, mudar etapas e configuração são trocas
+internas na mesma rota /vistoria; não geravam navegação do router e mantinham
+a posição do documento. AppShell e ExecutionPanel não têm scrollcontainer próprio:
+rolagem efetiva é window/document; mapas têm viewport separado, não modificado.
+
+Correção
+src/lib/screen-top.ts centraliza scroll instantâneo em useLayoutEffect, somente
+por identidade da tela já montada. Nenhum timer/RAF atrasado ou smooth scroll.
+AppShell cobre entradas de histórico e rotas; vistoria cobre lista/execução;
+ExecutionPanel cobre etapas/setup depois de deviceLoaded. Sensores, respostas,
+autosave, mídia, busy, erros, frozen/finalização sem troca de etapa e modais
+não fazem parte das chaves. Não muda foco e não abre teclado.
+Router usa scrollRestoration:()=>false: o predicado impede também o handler
+TanStack onRendered de concorrer com o mecanismo único. History fica manual;
+pageshow persistido (BFCache) também volta ao topo. Cleanup restaura configuração.
+
+Arquivos
+src/lib/screen-top.ts (novo)
+src/router.tsx
+src/components/AppShell.tsx
+src/routes/vistoria.tsx
+src/components/tactile/ExecutionPanel.tsx
+src/test/screen-top.test.tsx (novo)
+tests/browser/screen-top.py (novo)
+src/lib/tactile/AGENTS.md, roadmap.md
+
+Resultados verificados
+224 testes / 30 arquivos passaram, incluindo 3 testes focais de tela montada,
+identidade/updates, foco e pageshow manual. Contrato e testes câmera preservados.
+Compilação automática: build OK (última entrada verificada 12:30:46 UTC).
+Browser Chromium móvel 390x844, contexto novo, fixture explicitamente sintética:
+missões→vistoria, iniciar/setup/Localizar/Início, foto→Filmar→Fim→Condições→Revisar,
+tabs avançar/voltar, setup/fechar, frozen seis etapas e Continuar revisão,
+voltar lista, abrir rascunho realmente longe na lista (20 drafts sintéticos),
+missões e histórico back/forward. Cada cenário começou scrollY>=650; navegação
+terminou scrollY=0 e h1 no viewport, mantido após 1100ms.
+Negativos: opções/cores/autosave/sensores, Gravar/STOP, validação impedida,
+preparar ZIP/modal mantiveram offset>=650. Zero pageerrors.
+Telas curtas recebem cauda temporária exclusivamente no teste para não produzir
+falso positivo de topo por falta de altura; cauda fora do main não interfere
+na reconciliação das telas. Lista longa também exercitada sem depender da cauda.
+Capturas: docs/evidencias-topo-20261107/{review-top-mobile,history-top-mobile,
+conditions-blocked-mobile}.png. A captura de condições bloqueadas permanece
+intencionalmente abaixo: comprova que erro sem navegação não pula para o topo.
+
+Limites
+Safari/iPhone físico e BFCache físico não ensaiados; pageshow coberto no teste
+focal. Diagnóstico Safari de hashes continua pendente dos bytes/aparelho reais.
+Nenhum dado real apagado, nenhum hash/evidência/contrato alterado; câmera,
+recorder, mapas/gestos, cobertura, exclusão e datas permanecem intactos.
+Não publicado; sem backend/SQL/subagentes.

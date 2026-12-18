@@ -1,0 +1,117 @@
+COMPLEMENTAÇÃO DO EMPACOTADOR — 14/11/2026
+
+ESCOPO
+Concluir o fluxo local acordado: mesma lista origem/destino, integração com o
+cadastro nativo do Editor, rascunhos de apresentação e preparação, prévia de
+partição/reúso, revisão, síntese e escuta. Modos futuros de mobilidade/circulação,
+localização por sensores e curadoria distinta por papel continuam no TO-DO;
+não foram tratados como autorização para implantar funcionalidades futuras.
+Não publicar nem substituir pacotes vigentes. Trabalho do Editor deve terminar
+antes de qualquer alteração no mapa por este chat.
+
+CADASTRO NATIVO
+native_localities.py adapta source/locality_record schema_version 1, preservando
+IDs, revisão, nomes, estados, representações e evidências. Aceita apenas relações
+explícitas access_service/associated_building/part_of entre entidades existentes.
+Campos building_locality_id/parent_locality_id são do registro nativo tipado;
+building_id legado de POI, nomes e proximidade nunca geram associação.
+Atendimentos legados a contornos ficam como contexto/pendência, sem duplicação
+automática. Modo de acesso desconhecido fica pendente. Referência não vira acesso.
+access_availability e navigation_enabled do Editor são lidos separadamente;
+unknown explícito não é substituído por poi_active. Na falta de campo nativo,
+poi_active só propõe habilitação legada, registrada como tal; não prova abertura.
+IACS conserva prioridade principal/orla por metadados e decisão D01 identificada
+pelos IDs existentes. RU usa os atendimentos dos acessos D06 e o vínculo nativo
+para construir a escolha explícita dos refeitórios; flag nativa
+unit_selection_required também é reconhecida. Não agrupa unidades por nome.
+Prévia disponível na etapa 11: Preparar localidades da fonte do Editor.
+Configuração existente é preservada; proposta mostra origem, revisão e pendências.
+Salvar continua exigindo revisão esperada. Não é migração silenciosa do projeto.
+POST /api/localities/native-proposal é somente leitura do snapshot do projeto.
+
+APRESENTAÇÕES
+route_presentations.py propõe alternative_summary, journey_overview,
+departure_preparation e arrival_guidance como draft/unverified por trajeto.
+Usa comprimento do caminho orientado e atributos registrados: escada, rampa,
+continuidade tátil, inacessibilidade cadastrada e travessia/rua. Não transforma
+ausência de informação em ausência de barreira. Não afirma que escada é único
+acesso nem inventa distância física, metros por ladrilho ou orientação de porta.
+Entradas/saídas documentais são oferecidas como candidatos pelo ID do acesso,
+sem escolher automaticamente entre versão original e revisada.
+Propor novamente preserva fases já associadas e não duplica sugestões.
+Overview, roteiros, áudios e aprovações existentes permanecem intactos.
+Etapa 12: Propor descrição e preparação do trajeto.
+POST /api/navigation-texts/propose-route grava só novos rascunhos no projeto,
+com backup e revisão esperada, antes de revisão editorial e escuta.
+Trocar de texto mantém a edição não salva em memória da interface; fechar a
+aba avisa sobre edições pendentes. Versão divergente não é sobrescrita.
+
+PARTIÇÃO E REÚSO
+section_partition.py e etapa 13 oferecem prévia sobre trajetos já cadastrados.
+Slider 0–100 pesa composição individual versus sequências orientadas comuns.
+Metas mínima/máxima em metros avaliam trechos curtos/longos; são parâmetros
+editoriais propostos, não medidas físicas novas. Padrões propostos 5/80 m,
+ajustáveis antes da prévia. Nós não são unidos nem geometrias alteradas.
+Cortes só em fim com referência identificável, preservando grupos de decisões
+próximas. Sem referência segura, o trecho pode ultrapassar a meta e é sinalizado.
+Cada trecho pode ser destacado no mapa para revisão.
+Índice apresentado é REÚSO GEOMÉTRICO: mesma sequência de IDs e sentidos em
+mais de um trajeto. Não é promessa de áudio/texto idêntico; a biblioteca e a
+fila de áudio continuam verificando texto, contexto, perfil e especificação.
+Preview não altera roteiros. Aprovação salva plano com hash da fonte, revisão
+e fingerprints dos caminhos. Aprovar não muda scripts existentes; Gerar nova
+sugestão no Roteiro aplica o plano, arquivando a versão anterior.
+Conflito/alteração da prévia, fonte ou caminho exige nova conferência.
+POST /api/partition/preview e /api/partition/apply usam revisão esperada.
+
+PRESERVAÇÃO
+Dados vigentes, ZIPs, áudios e aprovações não são atualizados em lote por esta
+instalação de capacidade. Novas composições exigem revisão; mapa é fonte de
+verdade para relações e geometria. Dimensões 224/226/228 continuam pendentes.
+Conectividade/editorial não certificam acessibilidade ou condição em campo.
+
+CONFERÊNCIA E ATIVAÇÃO
+Após conclusão do chat Editor de Mapas, conferido contrato
+sigabem.editor-localities/1, com IDs/revisões preservados na adaptação.
+Omissões confirmadas D01 completadas com backup pela API: IACS incluído na
+seleção compartilhada e Galeria cadastrada inativa/excluída com atendimentos
+explicitamente conhecidos. Revisão 2396 → 2397, seis alterações, sem mudança
+em entidades físicas; segunda prévia sem alterações. Relações D02 existentes
+Colmeia/Maia/EdUFF preservadas. Recibo: dados/empacotador/map-conciliation-report.json.
+Não foram preenchidas decisões ainda pendentes de outras localidades.
+
+Criado projeto separado a36e952ad81980f6:
+Gragoatá — revisão de localidades e textos — r2397.
+109 localidades, 40 pontos de acesso no catálogo e 137 textos em rascunho.
+Contagens de catálogo não significam destinos elegíveis: há curadoria,
+disponibilidade e associações ainda pendentes, visíveis nos diagnósticos.
+Os 82 descritivos nativos foram importados como rascunhos com procedência;
+não foram transformados em instruções internas de caminhada.
+Projetos, roteiros e pacotes anteriores preservados. Nenhuma publicação.
+
+66 testes Python passaram; ensaios JS de textos/edição não salva, interconexão,
+lista compartilhada e contrato real do consumidor passaram. Serviço Empacotador
+reiniciado pelo Hub após busy=false e zero jobs; retornou ready. Etapas 12 e 13
+ativas. Recarregar a interface após salvar qualquer edição que esteja aberta.
+
+ENSAIO REAL DE CONTRATO, SEM PUBLICAÇÃO
+Fonte congelada r2422, projeto de revisão 8cf2342d6e782d5b; cópia consultável
+515cb0fa7a457ee3. ZIP exports/gragoata-ensaio-real-r2422-1.0.0.zip.
+Manifesto geral schema_version=2, locality_catalog=localities-v1,
+locality_navigation.schema_version=3 e selection_policy no fio canônica
+same_list_for_origin_and_destination. Identificador interno de revisão
+shared-destinations-v1 continua em locality_catalog/role_review.
+Features: locality-navigation-v1, locality-units-v1 e locality-roles-v1;
+min_app_version=0.14.0. Sem navigation-texts-v1 pois não existem binds aprovados.
+109 localidades, 39 acessos confirmadamente associados, dois trajetos IACS
+consultáveis e dois áudios reais existentes com hash/spec/escuta válidos.
+Nenhum trajeto eligible ou interface_test; não libera caminhada.
+20 outros candidatos foram descartados por alterações nos segmentos da fonte;
+o acesso029 sem atendimento confirmado ficou fora da cópia exportada, preservado
+na fonte e no recibo. Não houve síntese nova ou aprovação automática.
+Os 137 rascunhos permanecem nos projetos; não são exportados como instruções.
+Importador real aprovou ZIP/integridade/áudios. Relatórios:
+dados/empacotador/real-rehearsal-r2422.report.json e .contract.json;
+exports/gragoata-ensaio-real-r2422-1.0.0.zip.report.json.
+Preparação reproduzível: preparar_ensaio_real.py (prévia por padrão).
+O envio ao chat do App foi bloqueado pela revisão automática; não enviado.

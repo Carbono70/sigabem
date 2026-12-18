@@ -1,0 +1,9 @@
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+scipy==1.15.3
+imageio-ffmpeg==0.6.0
+reportlab==4.4.9
+pillow==11.3.0
+charset-normalizer==3.5.2
+pyproj==3.8.0
+shapely==2.2.0

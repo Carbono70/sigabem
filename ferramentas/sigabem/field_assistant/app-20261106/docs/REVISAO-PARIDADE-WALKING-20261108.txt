@@ -1,0 +1,47 @@
+Revisão contrato Walking — somente prévia
+
+Parser já corrigido pelo ensaio EMP 61a02: missions.json aceita array JSON
+direto, conserva leitura wrapped antiga; fixture própria agora emite array e
+bundle.id igual package_id. ZIP EMP original e cinco retornos já entregues não
+foram regenerados ou alterados. Todos passam novamente pelo parser real.
+
+Validação: IDs compartilhados mission_exchange (1..180, A-Za-z0-9_.:-),
+arquivo seguro/hash/ZIP<=200MiB/expandido<=256MiB/limites existentes intactos.
+Email é texto <=254, incluindo vazio, ausente/null e não-email; não exige .email.
+Título/labels/nome de operador não vazios; map_revision inteiro>=0;
+waypoints<=100 e únicos; repetição point.id só com objeto original idêntico
+(incluindo label/coordinates/feature_id/atributos extras). Bundle.id/envelope
+package_id conferidos, projetos/lista missions/arquivos conferidos.
+Resultados start primeiro, finish último inclusive empates; manual_confirmed e
+arrived mantidos. point_id em eventos só start/waypoints/end conhecidos; passage
+permanece subsequência crescente de waypoints e blockage admite start/end.
+Órfãos/fotos sem vínculos/IDs de mídia-evento-execução-missão sobrepostos e
+colisões entre execuções são recusados antes da importação.
+
+src/test/walking-parity.test.ts usa a fonte EMP intacta e cinco ZIPs retornados
+reais do app, não somente gerador próprio: email/IDs/títulos/limites pontos,
+identidade ponto, bundle, arquivos, eventos extremos/pontos/colisões/órfãos.
+src/lib/walking/contract.ts alterado; tests/walking-fixture.ts e AGENTS atualizados.
+
+Relatório inicial docs/ENTREGA-CAMINHADA-V1-20261108.txt e roadmap atualizados:
+EMP recebido/verificado; montagem restaurada, build automático OK em
+08/11/2026 09:48:54 UTC. Não executado build manual. Não publicado.
+
+Complemento normativo recebido em 08/11/2026 às 09:50 UTC:
+- Textos: título160, instruções/notas6000, operador100, label200,
+  feature_id512 (texto, não identifier), email254; contato objeto obrigatório.
+- Timestamp ISO com fuso <=64; relógios inteiros 0..86400000ms.
+- Linha 2..10000 coordenadas; pacote 1..1000 missões com revisão de mapa
+  comum, bundle.created_at idêntico ao envelope; mapa <=50000 feições.
+- Mídias 1..500, MIME <=100 com prefixo por tipo; eventos 2..10000;
+  telemetria <=200000 amostras, posição ausente admitida.
+- safe_name <=240, sem colon, controles, backslash, partes vazias/./..;
+  ZIP200MiB/expandido256MiB reaproveitados; <=4000 membros Walking.
+- Serialização e os ZIPs/base64 aprovados permanecem intactos.
+- Usuário confirmou payload66cc813 no receptor Python e UI externa com
+  cinco capturas e bytes originais; confirmação reportada, não repetida aqui.
+- 329 testes passaram; build automático OK em 09:51:07 UTC, sem build manual.
+Escopo não ampliado para GPS/mapa/performance. A implementação do helper
+geometry não foi fornecida: não alegar paridade completa desse helper.
+Safari físico continua pendente. Sem publicação/backend/SQL/evidências reais.
+

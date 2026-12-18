@@ -1,0 +1,53 @@
+ENTREGA — 07/11/2026 — SOMENTE PRÉVIA
+
+Condições agora separa Cor dos blocos de alerta / Cor dos blocos direcionais.
+Ambas reutilizam as 12 cores existentes, Outra (até 80 caracteres), Não informado
+e Misturados, com amostra de quatro cores e check de seleção. Misturados indica
+várias cores naquele tipo de bloco, não mistura de tipos de piso.
+Grupos e inputs têm nomes acessíveis únicos. Outra tem estado independente em
+cada grupo. Nenhuma escolha é obrigatória ou acrescenta bloqueio de avanço.
+
+Persistência: answers.alert_colour e answers.directional_colour, strings;
+Misturados grava exatamente misturados. answers.colour anterior é apresentado
+literalmente como Registro anterior — cor genérica, sem inferir/copiar para
+nenhum tipo e sem sobrescrita automática. Frozen não muda registros.
+Revisar mostra as duas cores e, quando presente, o registro genérico anterior.
+Nenhum enum/schema/manifest, vídeo, calibração, câmera ou integridade alterado.
+
+ARQUIVOS
+src/components/tactile/ColourPicker.tsx
+src/components/tactile/ConditionsStep.tsx
+src/components/tactile/ExecutionPanel.tsx
+src/lib/tactile/colours.ts
+src/styles.css (amostra multicolorida usa tokens da paleta já existentes)
+src/lib/tactile/AGENTS.md, roadmap.md
+src/test/tactile-block-colours.test.tsx
+src/test/tactile-complete-flow.test.ts (ZIP/persistência/importação de resultados)
+tests/browser/tactile-block-colours.py
+docs/evidencias-cores-blocos-20261107/*.png
+
+RESULTADOS
+207 testes passaram em 28 arquivos. Focais: 23 testes em 5 arquivos.
+Compilação automática: build OK, sem executar build manual.
+Testes de independência, limite literal 80, Misturados nas duas escolhas,
+Outra separada, Não informado, ausência sem inferência, genérica antiga literal,
+consulta sem escritas, reload IndexedDB, finalize/export/readResults em ambos
+os sentidos (Misturados alerta/custom direcional e vermelho alerta/Misturados
+direcional). ZIP preparado continua idempotente.
+Browser Chromium 390x844, câmera e pacote exclusivamente sintéticos:
+duas Outra simultâneas; limite 80; Misturados alerta sem perder custom direcional;
+retomada após reload; resumo; ZIP baixado com misturados/Azul especial e sem
+inventar colour genérico. Consulta confirma amostra multicolorida com cores
+reais, nenhum filtro grayscale nos ancestrais e botões disabled nativos.
+Zero pageerrors. Capturas de paletas editáveis, consulta e revisão inspecionadas.
+O mesmo ensaio repetiu câmera automática início/fim, toggle/tracks, ícones 56px,
+STOP/save/aceite/retry, preservação de clipe/hash, cobertura completa só após
+finalizar e consulta nas seis etapas sem solicitar câmera ou escrever.
+Suíte inclui exclusão/data, contrato v1 e integridade, sem regressões detectadas.
+
+LIMITES
+Teste sintético Chromium não substitui Safari/iPhone físico ou recepção real no
+desktop Python. Leitor local readResults aceitou as duas cores no ZIP.
+Diagnóstico físico Safari/hashes permanece pendente, sem reparação ou contorno.
+Nenhum dado real apagado, nenhum hash/original histórico reescrito.
+Sem publicação, backend/Cloud, SQL ou subagentes.

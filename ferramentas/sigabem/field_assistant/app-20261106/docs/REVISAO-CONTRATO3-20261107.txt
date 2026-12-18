@@ -1,0 +1,44 @@
+REVISÃO CONTRATO3 — SOMENTE PRÉVIA
+
+1. SensorStatus usa enum real collected/unreliable/denied/not_requested/unavailable.
+2. Confirmação manual inicial aparece somente no location_check da etapa0.
+   Demais etapas não recebem confirmação presumida.
+3. Evidência otimista por segmento: diff dos campos do render aplicado sobre
+   última evidência, fila transacional, alterações retidas em falha e retry explícito.
+   ConditionsStep continua editável durante autosave para não perder digitação.
+   Teste do formulário real: origem/dimensão + duas condições rápidas com IDB
+   atrasado, erro na primeira escrita, valores visíveis preservados e retry.
+4. Ocorrência é ícone Flag acessível no topo, acima do mapa/câmera; indisponível
+   sem gravação, durante busy/passagem ou salvamento pendente. Controller captura
+   instante/etapa antes de await. Passagem no mesmo inteiro após ocorrência é
+   recusada sem fabricar tempo; validator exige seconds dentro do intervalo
+   aceito da etapa [start,end), não apenas duração global do vídeo.
+5. Consulta congelada exibe vídeo aceito, início do intervalo por etapa e
+   condições com nomes portugueses. Nenhuma resposta/histórico regravado.
+6. Compartilhar ZIP preparado em segundo toque explícito, com File pronto
+   antes do gesto; cancelamento preserva tudo e handoff não anuncia recebimento.
+   Diagnóstico/reporte/build/originais/nova coleta vinculada reutilizam fluxo
+   de integridade existente. Previews usam somente bytes verificados ou recuperação
+   conservadora de foto com tamanho/hash originais, sem alterar partes/hashes.
+
+Arquivos: Execution3Panel.tsx, PreparedTraversal.tsx, traversal-controller.ts,
+serialization3.ts, contract3.ts, presentation3.ts, evidence-patch3.ts.
+Testes: tactile-traversal.test.ts, tactile-contract3.test.ts,
+tactile-review3.test.ts, tactile-conditions3-queue.test.tsx,
+tests/browser/tactile-contract3.py.
+Evidências: docs/testes/revisao3-20261107/.
+
+Verificação: 39 arquivos / 271 testes; oj typecheck -b --noEmit passou;
+compilação automática build OK. Navegador Chromium móvel: quatro modos,
+ocorrência marcada em gravação, consulta congelada com reprodução comprovada,
+diagnóstico e chamada share com File e ativação de usuário verificados.
+Share no navegador de teste é interceptado: não houve envio real.
+
+Quatro ZIPs anteriores em tests/integration-results-modes NÃO regenerados:
+SHA dos ZIPs confere com report.json entregue. Contrato e legados1/2 preservados.
+PISO/EMP: conclusão dos receptores e verificação independente das quatro
+referências foram relatadas pelo usuário; recepção dos ZIPs APP continua externa.
+
+Limites reais: Safari/iPhone e compartilhamento nativo físico não ensaiados;
+recuperação de fotos usa testes sintéticos existentes, não mídia real do usuário.
+Nenhuma publicação, backend, SQL, recompressão ou alteração de originais.

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sigabem:route-choice:1",
+  "title": "SigaBem route choice, homologation candidates only",
+  "type": "object",
+  "required": ["format", "schema_version", "target", "stage", "support_profile", "purpose", "method_version", "configuration", "map", "report_sha256", "pairs", "approval"],
+  "properties": {
+    "format": {"const": "sigabem.route-choice/1"},
+    "schema_version": {"const": 1},
+    "target": {"const": "homologation"},
+    "stage": {"const": "candidate"},
+    "support_profile": {"const": "visual"},
+    "purpose": {"const": "walking_guidance"},
+    "method_version": {"type": "string", "minLength": 1},
+    "configuration": {
+      "allOf": [{"$ref": "#/$defs/provenance"}],
+      "required": ["schema_version", "recommendation", "distribution", "diagnostics", "effective"],
+      "properties": {"schema_version": {"const": 2}, "recommendation": {"type": "object"}, "distribution": {"type": "object", "required": ["max_routes_per_pair", "coverage_priority"], "properties": {"max_routes_per_pair": {"type": "integer", "minimum": 1, "maximum": 4}, "coverage_priority": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"enum": ["tactile_continuity", "no_stairs_or_steps", "lower_vehicle_exposure", "no_ramps"]}}}}, "diagnostics": {"type": "array"}}
+    },
+    "map": {"$ref": "#/$defs/provenance"},
+    "report_sha256": {"$ref": "#/$defs/sha256"},
+    "approval": {"$ref": "#/$defs/approval"},
+    "pairs": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "request", "recommended_route_id", "routes", "availability", "search", "composition"], "properties": {
+        "id": {"$ref": "#/$defs/sha256"},
+        "request": {"type": "object", "required": ["origin_id", "destination_id", "origin_node", "destination_node", "context"], "properties": {"origin_id": {"type": "string", "minLength": 1}, "destination_id": {"type": "string", "minLength": 1}, "origin_node": {"type": "string", "minLength": 1}, "destination_node": {"type": "string", "minLength": 1}, "context": {"type": "string", "minLength": 1}}},
+        "recommended_route_id": {"type": ["string", "null"]},
+        "routes": {"type": "array", "maxItems": 4, "items": {"$ref": "#/$defs/route"}},
+        "availability": {"enum": ["calculated", "no_calculated_route", "requires_resolution", "shared_access_no_traversal"]},
+        "search": {"type": "object"},
+        "composition": {"type": "object"}
+      }}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "provenance": {"type": "object", "required": ["id", "revision", "sha256"], "properties": {"id": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 0}, "sha256": {"$ref": "#/$defs/sha256"}}},
+    "approval": {"const": {"editorial": "not_evaluated", "listening": "not_evaluated", "field": "not_evaluated"}},
+    "condition": {
+      "type": "object",
+      "required": ["status", "present_segment_ids", "unknown_segment_ids", "evidence", "absence_scope"],
+      "properties": {
+        "status": {"enum": ["present", "absent", "not_verifiable"]},
+        "present_segment_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "unknown_segment_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "absence_scope": {"const": "registered_map_only"},
+        "evidence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["segment_id", "field", "value", "source"], "properties": {"segment_id": {"type": "string"}, "field": {"type": "string"}, "source": {"const": "registered_map_attribute"}}}}
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["id", "origin_id", "destination_id", "context", "segment_ids", "oriented_segments", "distance_m", "non_tactile_length_m", "features", "score", "cost_evidence", "recommendation_group", "is_recommended", "found_by_objectives", "approval"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^route-[a-f0-9]{24}$"},
+        "origin_id": {"type": "string"}, "destination_id": {"type": "string"}, "context": {"type": "string"},
+        "segment_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "oriented_segments": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["segment_id", "direction"], "properties": {"segment_id": {"type": "string"}, "direction": {"enum": ["forward", "reverse"]}}}},
+        "distance_m": {"type": "number", "exclusiveMinimum": 0},
+        "non_tactile_length_m": {"type": "number", "minimum": 0},
+        "features": {"type": "object", "required": ["tactile_discontinuity", "stairs_or_steps", "ramps", "vehicles"], "properties": {"tactile_discontinuity": {"$ref": "#/$defs/condition"}, "stairs_or_steps": {"$ref": "#/$defs/condition"}, "ramps": {"$ref": "#/$defs/condition"}, "vehicles": {"allOf": [{"$ref": "#/$defs/condition"}], "required": ["crossings", "shared_circulation"], "properties": {"crossings": {"allOf": [{"$ref": "#/$defs/condition"}], "required": ["known_count", "types", "physical_event_ids"]}, "shared_circulation": {"allOf": [{"$ref": "#/$defs/condition"}], "required": ["known_length_m"]}}}}},
+        "score": {"type": "object", "required": ["equivalent_m", "physical_m", "components", "events", "tie_breaker", "rank", "tie_verifiable"], "properties": {"equivalent_m": {"type": "number", "minimum": 0}, "physical_m": {"type": "number", "exclusiveMinimum": 0}, "components": {"type": "object", "additionalProperties": {"type": "number"}}, "events": {"type": "object", "additionalProperties": {"type": "number"}}, "tie_breaker": {"enum": ["real_length", "fewer_decisions", "lower_penalty", "shorter_non_tactile_length"]}, "rank": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": ["number", "null"]}}, "tie_verifiable": {"type": "boolean"}}},
+        "cost_evidence": {"type": "array", "minItems": 1},
+        "recommendation_group": {"type": "integer", "minimum": 0},
+        "is_recommended": {"type": "boolean"},
+        "found_by_objectives": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["recommended", "tactile_continuity", "no_stairs_or_steps", "no_ramps", "lower_vehicle_exposure", "shortest_distance"]}},
+        "approval": {"$ref": "#/$defs/approval"}
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+import {chromium} from '../../../homologador/runtime/node_modules/playwright/index.mjs';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
+const plan=JSON.parse(await readFile('qa/full-review-plan.json','utf8')),base='https://sigabem-homologacao.lovable.app';
+const old=JSON.parse(await readFile('qa/homologation-upgrade-prepare.json','utf8'));
+const context=await chromium.launchPersistentContext(resolve('qa/ui-upgrade-profile-20261115'),{channel:'msedge',headless:true,viewport:{width:390,height:844}});
+const page=await context.newPage();page.setDefaultTimeout(90000);
+const report={checks:[],pageErrors:[],externalRequests:[],audio:[],ok:false};
+context.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('blob:'+base))report.externalRequests.push(r.url());});page.on('pageerror',e=>report.pageErrors.push(e.message));
+await context.addInitScript(()=>{
+ window.__qaBlobs=new Map();window.__qaPlayed=[];window.__qaElements=[];
+ const create=URL.createObjectURL.bind(URL);URL.createObjectURL=function(blob){const url=create(blob);window.__qaBlobs.set(url,blob);return url;};
+ const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...args){
+  if(!window.__qaElements.includes(this))window.__qaElements.push(this);
+  const element=this,blob=window.__qaBlobs.get(element.src);
+  if(blob)void blob.arrayBuffer().then(b=>crypto.subtle.digest('SHA-256',b)).then(h=>window.__qaPlayed.push({sha256:Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join(''),src:element.src,duration:element.duration}));
+  return play.apply(this,args);
+ };
+});
+const normalizeSession=s=>({...s,finalized:s.finalized??false});
+const session=async()=>normalizeSession(await page.evaluate(()=>JSON.parse(localStorage.getItem('ca.session'))));
+try{
+ await page.goto(base+'/percurso');await page.getByRole('heading',{name:'Trecho 1 de 3',exact:true}).waitFor();
+ assert.deepEqual(await session(),normalizeSession(old.session));report.checks.push('existing full map/session preserved across compact UI deployment');
+ await page.getByRole('link',{name:'Preferências',exact:true}).click();await page.getByLabel(/^Áudios do SigaBem/).check();
+ await page.goto(base+'/percurso');await page.getByRole('heading',{name:'Trecho 1 de 3',exact:true}).waitFor();
+ const before=await session();
+ const body=await page.locator('body').innerText();assert(!body.includes('Funcionamento da localidade não informado'));
+ const instruction=page.locator('.instruction-band');
+ assert(!(await instruction.innerText()).includes('Me avise quando chegar lá.'));
+ const headingBox=await page.getByRole('heading',{name:'Trecho 1 de 3',exact:true}).boundingBox();
+ report.firstHeadingY=headingBox.y;assert(headingBox.y<400);
+ await page.getByRole('button',{name:'Ouvir descrição do trajeto novamente',exact:true}).click();
+ await page.waitForFunction(sha=>window.__qaPlayed.some(a=>a.sha256===sha),plan.overviewAudio.sha256);
+ await page.waitForFunction(()=>window.__qaElements.some(a=>!a.paused&&a.currentTime>0.2));
+ assert.deepEqual(await session(),before);assert.equal(await page.getByRole('button',{name:'Pausar áudio',exact:true}).count(),0);
+ report.checks.push('overview button plays exact general-narrative MP3 hash; short recording has no audio pause; session unchanged');
+ await page.getByRole('button',{name:'Mudar para instruções por segmentos',exact:true}).click();
+ const detailed=await session();assert.equal(detailed.mode,'detalhado');assert.equal(detailed.confirmedIndex,before.confirmedIndex);assert.equal(detailed.consultIndex,before.consultIndex);
+ await page.getByRole('button',{name:'Mudar para instruções por trechos',exact:true}).click();assert.deepEqual(await session(),before);
+ const arrival=page.getByRole('button',{name:'Cheguei ao final deste trecho',exact:true});await arrival.waitFor();
+ const box=await arrival.boundingBox();report.arrivalBox=box;assert(box.y>=0&&box.y+box.height<=844);
+ const contentBox=await page.locator('.navigation-scroll').boundingBox();assert(contentBox.y+contentBox.height<=box.y+1);
+ await page.setViewportSize({width:320,height:568});await page.evaluate(()=>document.documentElement.style.fontSize='250%');
+ await arrival.scrollIntoViewIfNeeded();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await arrival.focus();assert.equal(await arrival.evaluate(el=>{const r=el.getBoundingClientRect();const e=document.elementFromPoint(r.x+r.width/2,Math.max(0,Math.min(innerHeight-1,r.y+r.height/2)));return el===e||el.contains(e);}),true);
+ const smallAction=await arrival.boundingBox(),smallContent=await page.locator('.navigation-scroll').boundingBox();assert(smallAction.y+smallAction.height<=568);assert(smallContent.y+smallContent.height<=smallAction.y+1);
+ assert.deepEqual(await session(),before);report.checks.push('same-point mode toggle; prominent CTA visible390px and focus unobscured320px/enlarged text');
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>document.documentElement.style.fontSize='125%');
+ await page.reload();await page.getByRole('heading',{name:'Trecho 1 de 3',exact:true}).waitFor();assert.deepEqual(await session(),before);
+ await page.evaluate(()=>navigator.serviceWorker.ready);await context.setOffline(true);await page.reload();await page.getByRole('heading',{name:'Trecho 1 de 3',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Ouvir descrição do trajeto novamente',exact:true}).click();
+ await page.waitForFunction(sha=>window.__qaPlayed.some(a=>a.sha256===sha),plan.overviewAudio.sha256);assert.deepEqual(await session(),before);
+ report.checks.push('reload/offline retain same stage and replay correct general audio');
+ report.audio.push(...await page.evaluate(()=>window.__qaPlayed));
+ await context.setOffline(false);await page.getByRole('button',{name:'Encerrar trajeto',exact:true}).click();await page.getByRole('button',{name:'Encerrar e continuar',exact:true}).click();
+ const long=plan.longAudioRoute;
+ await page.goto(base+'/rota/'+long.route.id+'?'+new URLSearchParams(long.places));await page.getByRole('heading',{name:'Prepare seu trajeto',exact:true}).waitFor();
+ assert(/\b3 trechos\b/.test(await page.locator('body').innerText()));report.checks.push('preparation states actual3sections separately from unchanged old narrative');
+ await page.getByRole('button',{name:'Iniciar teste da interface',exact:true}).click();await page.getByRole('heading',{name:'Trecho 1 de 3',exact:true}).waitFor();
+ for(let i=0;i<2;i++)await page.getByRole('button',{name:'Cheguei ao final deste trecho',exact:true}).click();
+ await page.getByRole('heading',{name:'Trecho 3 de 3',exact:true}).waitFor();
+ await page.waitForFunction(sha=>window.__qaPlayed.some(a=>a.sha256===sha),long.audio.sha256);
+ await page.getByRole('button',{name:'Pausar áudio',exact:true}).waitFor();const longBefore=await session();
+ await page.getByRole('button',{name:'Pausar áudio',exact:true}).click();assert.deepEqual(await session(),longBefore);
+ report.checks.push('actual78second section shows audio pause; pausing audio does not pause/advance session');
+ await page.getByRole('button',{name:'Mudar para instruções por segmentos',exact:true}).click();
+ const continuation=page.getByRole('button',{name:'Continuar instruções',exact:true});
+ if(long.section.instruction_ids.length>1&&await continuation.count()){
+  await continuation.click();const inside=await session();assert.equal(inside.confirmedIndex,longBefore.confirmedIndex);assert(inside.consultIndex>longBefore.consultIndex);
+  await page.getByRole('button',{name:'Mudar para instruções por trechos',exact:true}).click();const back=await session();assert.equal(back.consultIndex,inside.consultIndex);assert.equal(back.confirmedIndex,inside.confirmedIndex);
+  await page.getByRole('button',{name:'Mudar para instruções por segmentos',exact:true}).click();assert.equal((await session()).consultIndex,inside.consultIndex);
+  report.checks.push('mode round-trip preserves inner-section consultation position without confirming its endpoint');
+ }
+ const raw=await page.evaluate(sectionId=>new Promise((resolve,reject)=>{const r=indexedDB.open('campus-acessivel',3);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,q=db.transaction('slots').objectStore('slots').get('active');q.onsuccess=()=>{const p=q.result;resolve({sectionText:p.manifest.sections.find(s=>s.id===sectionId).text,audioCount:Object.keys(p.audio).length,allWalkingDisabled:p.manifest.routes.every(r=>!r.eligible)});db.close();};q.onerror=()=>reject(q.error);};}),plan.sections[0].id);
+ assert.equal(raw.sectionText,plan.firstSectionText);assert.equal(raw.audioCount,3551);assert.equal(raw.allWalkingDisabled,true);report.stored=raw;
+ report.checks.push('redundant confirmation remains intact in stored source; all recordings and non-walking states preserved');
+ report.audio.push(...await page.evaluate(()=>window.__qaPlayed));
+ assert.deepEqual(report.externalRequests,[]);assert.deepEqual(report.pageErrors,[]);report.ok=true;
+ await mkdir('qa',{recursive:true});await page.screenshot({path:'qa/percurso-compact.png',fullPage:true});
+}catch(e){report.error=String(e);report.body=await page.locator('body').innerText();report.audio=await page.evaluate(()=>window.__qaPlayed??[]);throw e;}
+finally{await mkdir('qa',{recursive:true});await writeFile('qa/percurso-compact.json',JSON.stringify(report,null,2));await context.close();}
+console.log(JSON.stringify(report,null,2));

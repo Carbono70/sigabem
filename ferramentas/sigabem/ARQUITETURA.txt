@@ -1,0 +1,159 @@
+ARQUITETURA E CONTRATO DE DADOS — versão 1
+
+DOCUMENTAÇÃO TÉCNICA ATUAL DA INSTALAÇÃO — 28/11/2026
+Visão do sistema e estudo do código: dados/documentacao/sistema/index.html,
+a partir da raiz instalada. O capítulo Editor detalha transações, módulos e
+contratos atuais; o capítulo Hub descreve caminhos configuráveis. Este arquivo
+preserva o contrato e os acréscimos históricos do Editor.
+
+Execução: Python, HTTP em 127.0.0.1:8765, SQLite WAL/synchronous FULL,
+OpenLayers 10.11.0 e proj4 2.19.10 armazenados em web/vendor.
+O editor não consulta a internet. CSP restringe conexões à mesma origem.
+As mutações exigem token local e origem/Host de loopback autorizados.
+O servidor não é um serviço público nem oferece acesso pela rede local.
+
+Banco em data/project.sqlite3. Mídias em data/media/<SHA-256>, imutáveis.
+project identifica esta instalação. entities contém id, kind, layer_id,
+rev, deleted, data (JSON), created e updated. Cada objeto é uma entidade.
+Tipos: layer, feature, node, label, photo, relation, catalog, layout, source.
+Views SQL expõem layers, features, route_segments, route_nodes, labels,
+photos, feature_relations e trash. Não existem cópias de segmentos por filtro.
+operations guarda antes/depois, autor, sessão, data e revisão do projeto.
+conflicts preserva a proposta rejeitada e o conteúdo concorrente.
+backups, media, counters, provenance e restore_tests completam o esquema.
+
+Uma operação envia somente as entidades alteradas e suas revisões
+esperadas. O servidor usa BEGIN IMMEDIATE e compara essas revisões antes
+de aplicar o lote inteiro. Falha em qualquer objeto reverte toda a operação.
+UUID da operação torna tentativas repetidas idempotentes. Revisão global
+protege ações baseadas em uma comparação anterior, como restaurar/importar.
+O histórico é acrescentado; não se substitui o projeto inteiro a cada edição.
+Restauração também é uma operação nova, nunca um arquivo antigo sobreposto
+ao banco em uso. Backups utilizam a API de backup SQLite e leitura posterior.
+
+ROTA
+kind=feature, layer_id=rotas, data.type=route.
+data.geometry é uma LineString WGS84. data.number é sequencial estável.
+Indicadores booleanos: caminho, piso_tatil, acessivel, rua, faixa_pedestre,
+rampa e escada. Complementos: piso, estado, observacoes, status,
+status_by, status_at, style. A configuração dos catálogos é uma entidade.
+Curva: data.curve={type:quadratic,control:[longitude,latitude]} e geometria
+densificada. A edição livre de vértices conserva previous_curve e remove
+a restrição paramétrica. Formas editadas livremente conservam original_shape.
+nodeA/nodeB referenciam nós compartilhados explícitos. Cada nó tem coordinate.
+As coordenadas do nó e dos extremos conectados devem coincidir exatamente.
+Uma movimentação conectada grava nós e segmentos em uma só transação.
+Divisão preserva o pai na lixeira e parent_id nos filhos, com novos UUIDs
+e números. Fotos e legendas associadas são redistribuídas proporcionalmente.
+
+FOTO E TEXTO
+Fotos: kind=photo; geometry Point, media_hash, preview_hash, feature_id
+opcional, fraction ao longo de rota, direção, data, legenda e source_metadata.
+Textos: kind=label; geometry Point independente, text, color, fontSize,
+italic, underline, visible, feature_id opcional. Deslocar a feição não move
+automaticamente a legenda. Relações explícitas usam kind=relation.
+
+GEOJSON
+FeatureCollection RFC 7946, sem CRS proprietário nas coordenadas.
+Feature.id é o UUID/identificador estável. properties contém metadados
+da entidade e a geometria permanece no membro geometry padrão.
+properties._gragoata contém id, kind, layer_id, rev, created e updated.
+FeatureCollection.gragoata contém schema_version, project, layers, records,
+coordinate_system e metric_crs. Um consumidor externo pode ignorar essas
+extensões e ler diretamente geometry e as propriedades da rota.
+O membro de extensão do projeto preserva camadas, configurações e relações.
+Exportação de filtro inclui a mesma rota uma única vez e suas dependências.
+Polígonos são orientados conforme a regra da mão direita na saída.
+Não se exporta EPSG:31983 como GeoJSON: esta projeção é apenas para
+desenho, curvas, comprimentos, escala e quadrícula métrica.
+
+ZIP
+manifest.json, layers.json, records.json, data.geojson, styles.json,
+relations.json, photos.json, history.json, database.sqlite3 e checksums.json;
+media/ contém imagens quando selecionadas. O arquivo é verificado antes
+do download. Importação faz validação, prévia e checkpoint. O histórico
+do pacote é preservado como proveniência; a instalação destino tem seu
+próprio histórico de operações. Não há extração arbitrária de caminhos ZIP.
+
+O utilitário produz dados para construção de outros aplicativos.
+Ele não calcula trajetos acessíveis nem certifica a acessibilidade física.
+Os atributos de acessibilidade são informações inseridas pelo cartógrafo.
+
+MIGRAÇÃO EDITÁVEL COMPLEMENTAR
+migrate_editable.py faz somente uma importação explícita da revisão 154.
+O marcador source-cartografo-editable-r154 impede repetição destrutiva.
+Os IDs GeoJSON originais são mantidos nas feições e building_id continua
+nos atributos. source_properties guarda todos os atributos originais.
+Legendas e associações fotográficas recebem UUID5 determinístico.
+source_photo_id aponta para a foto de campo original; media_hash e
+preview_hash reutilizam os binários locais, sem duplicá-los.
+Legendas têm fontWeight, haloColor, haloWidth e offsetX/offsetY opcionais.
+Suas coordenadas próprias podem mudar sem alterar a geometria da feição.
+A migração foi aplicada na revisão local 31, após checkpoint da revisão 30.
+O relatório completo está em audit/editable-migration.json.
+
+APRESENTAÇÃO DAS FOTOS DOS PONTOS
+web/poi-photos.js agrupa registros existentes de poi-fotos por feature_id.
+As câmeras são overlays de interface, não entidades novas no banco.
+O marcador segue a geometria atual da feição, inclusive durante arraste.
+A geometria original de cada foto permanece autoritativa para exportação
+ou edição individual. Sem vínculo válido, mantém-se o marcador individual.
+O módulo não possui chamadas de gravação. A galeria lê as mídias locais;
+as ações de edição passam pelo mesmo fluxo transacional já existente.
+A composição do mapa para impressão desenha as mesmas câmeras em canvas.
+
+PERFIS REVERSÍVEIS DE REFERÊNCIA DOS FUNDOS
+web/raster-reference.js escolhe a fonte conforme layer.data.georeferencing_mode.
+original: ImageStatic, media_hash/extent/raster_projection já existentes.
+cartografo: Ortofoto usa XYZ local, EPSG:3857, níveis 18–21, mesmos índices
+z/x/y do Cartógrafo. A transformação para a vista EPSG:31983 é feita pelo
+OpenLayers. A camada é recortada pelo limite do Campus como anteriormente.
+Não há transformação ou ajuste das geometrias armazenadas.
+layer.data.cartografo_reference guarda grade, limites e hashes das imagens.
+Os binários têm registro próprio em media e acompanham o ZIP portátil.
+Os bytes originais são mantidos; as mesmas imagens atendem níveis de zoom
+mais detalhados sem acesso externo durante a execução do editor.
+configure_reference.py --install faz uma operação explícita com checkpoint;
+--revert / --enable alternam somente os modos em nova revisão. A operação
+compara as revisões esperadas. A instalação não se repete na inicialização.
+
+SÉRIES DE NUMERAÇÃO DE ROTAS
+Rotas novas com rua=true usam data.number_namespace=road e contador road.
+A numeração segue inteira em data.number; a interface apresenta prefixo R.
+Ausência de number_namespace equivale a route e mantém o contrato legado.
+A unicidade é verificada pelo par (number_namespace, number), permitindo
+R1 e segmento 1 simultaneamente sem renumerar dados anteriores. Cópias,
+divisões, exportações e importações conservam a série. Os contadores são
+atualizados na mesma transação das entidades e não recuam ao desfazer.
+O servidor rejeita rua=true combinado com piso_tatil=true.
+
+
+Filtros aninhados de Rua (30/10/2026)
+A autoridade dos segmentos continua sendo layer_id=rotas. Os subfiltros
+rotas-rua-pavimentada e rotas-rua-terra são filhos de rotas-rua e usam,
+respectivamente, os booleanos rua_pavimentada e rua_terra, mutuamente
+exclusivos na criação/edição de classificação da interface. rua=true e a
+série number_namespace=road são preservadas. Não há cópias de geometrias.
+web/route-filters.js calcula pertinência, visibilidade recursiva e valores
+iniciais herdados dos filtros pais. Os demais filtros de Rotas continuam
+com a semântica de união: uma rota também pode aparecer por outro filtro
+ativo que corresponda a seus atributos. Exportação filtrada usa os booleanos
+já suportados pelo servidor. Desmarcar Rua limpa ambos os subtipos.
+A migração 2026-10-30 está registrada em audit/classificacao-ruas-20261030.json.
+A reversão pontual usa /api/undo com operation_id registrado e revisões
+protegidas contra sobrescrever alterações posteriores. Não se deve restaurar
+um backup integral por cima de trabalho posterior apenas para desfazer essa
+classificação.
+
+
+Estacionamento (30/10/2026)
+rotas-rua-estacionamento é uma camada mista real, com purpose=parking, filha
+do filtro rotas-rua (nome exibido Ruas e Estacionamentos). Ela recebe geometrias
+Polygon de áreas e Point de vagas; não recebe segmentos route. Pontos PCD
+usam type=point e symbol=parking_pcd, com semântica de vaga reservada exportada.
+O módulo web/parking.js fornece o marcador e o pictograma SVG local. As formas
+reutilizam as operações transacionais e o histórico existentes. Geo.square
+calcula lados iguais em EPSG:31983. A representação persistida continua WGS84.
+A exportação GeoJSON filtrada inclui objetos físicos das camadas descendentes
+além das rotas que satisfazem o filtro; também preserva descendentes vazios nos
+metadados. A seleção de subfiltros terra/pavimentada mantém sua lógica anterior.

@@ -1,0 +1,92 @@
+ASSISTENTE DE CAMPO — EVOLUÇÃO DE 06/11/2026
+Verificação e entrega: 07/11/2026 (America/Sao_Paulo).
+
+Projeto: https://lovable.dev/projects/1f9621f7-48b5-4959-b71d-931129c38687
+Prévia: https://id-preview--1f9621f7-48b5-4959-b71d-931129c38687.lovable.app
+Commit final consultado na API: cd25f2af67cdb1ddfbc2764521919ca08eee7710.
+Somente prévia: esta evolução NÃO foi publicada. Backend/SQL não instalado.
+Não houve edição de video_tatil, Mapa ou SigaBem por este chat.
+
+IMPLEMENTADO
+Vistoria de caminho tátil em seis telas: Localizar, Início, Filmar, Fim,
+Condições e Revisar. Preferências do aparelho persistentes, separadas de
+permissões e leituras; reconferência em cada uso. Sensores desligados fora
+das etapas relevantes. Mapa vetorial empacotado, A/B e sentido, rótulos
+opcionais, precisão GPS em metros; confirmação visual independente do GPS.
+Fotos de início/fim e alertas, confirmação de legibilidade, vídeo em chunks,
+marcação de ocorrências relativa ao clipe, proteção de navegação e duplo toque.
+Condições opcionais e vínculos de até 30 fotos distintas por ocorrência.
+Dimensão declarada não altera a dimensão da missão nem a análise normativa.
+Salvar para depois; Enviar agora salva antes de preparar ZIP; painel de
+arquivo pronto com download/compartilhamento/cancelamento, sem apagar originais.
+Compatibilidade v1/perfis anteriores e migração apenas de apresentação.
+
+CORREÇÕES ENCONTRADAS NA REVISÃO E CONFIRMADAS
+- condition usa good|regular|bad|blocked|unknown; legados preservados.
+- Digitação de 25,5 e 5 não perde prefixos; inválido bloqueia saída/envio.
+- Revisão de coleta congelada muda somente apresentação, sem câmera/escrita.
+- Leitor aceita IDs redundantes opcionais ausentes no retorno canônico;
+  projeto divergente explícito continua rejeitado.
+- Manifesto permite paisagem (orientation any); workbox-window direto;
+  diretórios Nitro/PWA alinhados em dist/client.
+
+TESTES EXECUTADOS AQUI
+Build Windows/pnpm concluído com sucesso após declarar workbox-window e
+alinhar Nitro/PWA. Cliente e servidor em dist/client e dist/server; service
+worker gerado com 44 entradas (1260,28 KiB). Manifesto produzido: orientation any.
+Registro: app-20261106/build-verification.log. Ícones binários ausentes da cópia
+local continuam sendo uma limitação desta cópia, não uma nova distribuição.
+Compilação/cache gerado não substituem ensaio de reabertura offline instalada.
+
+117 testes Vitest passaram, 13 arquivos, com a cópia atualizada do código.
+Executar na pasta app-20261106: node node_modules/vitest/vitest.mjs run.
+A primeira execução a partir da raiz falhou por caminhos relativos de fixtures;
+repetida no diretório correto, passou integralmente.
+
+Interoperação real, usando banco temporário e dados SINTÉTICOS:
+1. make_local_fixtures.py/MissionStore emitiu 20 missões atuais.
+2. interop/cross-conditions.ts importou 20, produziu 5 ZIPs independentes e
+   preservou 15 pendentes. Conferiu hashes, bytes originais, snapshots,
+   novos answers, categoria, instante relativo e vínculos de fotos.
+3. receive_conditions_results.py recebeu 5 e deduplicou as 5 reimportações.
+4. test_conditions_contract.py confirmou rejeição de fotos inexistentes,
+   duplicadas, referências a vídeo e excesso de 30 IDs no receptor real.
+5. interop/check-piso-fixture.ts leu o fixture do outro chat: 2 missões e
+   1 retorno, dimensão de campo 30, ocorrência 1,25 s e 2 fotos vinculadas.
+Sem importação de resultados sintéticos em acervo de produção.
+
+NAVEGADOR E LIMITES
+O Lovable executou e relatou ensaios Chromium com câmera sintética: seis telas,
+retrato/paisagem/fonte ampliada, erros de persistência/worker, clipe interrompido,
+ZIP idempotente, digitação decimal e revisão congelada sem escrita/câmera.
+Detalhes em app-20261106/docs/ENTREGA-20261106.txt e no histórico do Lovable.
+Esses ensaios são remotos/simulados, não testes físicos deste computador.
+Aqui, a interface local abriu e o seletor aceitou o pacote sintético, mas o
+controle do navegador expirou antes de confirmar o resultado da importação;
+não se conta esse ensaio de interface como concluído.
+Prévia e desenvolvimento desativam o service worker intencionalmente.
+Não foi comprovado reload frio offline deste novo bundle em PWA instalada.
+
+ARQUIVOS
+app-20261106: cópia dos fontes textuais Lovable, com testes e dependências
+locais; não inclui todos os ícones binários nem capturas remotas. Não tratar
+esta cópia como pacote de distribuição pronto. Fontes atualizados de alterações
+e testes foram copiados do commit indicado; fixtures ZIP locais são gerados.
+interop: núcleo TS atualizado e ensaios de ida/volta.
+fixtures-20261106 e results-20261106: pacotes e resultados sintéticos.
+ENSAIO-FLUXO-20261106.txt: roteiro de aceitação física.
+Entrega anterior field_assistant/ENTREGA.txt foi preservada como histórico.
+
+PENDENTE EM APARELHOS REAIS
+iPhone/Safari/PWA e Android: lentes e qualidade das fotos, orientação/bússola,
+GPS, revogação de permissões, suspensão/chamada/bloqueio, falta real de espaço,
+recuperação abrupta, filmagem longa, compartilhamento nativo inclusive 100 MB,
+fontes de acessibilidade e instalação/reabertura offline. Não publicar antes
+da revisão operacional desejada pelo coordenador.
+
+COORDENAÇÃO
+PISO TÁTIL recebeu diretamente os resultados e o commit, conforme autorização
+do usuário. O contrato foi alinhado sem exigir campos redundantes no retorno.
+A revisão automática recusou o envio de código-fonte local do SigaBem ao
+Lovable: consultar como referência não autorizava sua transmissão. Prosseguiu-se
+com descrição de comportamento, sem enviar aquele código.

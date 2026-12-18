@@ -1,0 +1,31 @@
+const assert=require('node:assert/strict'),P=require('../web/poi-fields.js');
+const d={type:'point',name:'Nome original',categories:['legado','entrada_saida'],geometry:{type:'Point',coordinates:[-43,-22]},source_properties:{preserve:true}};
+assert.equal(P.display(d),'Nome original');assert.equal(P.full(d),'Nome original');
+const old=structuredClone(d);P.apply(d,'display_name','Curto');P.apply(d,'full_name','Nome completo');P.apply(d,'description','Descrição');
+P.apply(d,'poi_category:rampa_travessia',true);assert.equal(d.symbol,'ramp_trapezoid');
+P.apply(d,'poi_category:vaga_pcd',true);assert.equal(d.symbol,'parking_pcd');assert(!d.categories.includes('rampa_travessia'));assert(d.categories.includes('legado'));
+P.apply(d,'poi_category:vaga_pcd',false);assert.equal(d.symbol,undefined);
+P.apply(d,'poi_active','false');assert.equal(d.poi_active,false);P.apply(d,'poi_destination','true');assert.equal(d.poi_destination,true);
+assert.deepEqual(d.geometry,old.geometry);assert.deepEqual(d.source_properties,old.source_properties);assert.equal(d.name,old.name);
+assert.equal(P.isPoint({kind:'feature',data:{...d,symbol:'tactile_alert'}}),false);
+const fresh=P.defaults({type:'point'});assert.equal(fresh.poi_active,undefined);assert.equal(fresh.poi_destination,undefined);assert.equal(fresh.poi_reference,undefined);
+console.log('PASS: POI names, categories, binary flags, legacy attributes and geometry preserved.');
+assert.equal(P.color({poi_active:false,categories:['paisagem'],poi_destination:true}),'#888888');
+assert.equal(P.color({poi_active:true,categories:['paisagem'],poi_destination:true}),'#111111');
+assert.equal(P.color({poi_active:true,poi_destination:true}),'#111111');
+assert.equal(P.color({poi_active:true,poi_destination:false,style:{color:'#a75e9d'}}),'#a75e9d');
+assert.equal(P.color({poi_active:false,symbol:'parking_pcd'}),'#888888');
+assert.equal(P.color({poi_active:false,symbol:'ramp_trapezoid'}),'#888888');
+console.log('PASS: inactive, landscape, destination and special icon color priorities.');
+
+P.apply(d,'poi_reference','true');assert.equal(d.poi_reference,true);assert.equal(d.poi_destination,true);
+assert.equal(P.color({poi_active:true,poi_reference:true,poi_destination:false}),'#168b75');
+assert.equal(P.color({poi_active:true,poi_reference:true,poi_destination:true}),'#111111');
+assert.equal(P.color({poi_active:false,poi_reference:true,poi_destination:true}),'#888888');
+assert.equal(P.color({poi_active:true,categories:['paisagem'],poi_destination:false}),'#168b75');
+assert.equal(P.defaults({type:'point'}).poi_reference,undefined);
+
+assert.equal(P.color({poi_destination:true,style:{color:'#a75e9d'}}),'#111111');
+assert.equal(P.color({categories:['paisagem'],poi_destination:false}),'#168b75');
+assert.equal(P.color({poi_reference:true}),'#168b75');
+assert.equal(P.color({poi_active:false,categories:['paisagem'],poi_destination:true}),'#888888');

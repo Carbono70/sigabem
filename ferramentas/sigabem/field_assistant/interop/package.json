@@ -1,0 +1,1 @@
+{"name":"gragoata-tactile-interop","private":true,"type":"module","scripts":{"test":"vitest run"},"dependencies":{"fflate":"0.8.3","zod":"3.25.76","@noble/hashes":"2.4.0","fake-indexeddb":"6.2.7"},"devDependencies":{"vitest":"4.1.10","tsx":"4.20.6"}}

@@ -1,0 +1,72 @@
+CONTRATO DE TRAJETOS DO NOVO EMPACOTADOR — versão 1, homologação
+
+Decisão recebida do chat APP SIGABEM em 19/11/2026. Esta especificação antecede
+a implementação do produtor. Nenhum consumidor ou CLI existente será alterado
+sem integração coordenada. Produção 0.11.0 e o Empacotador antigo ficam intactos.
+
+Separação obrigatória: calculation -> alternative_search -> distribution ->
+recommendation/preparation. Recomendação é critério preservado de escolha,
+não filtro universal dos candidatos alternativos. As condições invioláveis
+e ajustes obrigatórios aplicam-se a todos os objetivos. Áudio só após selecionar.
+
+Objetivos de busca: recommended, tactile_continuity, no_stairs_or_steps,
+no_ramps, lower_vehicle_exposure, shortest_distance. recommended é obrigatório.
+Os demais podem ser habilitados/desabilitados. Busca e distribuição têm limites
+distintos; teto de distribuição 4. Limites de candidatos, expansões e tempo
+por par são auditados. Uma busca interrompida não prova ausência de caminho.
+
+Condições: tactile_discontinuity, stairs_or_steps, ramps, vehicles. Estados
+exportados: present, absent, not_verifiable. absent significa ausência
+verificável NOS DADOS DO MAPA, não certificação física. Cada estado contém
+evidências por segmento e os campos consultados. Unknown nunca vira false.
+Veículos são detalhados separadamente em crossings e shared_circulation;
+vehicle_crossing_type não prova circulação compartilhada. Na falta de campo
+explícito vehicle_shared_circulation, essa dimensão é not_verifiable.
+Escada com step_count=1 é degrau único; >1 é escadaria; contagem ausente
+permanece desconhecida. Não inferir subida/descida nem contar degraus por metros.
+
+Composição: preservar recommended primeiro. A cada vaga, maximizar quantidade
+de critérios de cobertura ainda não representados; empatando, usar a ordem
+configurada (tátil, sem escadas/degraus, veículos, sem rampas), depois o ranking
+de recomendação. Veículos cobre ausência verificada ou menor exposição
+INTEGRALMENTE conhecida entre candidatos encontrados, sem prometer mínimo
+global quando busca for limitada; relatar essas duas situações distintamente.
+Se não há cobertura nova, aceitar apenas alternativa com diferença relevante
+de estados/contagem de travessias/tipo de escada ou distância acima dos limiares
+documentados. Sem diferença relevante, distribuir menos de quatro.
+Não prometer todas as combinações de restrições. Relatar cobertura ausente.
+
+Deduplicação: sequência ORIENTADA de segmentos + identidades de acessos +
+contexto do pedido. Duas buscas encontrando o mesmo caminho mesclam objetivos;
+o mesmo caminho em outro sentido/acesso/contexto mantém identidade distinta.
+Estabilidade por identificador canônico organiza apenas empates de preferência
+iguais; não é critério de qualidade nem preferência humana por uma rota.
+
+Saída sigabem.route-choice/1: finalidade homologation, estágio candidate,
+configuração id/revisão/hash efetivos (incluindo ajustes), mapa id/revisão/hash,
+versão do método, pares e trajetos selecionados, evidências, componentes de
+custo, ranking de recomendação, objetivos, relatório de busca/composição,
+plano de preparação apenas dos selecionados. Aprovações editoriais, escuta e
+campo permanecem not_evaluated; este módulo não sintetiza áudio nem publica.
+
+Preferências do consumidor: must_avoid, prefer_avoid, no_preference por
+condição; distância shortest_distance ou other_preferences. Filtrar primeiro
+must_avoid exigindo estado absent; unknown e present não satisfazem. Depois
+ordenar preferências, usando prioridade de cobertura configurada para empates,
+ou distância primeiro quando escolhida. Desempate final pela recomendação.
+Override temporário mescla uma cópia, sem alterar preferências persistidas.
+Persistência local é responsabilidade do app; referência Python só é pura.
+Sem compatível: NO_DISTRIBUTED_ROUTE_SATISFIES, com incompatibilidades. Nunca
+devolver caminho que viola exigência como recomendado nem dizer que não existe
+caminho no local. Pacote não contém garantia de segurança física/homologação.
+
+Conexões: apenas extremidades nativas, sem snapping por proximidade. Ruas não
+viram caminhos de pedestres. Sentidos vêm de dados explícitos ou convenção
+bidirecional do projeto explicitamente configurada. Perfil visual inicial;
+mobilidade exige contrato próprio, não simples mudança de rótulo.
+
+Migração: formato anterior preservado integralmente na proveniência; penalidades
+e critérios são movidos, não recalibrados. Número antigo >4 exige revisão,
+sem truncamento silencioso. Campos/ações não suportados geram diagnóstico,
+nunca suposta aplicação. Valor de veículos e multiplicador não escolhidos
+não são preenchidos com +50/+100 ou x3 por inferência de experimentos.

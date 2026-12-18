@@ -1,0 +1,95 @@
+CAMINHADA v1 — contrato canônico aditivo (08/11/2026)
+
+Envelope: o mesmo mission_exchange existente: format gragoata-field,
+schema_version 2 (NÃO 1), module_id walking, module_version 1.
+ZIPs homogêneos walking; não alterar módulos tactile 1/2/3.
+Sem segment_id, piso_tatil, snap ou atribuição automática de acessibilidade.
+Coordenadas GeoJSON WGS84 [longitude, latitude]. GPS não bloqueia a coleta.
+
+IDA: manifest.json, bundle.json, map.geojson, missions.json.
+bundle: {id,project_id,title,created_at,mission_ids:[id,...]}.
+map.geojson: FeatureCollection offline (mesmo projeto, fornecido pelo emissor).
+mission:
+ {id,project_id,module_id:"walking",module_version:1,revision:1,
+  title,instructions,created_at,map_revision:integer,
+  submode:"accessible_path"|"general_circulation",
+  planned:{start:POINT,end:POINT,waypoints:[POINT,...],
+           suggested_path:GeoJSON_LineString|null,
+           direction:"clockwise"|"counterclockwise"|"unspecified"},
+  operator:{id:string,name:string},
+  collection:{video:true,occurrence_photos:true,sensors_optional:true},
+  return_contact:{email?:string|null}}
+Email configurável pelo emissor; pode estar ausente, sem endereço pessoal fixo.
+POINT = {id,label,coordinates:[lon,lat],feature_id?:string}.
+Submodos exibidos EXATAMENTE: Caminho acessível / Circulação geral.
+Waypoints ordenados, obrigatórios como objetivos, mas sua ausência NÃO impede
+exportar execução parcial. IDs únicos entre waypoints. Início e fim podem ser
+iguais (mesmo id e coordenadas) ou distintos. Não é exigido nó/segmento do mapa.
+Missão imutável: editar cria nova identidade (v1); não reutilizar ID com conteúdo
+diferente. Linha sugerida é indicação, não caminho percorrido.
+
+VOLTA: manifest.json, results.json, media/... e telemetry/... opcionais.
+results.json = {missions:[mission original completa,...],executions:[execution,...]}.
+Mission original preservada exatamente. Retorno autossuficiente para prévia,
+identidade conferida com missão conhecida quando disponível.
+execution:
+ {id,project_id,mission_id,mission_revision:1,submode,operator_id,
+  started_at:ISO8601 com fuso,finished_at:ISO8601 com fuso,
+  status:"completed"|"partial",notes:string,
+  media:[{id,kind:"video"|"photo",file:"media/...",sha256,bytes,mime}],
+  recording:{media_id,duration_ms:integer>0,clock:"media_elapsed_ms",
+             time_origin:ISO8601 com fuso,termination:"stop"|"interrupted"},
+  events:[EVENT,...],telemetry_file:"telemetry/...json"|null,
+  observed:{same_physical_start_end:boolean|null}}
+Uma gravação aceita e contínua por execução; fotos opcionais. Nova tentativa
+gera nova execução (não sobrescrever identidade). Original sem transcodificação.
+EVENT = {id,type,elapsed_ms,point_id?:string,category?:string,
+         note?:string,photo_ids?:[id,...],position?:POSITION|null}.
+type: start, passage, occurrence, blockage, detour, finish.
+start em 0 com manual_confirmed:true (operador confirma o local inicial ao
+iniciar a gravação); finish na duração com arrived:boolean (declaração manual
+de chegada ao destino, false ao encerrar antes). Ambos obrigatórios; ordenados por tempo,
+empates permitidos. point_id obrigatório em passage e identifica waypoint.
+Passagens são manuais, sem avanço pelo GPS; confirmá-las na ordem planejada.
+Pode pular um ponto bloqueado e visitar outro posterior: subsequência crescente,
+não é exigido prefixo completo; o ponto omitido torna a execução partial.
+Uma passagem por waypoint por execução. Evento finish não prova missão completa.
+category obrigatório em occurrence: step_stairs, ramp, uneven_surface,
+ narrow_passage, obstacle, crossing, other.
+POSITION = {coordinates:[lon,lat],accuracy_m:number>=0,altitude_m?:number|null}.
+Coordenadas ausentes = position null/omitido, jamais [0,0] fabricado.
+Fotos vinculadas por photo_ids; toda foto deve estar vinculada a algum evento.
+Bloqueio/desvio pode levar a status partial; completed exige todas as passagens
+planejadas, termination stop e finish.arrived=true. operator_id deve coincidir
+com mission.operator.id. Evento blockage pode indicar point_id do ponto bloqueado.
+
+TELEMETRIA opcional e independente (arquivo JSON):
+ {clock:"media_elapsed_ms",samples:[
+  {elapsed_ms:integer,position:POSITION|null,heading_deg?:0..360|null,
+   pitch_deg?:-180..180|null,roll_deg?:-180..180|null,
+   altitude_m?:number|null,altitude_accuracy_m?:number>=0|null,
+   steps?:integer>=0|null}],capabilities:object}
+Tempos entre 0 e duration_ms, não decrescentes. Campos opcionais não disponíveis
+ficam null/ausentes, não inventar amostras. Precisão GPS acompanha cada posição.
+O traçado GPS observado é evidência ruidosa, separado do planejado; não é medida
+de distância nem alinhamento confirmado da rede. Sem ajuste forçado no fechamento.
+
+RECEPTOR: valida envelope/hashes/identidades/vínculos/tempos antes de persistir;
+prévia não grava execuções; receber é idempotente, conflito de ID é rejeitado.
+Guarda ZIP e arquivos originais. Análise local determinística de cobertura,
+passagens, ocorrências, sensores e fechamento declarado; vídeo acessível para
+revisão humana. Não faz contagem tátil ou certificação de acessibilidade.
+Não modifica o Mapa. Coordenador pode aceitar para análise/rejeitar, sem integrar.
+
+API Python compartilhada em tatil.walking:
+ make_mission(req, project_id, map_revision) -> mission
+ export_bundle(missions, geojson, title='Missões de Caminhada', bundle_id=None) -> bytes
+ validate_bundle(raw) -> {manifest,bundle,missions,geojson}
+ validate_results(raw) -> {manifest,missions,executions,files}
+ WalkingStore(root): save_mission(req,project_id,map_revision), list_missions(),
+   export_bundle(ids,geojson,title), receive(raw,preview=True), summary(),
+   detail(execution_id), media_file(execution_id,media_id), review(id,status,notes).
+Storage isolado walking.sqlite3 sob root; o empacotador pode instanciar no seu
+diretório de dados. Não depende de MissionStore nem de cadastro de faixa tátil.
+Map revision e project_id vêm da base já importada pelo empacotador.
+Fixtures sintéticas: output/contrato-caminhada-v1/ (sem dados operacionais).

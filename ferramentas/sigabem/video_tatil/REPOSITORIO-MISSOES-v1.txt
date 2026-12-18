@@ -1,0 +1,78 @@
+REPOSITÓRIO PRIVADO DE MISSÕES — CONTRATO 1
+Cliente local implementado em tatil/mission_repository.py. Backend a implementar no chat
+do Assistente de Campo. Não há publicação remota ou alteração de política feita por este chat.
+
+Padrão: Auth, REST/RPC e Storage nativos, análogo ao SigaBem. Sem Edge Function ou chave secreta.
+URL HTTPS https://<projeto>.supabase.co; chave anon/publicável. Chave service_role é proibida.
+Bucket privado EXCLUSIVO: tactile-missions-private; limite 50 MiB, content-type application/zip.
+Não reutilizar map-distributions-private nem inserir missões no catálogo de navegação.
+Leitores e publicadores têm allowlists separadas, autorização ativa verificada no servidor
+a cada operação por user_id ou e-mail Auth confirmado. Cadastro/login não concede acesso.
+Os publicadores são confiáveis quanto ao hash declarado; o cliente valida o ZIP real antes do
+envio e após download. SQL confere existência/tamanho/caminho, não calcula SHA256 do binário.
+Resultados de campo NÃO são publicados por este protocolo: continuam em remessas independentes.
+
+AUTENTICAÇÃO
+POST /auth/v1/token?grant_type=password {email,password} -> access_token.
+RPC/Storage enviam apikey + Authorization Bearer. Tokens/senha não ficam em arquivos nem logs.
+Sessão local só em memória, expiração exige entrar novamente; logout tenta /auth/v1/logout.
+Logout/reinício não apaga pacotes locais. Configuração pública (URL e chave) pode ser persistida.
+
+TODAS AS RPCs usam POST /rest/v1/rpc/<nome>. Respostas são JSON direto, não arrays de uma linha
+(exceto o catálogo, que é array). Criar funções retornando jsonb quando necessário.
+
+1. list_tactile_packages, body {}
+Retorno array de entradas PUBLICADAS e autorizadas para a conta:
+  {package_id,project_id,title,sha256,bytes,mission_count,
+   bucket:"tactile-missions-private",object_path:"packages/<uuid>/<uuid>.zip"}
+Pode incluir created_at,release_sequence. Até 5.000 registros no cliente inicial.
+package_id é imutável; existe no máximo uma publicação por ID.
+
+2. reserve_tactile_upload, body {p_release:{
+  package_id,project_id,title,sha256,bytes,mission_count,module_version:2}}
+Validação: IDs estáveis, título 1..160, sha256 64 hex minúsculos, bytes 1..52428800,
+mission_count 1..1000. Não aceitar campos extras de privilégio, proprietário ou caminho.
+Retorno de reserva:
+  {status:"reserved",upload_id,bucket:"tactile-missions-private",
+   object_path:"packages/<uuid>/<uuid>.zip",package_id,project_id,title,sha256,bytes,
+   mission_count,module_version:2,expires_at}
+Todos os campos declarados devem corresponder exatamente ao pedido. Reserva pertence ao usuário,
+expira em 30 minutos, congela metadados e escolhe caminho no servidor.
+Idempotência: identidade+hash já publicada retorna
+  {status:"already_published",package_id,sha256,bytes}.
+Mesmo package_id com outro conteúdo: 409. Não substituir nem sobrescrever objetos.
+Reserva viva idêntica do mesmo usuário pode ser devolvida novamente.
+
+3. Upload exato ao Storage
+POST /storage/v1/object/tactile-missions-private/<object_path>
+Content-Type application/zip, x-upsert:false, apikey, Authorization.
+RLS INSERT só permite publicador ativo, reserva própria viva e caminho EXATO reservado.
+Não permitir UPDATE/DELETE/UPSERT de publicação; leitura só de objetos finalizados para leitores
+autorizados. Objetos órfãos/reservas não aparecem no catálogo. Sem buckets públicos.
+
+4. finalize_tactile_upload, body {p_upload_id:<upload_id>}
+Verificar propriedade, autorização atual, reserva válida, objeto existente e tamanho armazenado.
+Inserir publicação e marcar reserva finalizada em transação; congelar identidade/hash/metadados.
+Retorno {status:"finalized",package_id,sha256,bytes}. Repetição retorna a mesma confirmação.
+Só essa resposta confirma publicação. Cliente recupera timeout tentando finalizar novamente.
+
+5. abandon_tactile_upload, body {p_upload_id:<upload_id>}
+Abandona reserva própria não finalizada. Nunca apaga publicação confirmada.
+Limpeza posterior de órfãos é administrativa, fora do cliente/browser. Retorna objeto JSON.
+
+DOWNLOAD
+Cliente consulta catálogo autorizado; pede URL assinada com:
+POST /storage/v1/object/sign/tactile-missions-private/<object_path> {expiresIn:120}.
+Resposta nativa {signedURL:"/object/sign/tactile-missions-private/<object_path>?token=..."}.
+GET /storage/v1 + signedURL usa só a assinatura: SEM JWT/apikey. Não seguir redirects nem trocar
+domínio. Validar bytes/hash/identidade/projeto/título/número de missões contra catálogo;
+validar todo o ZIP pelo importador; mostrar prévia e confirmar importação local.
+URL assinada nunca fica em logs, catálogo persistente ou histórico de publicação.
+
+TESTES REMOTOS NECESSÁRIOS
+Sem sessão/conta não autorizada; leitor tentando publicar; usuário revogado; e-mail não confirmado;
+reserva alheia/expirada; path diferente; sobrescrita; tamanho incorreto; arquivo inexistente;
+repetição idempotente; mesmo ID/hash diferente; falha de upload seguida de finalize/abandon;
+download corrompido; nenhum pacote visível antes de finalize; logout mantém dados offline.
+Não validar permissões apenas ocultando botões. Não usar testes que publiquem dados reais.
+Após implantação fornecer URL/chave publicável ao usuário para configurar a ferramenta local.

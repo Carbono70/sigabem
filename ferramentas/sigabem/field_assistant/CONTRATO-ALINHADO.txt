@@ -1,0 +1,115 @@
+CONTRATO EFETIVO COMPARTILHADO — 05/11/2026
+
+Durante a implementação os dois chats trabalham no mesmo workspace.
+O emissor local passou a implementar perfil 2. O Assistente deve seguir os
+campos reais abaixo, não collection_requests/segment_guides do rascunho.
+Fontes locais, lidas sem alterações por este chat:
+  video_tatil/mission_exchange/__init__.py
+  video_tatil/tatil/mission_packages.py
+  video_tatil/tatil/collection.py
+  video_tatil/tatil/missions.py
+Referências de texto: video_tatil/CONTRATO-MISSOES-v2.txt e
+video_tatil/CONTRATO-TATIL-MODULO-2.txt (este último prevalece no perfil 2).
+Protocolo remoto: video_tatil/REPOSITORIO-MISSOES-v1.txt.
+
+Envelope: gragoata-field/schema_version=2/module_id=tactile/module_version=2.
+200 MiB ZIP, 256 MiB expandido, 4.000 arquivos além do manifest.
+Preservar leitor do perfil tátil 1, inclusive missões multissegmento, e legado
+schema_version1 do Assistente. Unknown profile falha antes de gravar.
+
+Pacote perfil 2: manifest.json + bundle.json + base.json + missions.json +
+map.geojson + guides/<mission.id>-overview.png e -detail.png.
+bundle: id,project_id,title,created_at,mission_ids,mission_revisions,revision=1.
+base: id,project_id,project_name,map_revision,imported_at,segments,geojson.
+base.geojson precisa ser igual a map.geojson. Snapshot de segmento da missão
+precisa ser igual ao segmento da base. Há uma única base e um agente por pacote.
+Cada nova missão tem segments com exatamente um item, module_version=2,
+status=issued, demais campos de identidade, perfil e contextos do contrato v1.
+campaign pode ser vazio; interface Grupo de missões (opcional).
+
+collection = {
+ media:{start_photo,end_photo,start_alert_photo,end_alert_photo,detail_photo,video},
+ answers:{wetness},
+ sensors:{gps_endpoints,gps_track,compass,orientation,pace,altitude,steps}
+}; todos os valores são booleanos, nenhum pedido garante obtenção de sensor.
+return_contact={email}; vazio significa sem destinatário definido.
+O padrão Gragoatá é configurável, não destinatário global para outros projetos.
+locator = {coordinate_system:EPSG:4326,a,b,start,end,direction,
+ advisory_radius_m,gps_required:false,bounds,overview_file,detail_file}.
+A/B são primeira/última coordenada; start/end dependem de A-B/B-A.
+Imagens <=4 MiB/2 MP, PNG; bounds descreve a linha, NÃO é extensão da imagem.
+Exibir PNG como guia ilustrado, não como camada georreferenciada usando bounds.
+Use geometria/map.geojson para mapa interativo/GPS. Nunca inventar extensão PNG.
+
+Uma missão já emitida pode reaparecer em outro pacote. mission.package_id é
+o pacote original da emissão; não exigir igualdade ao manifest.package_id de
+uma reembalagem. Preservar ambos: origem da missão e fonte da distribuição.
+Não reescrever IDs/revisões/execução em andamento. Dados com mesmo ID/revisão
+e outro conteúdo são conflito. Não usar segment.id com / como caminho de arquivo.
+
+Retorno padrão: manifest.json kind=results e results.json={executions:[UMA]}.
+Sem repetir base/mapas/guias. Executar cinco não altera estado das outras quinze.
+Cobertura full/partial/unknown é por segmento, independente do progresso do pacote.
+Campos obrigatórios v1: id,mission_id,mission_revision,segment_id,segment_rev,
+operator_id,captured_at,direction,coverage. Incluir também project_id e
+source_package_id como rastreabilidade; preservar revisions do snapshot.
+Opcional: answers,measurements,counts,note,media,occurrences,sensors_file,
+supersedes_id,missing_evidence,location_check.
+answers.wetness=dry|damp|wet|mixed|unknown no perfil 2.
+answers.start_alert/end_alert=present|absent|unknown, extremos FÍSICOS da caminhada.
+No perfil1, mixed -> wetness=unknown, wetness_detail=mixed e nota explícita.
+Mídia perfil2: video|start_photo|end_photo|detail_photo|start_alert_photo|end_alert_photo.
+endpoint=A|B adicional associa extremo geométrico correto sem confundir início.
+Arquivos anexados não recebem hora/GPS/bússola atuais como se fossem da captura.
+Sincronização desconhecida é explícita. Guardar originais e motivos das pendências.
+location_check={status:near|far|uncertain|unavailable,manual_confirmed:boolean,
+ distance_m:number|null,accuracy_m:number|null}. GPS nunca confirma inequívoco.
+
+Telemetria real perfil2, sensors/<uuid>.json:
+{schema_version:2,execution_id,time_origin,capabilities:{...},samples:[...],
+ steps:null|{count,source,method,version,quality,start_ms,end_ms}}
+capabilities tem chaves de collection.sensors. Cada valor:
+{requested:boolean,available:boolean|null,
+ permission:granted|denied|prompt|not_required|unknown,
+ status:collected|unavailable|denied|not_requested|not_collected|interrupted,
+ reason?:string,quality?:string}.
+Sem leitura confiável: not_collected + quality/reason; interface deve distinguir
+isso de API indisponível e permissão negada. Nunca usar zero para dado ausente.
+samples: até20.000, elapsed_ms não negativo/crescente + timestamp opcional.
+gps={longitude,latitude,accuracy_m}; altitude={meters,accuracy_m,source,reference}.
+source altitude=geolocation|barometer|manual|unknown;
+reference=wgs84_ellipsoid|mean_sea_level|relative|unknown.
+Altitude negativa válida; web -> geolocation/wgs84_ellipsoid; não cota do piso.
+compass={degrees,accuracy_deg,reference:magnetic|true|unknown};
+orientation={pitch_deg,roll_deg,screen:landscape|portrait|unknown};
+pace={speed_m_s,steps_per_min,source:gps|motion_estimate|manual|unknown}.
+steps.count null ou inteiro>=0; source=native|motion_estimate|manual|unknown.
+method/version/quality textuais; start_ms/end_ms são limites do intervalo,
+não passos fictícios. Sem contador/estimativa/manual disponível, steps=null.
+Eventos/lacunas podem ser extras events/gaps, com media_id e time_origin/sync.
+Para múltiplos clipes: elapsed_ms da execução é monotônico; cada amostra/evento
+deve guardar media_id/media_t_ms quando conhecido. Anexo externo usa sync unknown.
+Inclinação é do telefone; passos não viram distância/placas. Experimento não é ABNT.
+
+Compartilhamento: ZIP validado persistido, segundo toque explícito chama share
+com File application/zip. Eventos de transporte não mutam o payload congelado.
+Mesmo retorno usa mesmo ZIP/IDs/hash; correção cria novo ID com supersedes_id.
+Cancelar mantém tudo; share resolvido não é recebido/aprovado. mailto sem anexo
+automático. Sem upload automático de vídeos, resultados ou GPS.
+Multipartes não ativado: exige extensão comum e reconstituição verificada.
+
+VERIFICAÇÃO
+make_local_fixtures.py executa EMISSOR e IMPORTADOR reais em diretórios temporários:
+20 missões emitidas/importadas e cinco retornos individuais recebidos/reenviados
+sem duplicatas. Nenhum segmento real ou pacote de produção foi utilizado.
+Fixtures atuais: field_assistant/fixtures-local-v2/. As de fixtures/ são rascunho
+histórico; não são o contrato final e não devem ser usadas para integração.
+Teste do parser/exportador real registrado na atualização abaixo.
+
+ATUALIZAÇÃO DE VERIFICAÇÃO
+O núcleo remoto no commit 033b590f21c5cc98f5fba7a752ce7eb0cec27809 passou
+pelo teste cruzado, sem patch local: 20 missões importadas, 5 ZIPs independentes
+produzidos pelo exportador real e recebidos/deduplicados pelo Vistoria Tátil.
+Inclui vídeo sintético original de 2 segundos e fotos PNG; não é ensaio físico.
+profile_version é a STRING exata tactile-inspection-1.0, não um número.
+As revisões normativas do catálogo não constituem aprovação automática.

@@ -1,0 +1,58 @@
+PERFIL DO OPERADOR REAL — extensão aditiva v1, 08/11/2026
+
+Aplica-se às execuções tactile módulos 1, 2 e 3 e walking módulo 1.
+Também se aplica, de forma opcional e com a mesma gramática, a cada item de
+observations[] e photos[] de Levantamento legado (envelope schema_version 1).
+Nesses itens, congelar o perfil ao iniciar o respectivo registro, preservando
+operator_id e missão original; não adicionar perfil retroativamente.
+Envelope, versões e formato das missões não mudam.
+
+Campo OPCIONAL na raiz de cada execução/captura:
+  operator_profile: {email: "pessoa@example.org", name?: "Nome opcional"}
+
+Ausente = retorno legado / perfil não informado. Não preencher usando o
+destinatário da missão, o usuário atual ou um perfil configurado posteriormente.
+Se presente, deve ser objeto não nulo, com apenas email e name; email obrigatório.
+name, se presente, é string não vazia após trim, até 100 caracteres. Omitir nome
+vazio. Não aceitar name:null, email:null, objeto vazio ou campos desconhecidos.
+
+Email: string ASCII de 3 a 254 caracteres, sem espaços/controles, sem trim
+pendente; exatamente um @. Parte local de 1 a 64 caracteres, alfanuméricos ou
+.!#$%&'*+/=?^_`{|}~-, sem ponto inicial/final ou pontos consecutivos. Domínio
+com pelo menos dois rótulos separados por ponto, cada um de 1 a 63 caracteres
+alfanuméricos/hífen, sem hífen inicial/final; domínio até 253 caracteres.
+É validação sintática, não comprovação de posse do email.
+Configurações: remover espaços nas bordas e converter email a minúsculas ANTES
+de congelar o perfil. Receptor aceita letras maiúsculas e preserva bytes/caso
+recebidos, sem reescrever evidências. Não usar identifier(email).
+
+Identidade humana autodeclarada: operator_profile.email.
+Identidade técnica legada: operator_id permanece igual a mission.operator.id.
+Não substituir operator_id por email, não modificar mission.operator, UUIDs,
+revisões, destinatários, pacote original ou identidade de execuções já gravadas.
+O perfil real pode divergir do destinatário técnico; ambos são mostrados com
+seus papéis, sem invalidar a coleta apenas por diferença de nome/email.
+
+Captura: obter cópia independente do perfil vigente ao INICIAR a execução.
+Persistir junto ao rascunho/registro. Continuar/reabrir a mesma execução mantém
+esse retrato. Alterações em Configurações só afetam novas execuções, não as
+congeladas. A exportação lê o perfil da execução, nunca das Configurações.
+Não inferir perfil retroativamente para execução antiga, inclusive rascunhos.
+
+Tátil 3: perfil fica na raiz da captura; todas as projeções por segmento herdam
+exatamente esse objeto. Não colocar versões conflitantes em segment_results.
+Identidade do conteúdo inclui operator_profile: reutilizar o mesmo execution.id
+com outro perfil é conflito, não atualização nem duplicata. Correções seguem
+o mecanismo existente de nova execução/supersedes_id, quando suportado.
+
+Apresentação: "Responsável pela coleta: Nome · email" ou só email; sem perfil,
+"Responsável pela coleta: não informado (retorno legado)". Separadamente:
+"Destinatário da missão: <mission.operator.name>" quando disponível.
+Não confundir contato para envio dos resultados (return_contact.email) com a
+identidade de quem coletou. Relatórios/pareceres exportados preservam o perfil
+junto à evidência. Não inserir perfil humano no hash/identidade da missão.
+
+Implementação Python compartilhada: tatil.operator_profile.validate_profile(e)
+valida o campo se presente, retorna o perfil ou None; não altera e.
+tatil.operator_profile.collector_summary(e) fornece apresentação para relatórios.
+Nenhuma migração de coletas antigas ou alteração de dados operacionais.

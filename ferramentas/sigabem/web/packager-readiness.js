@@ -1,0 +1,17 @@
+'use strict';
+const PackagerReadiness={
+  fields:['step_count','tactile_defect','floor_condition','tactile_condition'],
+  html(d){const text=(name,label)=>`<label class="field"><span>${label}</span><textarea name="${name}" maxlength="2000">${esc(d[name]||'')}</textarea></label>`;
+    return '<div class="property-section"><h4>Informações para os roteiros</h4><p class="property-hint">Cada segmento é integralmente uma rampa, uma escada ou outro percurso, com ou sem piso tátil. Mudanças físicas exigem divisão no mapa.</p>'+
+      (d.escada?`<label class="field"><span>Quantidade de degraus (1 = degrau isolado)</span><input name="step_count" type="number" min="1" max="10000" step="1" value="${Number.isInteger(d.step_count)?d.step_count:''}"></label>`:'')+
+      text('floor_condition','Condição do piso de suporte')+(d.piso_tatil?text('tactile_condition','Condição dos blocos táteis')+`<label class="field"><span>Defeito conhecido nos blocos táteis?</span><select name="tactile_defect">${[['','Não informado'],['true','Sim'],['false','Não']].map(([v,label])=>`<option value="${v}" ${(typeof d.tactile_defect==='boolean'?String(d.tactile_defect):'')===v?'selected':''}>${label}</option>`).join('')}</select></label>`:'')+
+      '<p class="property-hint">A condição dos blocos é distinta da condição do piso onde estão assentados. Descrever uma condição não marca automaticamente um defeito nem homologa o percurso.</p></div>';
+  },
+  apply(d,name,value){if(name==='step_count'){if(value===''){delete d.step_count;return}const n=Number(value);if(!Number.isInteger(n)||n<1||n>10000)throw Error('Informe um número inteiro de 1 a 10000 degraus ou deixe não informado.');d.step_count=n;return}
+    if(name==='tactile_defect'){if(value==='')delete d[name];else if(value==='true'||value==='false')d[name]=value==='true';else throw Error('Condição tátil inválida.');return}
+    if(typeof value!=='string'||value.length>2000)throw Error('Descreva a condição em até 2000 caracteres.');if(value.trim())d[name]=value.trim();else delete d[name];
+  },
+  async open(){const report=await request('/api/packager-readiness');const promise=modal('Pendências para o novo empacotador',`<p>Revisão ${report.project_revision}. Diagnóstico do cadastro, sem alterar dados ou aprovar acessibilidade física. As políticas efetivas pertencem à configuração de cada candidato.</p><p>${report.counts.require_resolution||0} para resolver; ${report.counts.require_review||0} para revisar; ${report.counts.report_only||0} informativas.</p><div style="max-height:55vh;overflow:auto">${report.issues.map((i,index)=>`<section class="list-card"><strong>${esc(({require_resolution:'Resolver',require_review:'Revisar',report_only:'Informação'})[i.policy])}</strong><p>${esc(i.message)}</p><p class="mini">${esc(i.entity_id)} · ${esc(i.field)}</p><button type="button" data-packager-issue="${index}">${i.action==='texts'?'Editar textos deste alvo':'Selecionar no mapa'}</button></section>`).join('')||'<p>Nenhuma pendência detectada por este inventário. Isso não equivale à homologação.</p>'}</div>`,[['cancel','Fechar']]);
+    $('modal').querySelectorAll('[data-packager-issue]').forEach(button=>button.onclick=()=>{const issue=report.issues[Number(button.dataset.packagerIssue)];$('modal').close();if(issue.action==='texts')NavigationTextEditor.open(issue.entity_id).catch(error=>toast(error.message,true));else focusMapEntity(issue.entity_id)});await promise;
+  }
+};

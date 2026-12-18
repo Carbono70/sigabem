@@ -1,0 +1,73 @@
+GALERIA DO SIGABEM — ACERVO E CLASSIFICADOR LOCAL
+
+ATUALIZAÇÃO DOCUMENTAL — 28/11/2026
+Guia técnico atual: dados/documentacao/sistema/04-galeria.html, na raiz
+instalada. O código atual já inclui classificação visual, revisão de regiões
+e derivados com borramento em gallery_vision.py e gallery_visual_service.py.
+A observação de etapa futura ao final deste texto é um registro anterior.
+
+Abra o Hub (http://127.0.0.1:8790), escolha Galeria e clique Iniciar/Abrir.
+A Galeria atende em http://127.0.0.1:8792 e compartilha o banco e os arquivos
+com o Editor. Ela não depende do navegador do Editor para funcionar.
+
+ACERVO
+Busque fotos e vídeos por nome, descrição, transcrição e referências. Edite
+metadados, categoria Capas, vínculos e participação no mapa. A inclusão no
+mapa continua explícita e requer posição e azimute. Os arquivos são
+identificados por SHA-256. As fotos e os ícones direcionais são preservados.
+HEIC é decodificado localmente com pillow-heif; as prévias não alteram originais.
+
+IMPORTAR
+Coloque ZIPs em dados/repositorio-midias/fotos/entrada e abra Importações.
+Importar ZIPs executa separação, verificação, catalogação e análise dos vídeos.
+As fotos vão para fotos/entrada; vídeos, para videos/entrada. Subpastas Capas
+são preservadas em fotos/capas. Outros arquivos ficam em outros.
+Cada entrada é verificada por tamanho, CRC do ZIP e SHA-256 do arquivo gravado.
+O ZIP só é apagado após todos os arquivos terem sido preservados e verificados.
+ZIPs incompletos, inseguros ou alterados durante a leitura são mantidos.
+Os relatórios verificáveis ficam em dados/repositorio-midias/importacoes.
+Downloads .crdownload ainda não são ZIPs concluídos e não são importados.
+Nenhum arquivo é apagado ou alterado no Google Drive.
+
+CLASSIFICADOR 01 — VÍDEO POR ÁUDIO
+Whisper small, faster-whisper e processamento CPU/int8, todos locais.
+As execuções não chamam serviços de IA online e não consomem tokens pagos.
+Transcrições existentes são reutilizadas; Analisar este vídeo processa apenas
+pendências. O aprendizado usa expressões e feedback humanos persistidos.
+Isso não é retreinamento dos pesos do reconhecedor de fala.
+
+O vocabulário vem do mapa atual: localidades, segmentos, ruas, edificações,
+áreas, partições e pontos nomeados. É possível desativar itens individuais.
+Cada menção fica vinculada ao identificador do objeto, com trecho de fala e
+marcação de tempo. Repetições são preservadas. Novas transcrições contêm tempos
+por palavra; transcrições antigas sem palavras usam o início do trecho de fala,
+identificado como aproximado. Você pode corrigir os tempos.
+
+REFERÊNCIAS E APRENDIZADO
+Em Referências, busque por lugar, segmento, nome da mídia ou trecho transcrito.
+Clique no tempo para abrir o vídeo naquele momento. Confirmar, rejeitar,
+adicionar, editar e remover funcionam para vídeos; fotos aceitam referências
+sem tempo. Remoções ficam como registros rejeitados para que outra execução
+não recrie a sugestão. Correções humanas sempre prevalecem sobre sugestões.
+Ao adicionar ou editar, Ensinar expressão associa um apelido ao item do mapa.
+Confirmações e rejeições ajustam a confiança local de futuras identificações.
+Reindexar áudio e georreferências reaplica as regras ao acervo existente.
+
+GPS COMO CONTEXTO
+Fotos usam as posições disponíveis no mapa/EXIF. Vídeos usam coordenadas
+QuickTime/ISO 6709 quando disponíveis. Posições já editadas não são substituídas.
+As geometrias são comparadas em metros (SIRGAS 2000 / UTM 23S), com cópias
+reparadas em memória quando necessário; nada muda nas geometrias do Editor.
+GPS reforça menções próximas e oferece contexto de áreas, partições e itens
+próximos. Referências por GPS aparecem sem tempo de fala e com sua origem clara.
+O GPS de um vídeo é posição de captura e não prova onde ele esteve em cada
+momento. Não se inferem salas ou unidades internas apenas pela proximidade.
+
+PERSISTÊNCIA
+Referências e aprendizado ficam nos registros source do banco do Editor,
+com histórico, conflitos e backups. Trabalhos ficam em gallery-jobs.sqlite3.
+Na reinicialização, trabalhos interrompidos são identificados; retome pela
+interface. Cancelamento preserva arquivos e resultados já concluídos.
+O botão Parar do Hub fica impedido enquanto houver trabalho em andamento.
+
+Classificação por imagem de fotos e vídeos será uma etapa posterior.

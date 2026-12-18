@@ -1,0 +1,88 @@
+LOCALIDADES E ACESSOS — EMPACOTADOR v1 — 14/11/2026
+
+Implementação aditiva do Empacotador, sem migração do Editor. Referências:
+continuidade/editor-localidades/TAXONOMIA-E-SEMANTICA.txt,
+CONTRATO-DE-CADASTRO-PROPOSTO-v1.txt e D01-DECISOES-DO-USUARIO.txt.
+O Editor não passa a possuir modelo nativo por causa desta implementação.
+
+USO
+Etapa 11 Localidades e acessos: configurar JSON, conferir pendências e salvar.
+Salvar exige revisão corrente, guarda backup da configuração/projeto anterior,
+não muda fonte, seleção de POIs, rotas, aprovações ou áudios existentes.
+Preparar configuração IACS usa exclusivamente os dois IDs D01 e só preenche
+o formulário para revisão. Não aplica em projetos existentes automaticamente.
+Não substitui configuração já salva. IDs novos de localidades pertencem ao
+namespace do pacote; IDs dos acessos preservam source_id dos pontos existentes.
+Uma fonte antiga conserva seus nomes originais: não é atualização do Editor.
+
+CONFIGURAÇÃO LOCAL localities-v1
+localities: id, name, type, operational_status, destination_selection.
+accesses: id (source_id original), poi_id (ID do importador), name opcional,
+availability available/unavailable/unknown, navigation_enabled
+enabled/disabled/unknown, priority primary/secondary/unspecified, conditions [].
+access_services: id, access_id, locality_id, mode direct/own_external_access/
+building_access/unknown, review_status pending/confirmed/rejected;
+priority opcional primary/secondary/unknown permite prioridade por atendimento.
+building_access exige via_building_id e relações confirmadas coerentes.
+locality_relations: id, parent_id, child_id, kind part_of/associated_building,
+review_status pending/confirmed/rejected. Ciclos são rejeitados.
+Não importar building_id legado como relação. Não usar nome ou proximidade.
+Dados adicionais de identificação/evidência são preservados no catálogo.
+
+IACS: localidade sigabem:locality:iacs, dois atendimentos diretos explícitos:
+final/GRG-FINAL-POI-GRA-NO-015 principal; ...-016 orla, secundário.
+A proposta usa disponibilidade física unknown, sem certificar abertura.
+RU: cadastrar explicitamente RU e Refeitórios 1/2, com relações part_of e
+destination_selection undecided até decisão; mapear cada acesso por ID revisado.
+Não há proposta automática RU: correspondências permanecem pendentes.
+Galeria e Centro de Vivências: cadastrar localidade inactive/excluded, sem
+copiar esse estado para disponibilidade física das respectivas portas.
+N/O: pilotis com navigation_enabled disabled, sem afirmar fechamento físico;
+usar acessos nomeados Entrada do Bloco N/O por associação explícita revisada.
+A secundária O sem ponto definido não é fabricada. Nenhum caso é agrupado
+automaticamente a partir dos POIs legados ou de contornos.
+
+ROTAS
+Selecionar POIs dos acessos na etapa 01. Na etapa 11 escolher localidades:
+a busca examina pares de acessos confirmados/habilitados, principal primeiro,
+preservando prioridade tátil e avisos da busca existente por par de acessos.
+Unknown físico é permitido com pendência; habilitação unknown não é habilitada.
+O usuário escolhe o trajeto; não há aprovação automática editorial ou de escuta.
+Rotas continuam com origin/destination de POIs e podem registrar
+origin_locality_id/destination_locality_id. Não há herança automática de portas.
+
+CONTRATO DE EXPORTAÇÃO
+Manifesto schema_version 2 mantém POIs/rotas legados. Com configuração explícita:
+locality_catalog: configuração completa localities-v1 e pendências;
+locality_navigation: schema_version 1, localities, accesses e services, conforme
+frontend-validation/src/lib/package/localities.ts (locality-navigation-v1).
+required_features inclui locality-navigation-v1; min_app_version >= 0.12.0.
+Sem configuração, formato e requisitos legados permanecem.
+No wire navigation_enabled é booleano; navigation_review preserva unknown.
+Disponibilidade física unknown permanece unknown. Services só confirmados;
+modo unknown, acesso sem atendimento, POI não selecionado, duplicação de
+atendimento e múltiplos vínculos do mesmo tipo não representáveis no app
+bloqueiam exportação e exigem revisão. Não degradar silenciosamente para legado.
+O importador real do app continua obrigatório na exportação normal; versões
+sem suporte a locality-navigation-v1 devem rejeitar, não exibir portas como
+se fossem localidades. Integração no app pode estar em desenvolvimento local.
+
+LIMITES
+Nenhum projeto de produção convertido, ZIP publicado ou serviço reiniciado.
+Configuração não é validação física, acessibilidade ou orientação interna.
+O lote do Editor r2368 não foi reimportado nem modificado por esta entrega.
+Dimensões 224/226/228 continuam pendentes; não adotar 25 cm.
+Interface inicial de revisão é JSON; não é ficha cadastral nativa do Editor.
+
+VERIFICAÇÕES DESTA ENTREGA
+14 testes passaram: 8 novos em test_localities, 2 de rede e 4 de proximidade.
+test_localities_contract.cjs passou executando localityErrors/accessChoices do
+consumidor real via TypeScript: uma opção IACS, dois acessos, principal/orla,
+disponibilidade unknown preservada e requisito mínimo 0.12.0.
+Sintaxe Python de core/server/localities e JS de app/localities conferida.
+Tentativa adicional de 3 testes test_fluency bloqueada em setUp por fixture
+verification/fonte-editor.geojson ausente; não atribuir isso a regressão ou
+declarar essa suíte aprovada. Não foi criado substituto com dados de produção.
+Não houve ensaio visual de navegador nem exportação ZIP ponta a ponta desta
+extensão. O teste do consumidor valida o contrato de localidades, não todos os
+fluxos de importação/publicação/uso offline. Nenhum serviço foi reiniciado.

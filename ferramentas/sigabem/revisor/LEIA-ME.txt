@@ -1,0 +1,97 @@
+REVISOR DE ANOTAÇÕES — SigaBem
+
+DOCUMENTAÇÃO TÉCNICA CONSOLIDADA — 28/11/2026
+Abra dados/documentacao/sistema/09-revisor.html a partir da raiz instalada.
+O índice geral está em dados/documentacao/sistema/index.html e inclui
+explicações da implementação e referência integral do código com linhas.
+As instruções e entregas históricas abaixo permanecem preservadas.
+
+Implementação local inicial — 06/11/2026
+
+ATUALIZAÇÃO DE COMPATIBILIDADE
+O Revisor agora aceita o ZIP v1 efetivamente exportado pelo SigaBem, mantendo
+o perfil preliminar. Consulte COMPATIBILIDADE-SIGABEM-v1.txt para o contrato
+atual, categorias, prédios, legado, testes e remetente declarado.
+
+INICIAR
+Abra Iniciar-revisor-de-anotacoes.cmd, na raiz do projeto.
+Endereço: http://127.0.0.1:8776
+O lançador utiliza o Python já instalado no projeto. Não instala dependências.
+O servidor escuta somente neste computador. Importar, consultar, filtrar,
+reproduzir mídia e exportar não requerem internet, IA ou tokens de serviços.
+O identificador temporário de sessão HTTP é proteção local, não token de IA.
+
+PRIMEIRO USO
+1. Escolha um ou vários ZIPs e clique Validar e importar.
+2. Confira o resultado individual: novas, repetidas, conflitos ou erro.
+3. Filtre a caixa e abra um relato para consultar contexto, localização e mídia.
+4. Preencha revisor, análise, justificativa e destino; inicie em análise.
+5. Decida aceita/rejeitada/precisa de esclarecimento. Aceita não significa corrigida.
+6. Selecione relatos na lista e exporte encaminhamentos. Nenhum mapa é alterado.
+7. Registre evidência e versão resultante para marcar correção realizada;
+   somente depois da conferência registre verificada.
+
+TESTE SEM RELATOS REAIS
+examples/EXEMPLO-SINTETICO-A-B.zip usa o esquema real compartilhado de A → B,
+mas a ocorrência é expressamente FICTÍCIA. Não foi importada no banco de uso.
+Para recriar: python revisor/gerar_exemplo.py a partir da raiz do projeto.
+Não misture esse exemplo com relatos reais se for exportar encaminhamentos.
+
+ARMAZENAMENTO E BACKUP
+Tudo fica em revisor/workspace/revisor.sqlite3: originais ZIP, relatos,
+proveniências, decisões e histórico. Não há escrita nos outros componentes.
+Salvar backup gera cópia SQLite consistente com todos esses dados.
+O histórico preserva cada alteração; o relato original não é editável.
+Para recuperar um backup, encerre o processo deste revisor, preserve o banco
+atual com outro nome e copie o backup como workspace/revisor.sqlite3. Reabra
+o lançador. Não substitua o banco enquanto o servidor estiver funcionando.
+Logs: revisor/workspace/server.log e server-errors.log.
+
+LOCALIZAÇÃO
+Grade fixa por esquema/versão/hash. C4 representa área, não centroide.
+Clique/teclado já registrado representa ponto aproximado, sem precisão métrica
+inventada. A interface não coleta nova posição. Texto sempre disponível.
+Geometria normalizada do esquema é desenhada; SVG/HTML recebidos não executam.
+Não converte desenhos esquemáticos em GPS. Não confirma avanço no percurso.
+
+COMPARAÇÃO
+Aceita manifesto/snapshot JSON local com campus_id e segments. Compara IDs,
+geometria original quando disponível e parent_segment para sinalizar possível
+divisão. Ausência numa exportação parcial não é tratada como remoção comprovada.
+Não encontra correspondências por proximidade. Fonte diferente é recusada.
+Resultado é informativo e não libera aplicação automática nem altera relatos.
+Nós, atributos, roteiro e áudio ainda precisam de conferência humana; igualdade
+de geometria não declara equivalência completa. Não há importação automática
+de devolutivas dos outros aplicativos.
+
+LIMITES REAIS DESTA ENTREGA
+- O ZIP v1 do APP foi validado com fixture exportada pelo próprio aplicativo.
+  CONTRATO-IMPORTACAO-v1.txt é o perfil histórico; a atualização de compatibilidade
+  registra o formato atual e as diferenças preservadas para leitura de legado.
+- Cada ZIP deve ser completo e ter no máximo 50 MiB (200 MiB expandido,
+  2.000 entradas). Vários ZIPs completos podem ser importados juntos. Divisão
+  de um ZIP em partes é recusada explicitamente, sem importação parcial oculta.
+- Mesmo ID com conteúdo/fonte divergente fica em conflito e mantém as variantes.
+  Não há botão de fusão/descarte de evidência; a conclusão dessas variantes é
+  bloqueada. A análise e exportação continuam possíveis.
+- Fotos PNG/JPEG/WebP/GIF e áudio WAV referenciado com hash; não gera áudio.
+  Não localiza automaticamente áudio omitido em outros pacotes instalados.
+- Exportação leva decisoes.json, relatório e ZIPs originais íntegros. O sidecar
+  de decisões é experimental: Editor/Empacotador ainda não o importam.
+- Uma decisão tem um destino principal (mapa, roteiro ou áudio); novas notas e
+  reencaminhamentos ficam no histórico. Não há gestão de subtarefas simultâneas.
+- Interface verificada com navegador/teclado e layouts desktop/mobile; não
+  constitui certificação nem teste humano completo com leitor de tela.
+- Conferência A → B realizada com dados sintéticos; nenhum teste físico de campo.
+
+TESTES
+Na raiz: campus_app/.venv-audition/Scripts/python.exe -m unittest discover
+         -s revisor -p "test_*.py" -v
+Teste de navegador: node revisor/test_browser.mjs (usa Playwright já presente
+no runtime desta máquina e Edge; não é dependência para usar o revisor).
+Cada teste de navegador cria banco isolado em workspace/browser-test-*.
+Não altera o acervo de uso nem bases do Editor/Empacotador/SigaBem.
+
+Integrações pendentes:
+multipart; linhagem completa e recebimento pelo Editor; recibos do Empacotador.
+Novos áudios continuam a cargo do Empacotador: Ana/F3, aceleração de 15%.

@@ -1,0 +1,80 @@
+TRABALHO DE CAMPO — GRAGOATÁ
+
+No mapa do computador, abra “Trabalho de campo”.
+
+1. OPERADORES
+Cadastre as pessoas que receberão missões. Não há contas online.
+
+2. PREPARAR CAMPANHA
+Informe nome, atividade (validar, fotografar ou ambos) e instruções.
+Selecione um ou mais operadores. Escolha segmentos já selecionados no mapa,
+na área visível, todos, não validados, com piso tátil ou sem fotos.
+O módulo agrupa segmentos próximos e distribui os grupos entre operadores.
+A ordem de visita não é uma rota acessível calculada.
+Confira a prévia e crie as missões. Sobreposições na mesma campanha exigem
+marcar explicitamente a segunda verificação.
+
+3. FOTOGRAFIAS
+Em “Ver missão e alvos”, selecione o ponto e clique no minimapa para movê-lo.
+É possível excluir/adicionar pontos e editar os azimutes em graus separados
+por vírgulas. 0=Norte, 90=Leste, 180=Sul, 270=Oeste.
+Pontos adicionais começam vinculados ao primeiro segmento da missão.
+Edite a lista Segmentos de cada ponto para escolher seus vínculos.
+Depois de gerar o ZIP, os alvos ficam congelados para preservar o arquivo
+entregue. Para nova coleta, crie outra missão. Duplicar para operador gera
+identificadores novos e usa o estado atual dos segmentos.
+
+4. IDA AO CELULAR
+“Salvar pacote ZIP” salva uma missão. Na parte inferior de Missões,
+é possível salvar todas as missões de um operador em um só arquivo.
+O pacote inclui referências vetoriais e a imagem de fundo local do campus,
+quando disponível. Não contém banco de dados, tokens ou fotos antigas.
+Copie o ZIP por um meio local compatível com o aparelho e importe no app.
+O app PWA e suas dependências precisam ter sido instalados previamente.
+
+5. VOLTA AO COMPUTADOR
+No app, “Salvar arquivo de resultados” gera ZIP com observações e imagens.
+Copie o arquivo para o computador. No mapa, use “Receber arquivo de
+resultados”, confira a prévia e receba as evidências.
+Pacotes de missão e resultados usam formato próprio; não use o importador
+genérico de projetos para os pacotes de campo.
+
+6. REVISÃO
+Resultados recebidos não substituem os atributos dos segmentos.
+Em Resultados, “Comparar e revisar” permite decidir atributo por atributo,
+incorporar uma foto, manter os dados atuais ou deixar para depois.
+“Não verificado” não equivale a falso. Condições parciais permanecem como
+evidência e podem exigir divisão/ajuste de geometria no editor existente.
+Segmentos alterados desde a saída exigem reconciliação explícita.
+Segmentos removidos não recebem alterações automaticamente.
+Fotos mantêm a posição da câmera, direção, referência de norte e autoria.
+Uma orientação magnética não é uma medição de norte verdadeiro: fica
+preservada nos metadados, mas não produz seta de azimute no mapa.
+Cada incorporação gera histórico e checkpoint; operações do painel entram
+no Desfazer do editor. A evidência original permanece no banco.
+
+TRANSFERÊNCIA CONFIÁVEL
+Reimportar o mesmo conteúdo não duplica observações ou fotos.
+Uma edição de coleta precisa de novo ID (supersedes_id pode indicar a anterior).
+O aplicativo não apaga a coleta após exportar.
+Gerar ZIP não confirma que o computador recebeu o arquivo.
+O computador só conhece a coleta após importar seus resultados.
+Limites por retorno: ZIP até 512 MB, conteúdo descompactado até 768 MB,
+imagem até 32 MB. Divida levantamentos grandes por missão.
+
+APLICATIVO PUBLICADO
+https://gragoata-campo.lovable.app
+Abra com internet, espere “Pronto offline” e instale na tela inicial.
+Importe o pacote de missões, desligue a rede e confira mapa e coleta
+antes de sair. O modo offline não é habilitado na prévia do editor.
+O navegador móvel limita cada pacote a 200 MB; divida por missão.
+
+PROJETO LOVABLE
+https://lovable.dev/projects/1f9621f7-48b5-4959-b71d-931129c38687
+Publicado em 29/10/2026. Verificações em TESTES-CAMPO.txt.
+O contrato enviado ao Lovable está em CONTRATO-CAMPO-v1.txt.
+
+TESTES
+python -m unittest discover -s tests -p test_fieldwork.py -v
+Os testes usam bancos temporários, sem modificar o mapa de produção.
+Sensores, instalação PWA e captura real precisam de verificação no aparelho.

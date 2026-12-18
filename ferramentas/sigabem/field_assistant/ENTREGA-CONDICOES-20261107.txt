@@ -1,0 +1,16 @@
+Condições obrigatórias — 07/11/2026
+Revisão Lovable c837c5c8a3d58b71ba1ab559996602b4d415ef66.
+Somente prévia, não publicada.
+Fim → Condições: botão Informar condições.
+Umidade/conservação/limpeza/continuidade/duas cores/juntas/origem dimensão
+exigem resposta explícita. Não sei informar = unknown é resposta válida;
+ausência, vazio ou espaços não são convertidos automaticamente.
+Dimensão em cm é exigida para fontes conhecidas (5..100); unknown dispensa.
+Outra sem texto não satisfaz cor. Observações/ocorrências/fotos continuam opcionais.
+Pendências visíveis; avanço, atalhos e finalização compartilham validação.
+Retorno a etapas anteriores livre com texto transitório da dimensão preservado.
+Históricos e execuções congeladas não são preenchidos ou reescritos.
+Lovable reportou 221 testes / 29 arquivos, browser móvel sintético/ZIP e build OK.
+Safari físico ainda não ensaiado. Nenhum dado real apagado ou hash alterado.
+Relatório técnico: app-20261106/docs/ENTREGA-CONDICOES-20261107.txt.
+Verificação local final: 33 testes / 4 arquivos passaram.

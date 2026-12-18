@@ -1,0 +1,18 @@
+Entrega 2026-11-07 — versão consultável e integridade das fotos
+
+Projeto Lovable: 1f9621f7-48b5-4959-b71d-931129c38687
+Revisão final: d8aa59670de5ea153508e242656aaa812339e35c
+Somente prévia; publicação pelo usuário. Nenhuma evidência real foi modificada.
+
+Versão do aplicativo: identificação embutida na geração, consultável e copiável na interface; funciona sem consulta remota. Diagnóstico informa a versão em execução e a versão de criação quando registrada. Coletas antigas não recebem versão retroativa.
+
+Ensaio isolado em WebKit Linux reproduziu fatias de fotos que, após persistência e recarga, devolvem os bytes do arquivo inteiro. Não é ensaio no iPhone do usuário. Novas fotos passam a persistir partes materializadas com bytes próprios, com comparação do hash da captura e releitura.
+
+Fotos antigas: leitura alternativa somente para fotos até 32 MiB, aceita exclusivamente se tamanho e SHA-256 coincidirem com a referência original salva. Não altera partes, referência ou evidência congelada. Vídeos não participam dessa recuperação. Arquivos recuperados são utilizados no ZIP e na preservação quando verificados.
+
+Validação remota: 231 testes e typecheck aprovados. Ensaio com código real em WebKit, JPEG e PNG sintéticos, após recarga: novas capturas e recuperação do padrão antigo exportaram ZIP; Python hashlib/zipfile confirmou originais e manifesto; registros antigos inalterados. Bytes diferentes recusados.
+Validação local da cópia textual: 22 testes em 4 arquivos passaram (build-info, tactile-photo-recovery, tactile-photo-race, tactile-integrity), worker único.
+Evidências reproduzíveis em app-20261106/docs/testes/webkit-fotos-20261107/.
+
+Próximo teste: publicar, abrir o mesmo endereço no Safari com internet, recarregar, consultar/copiar a versão e tentar exportar a mesma vistoria salva. Não limpar dados nem apagar essa execução. Se falhar, obter novo JSON de diagnóstico, Foto 1 como arquivo original e versão do iOS.
+O usuário informou que talvez o teste anterior tenha ocorrido antes da publicação: não é possível atribuir aquela falha à última versão. A foto real e o diagnóstico da nova ocorrência ainda não foram recebidos; recuperação no aparelho permanece por confirmar.

@@ -1,0 +1,22 @@
+Entrega — Assistente de Campo: expresso e sequência — 07/11/2026
+
+Implementação concluída no Lovable, revisão d60f0626c7908f200d3d34e6e06b5c1dd6dd02ed. Agente concluído e prévia pronta; esta revisão não foi publicada por este trabalho.
+Editor: https://lovable.dev/projects/1f9621f7-48b5-4959-b71d-931129c38687
+
+Expresso conserva localização/mapa e confirmação do início, exige vídeo salvo e aceito e inclui sensores disponíveis; dispensa fotos e condições. Sensores ausentes/negados não impedem a coleta nem geram dados fictícios.
+Sequência usa uma missão com segmentos conectados, ordenados e orientados. Uma filmagem contínua registra as passagens explícitas em “Próximo segmento”; o retorno associa intervalos do mesmo vídeo aos respectivos segmentos. Expresso pode ser combinado com sequência. Coleta completa continua disponível, com suas fotos e condições.
+
+EMPACOTADOR: criação das quatro combinações e ZIP de missão disponível em Missões de campo, http://127.0.0.1:8775. Ordem, sentido e conectividade são validados. Documento: campus_app/preparador/MISSOES-CAMPO.txt.
+PISO TÁTIL: recepção dos ZIPs, projeção por segmento e análise/reprodução limitada aos respectivos intervalos, http://127.0.0.1:8766. Importar não aprova nem altera automaticamente o Mapa. Contrato: video_tatil/CONTRATO-TATIL-MODULO-3.txt. Fluxos antigos preservados.
+
+Validação final local:
+- Chrome isolado executou o código final do Assistente, usando missões sintéticas emitidas pelo EMPACOTADOR: campus_app/preparador/verification/field-missions/synthetic-modes-v3.zip.
+- Quatro ZIPs reais do exportador: field_assistant/results-modes-final/result-{full-single,express-single,full-sequence,express-sequence}.zip.
+- browser-report.json e receiver-report.json nessa pasta: aprovados. Importador real em base temporária recebeu 8 projeções; reenvio gerou 0 novas e 8 duplicadas. Identidades, revisões, sentidos, intervalos e SHA256 do vídeo preservados. Confirmação manual de localização restrita ao primeiro passo confirmado.
+- 35 testes locais em 5 arquivos passaram na versão final (review3, conditions3-queue, contract3, traversal, crossparser3).
+- Lovable informou 271 testes em 39 arquivos, typecheck/build e navegador móvel aprovados. A foto guardada aparece antes de aceitar, inclusive início/fim invertidos no sentido B-A.
+- PISO TÁTIL verificou independentemente os quatro ZIPs finais da revisão d60f0626: output/contrato-missoes-v3/assistant-final-independent.json, passed=true. Confirmou 8 projeções, reimportação sem novas entradas, hashes dos pacotes e mídia, vídeo armazenado uma vez e location_check somente no passo 0. Decodificação dos quatro intervalos distintos comparada ao vídeo original: diferença média máxima de pixels 0.0. Provas anteriores preservadas.
+
+Limites da prova: mídia sintética e relógio/gravador controlados no ensaio de intercâmbio. Ensaio de interface com MediaRecorder separado não substitui Safari físico. Não foram modificados dados operacionais, evidências reais ou banco de produção. Não foi certificada a instalação offline da PWA no iPhone.
+
+Próximo passo: publicar pelo Lovable, conferir a versão exibida no aplicativo e seguir field_assistant/TESTE-FISICO-MODOS.txt no Safari do iPhone. Começar por uma missão individual expressa e uma sequência expressa curta; depois testar sem internet e importar os resultados. Preservar dados antigos e originais se houver erro.

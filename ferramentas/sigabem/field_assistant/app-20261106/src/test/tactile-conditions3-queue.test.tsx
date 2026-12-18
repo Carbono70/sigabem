@@ -1,0 +1,36 @@
+import 'fake-indexeddb/auto';
+import { readFileSync } from 'node:fs';
+import { useEffect,useState } from 'react';
+import { cleanup,fireEvent,render,screen,act } from '@testing-library/react';
+import { afterEach,expect,it } from 'vitest';
+import { ConditionsStep } from '../components/tactile/ConditionsStep';
+import * as db from '../lib/tactile/db';
+import { parsePackage } from '../lib/tactile/contract';
+import { createTraversal,readTraversal,updateTraversal } from '../lib/tactile/traversal-store';
+import { TraversalController } from '../lib/tactile/traversal-controller';
+import { evidencePatch } from '../lib/tactile/evidence-patch3';
+afterEach(async()=>{cleanup();await db.closeDb();});
+it('real conditions form retains two rapid answers and dimension through delayed IDB failure and retry',async()=>{
+  await db.closeDb();await new Promise<void>(resolve=>{const r=indexedDB.deleteDatabase(db.DB_NAME);r.onsuccess=()=>resolve();});
+  const parsed=await parsePackage(new Uint8Array(readFileSync('tests/fixtures/tactile/missions-profile-2.zip')));await db.importParsed(parsed);
+  const snapshot=(await db.all<db.Snapshot>('snapshots'))[0];const segment=snapshot?.mission.segments[0];if(!snapshot || !segment)throw Error('fixture');
+  const work=await db.start(snapshot,segment.id);
+  const draft=await createTraversal(work.id,{version:1,captureMode:'full',traversalMode:'single',segments:[{id:segment.id,revision:segment.rev,label:'Segmento',direction:'A-B'}]});
+  let release:()=>void=()=>{},fail=true;const gate=new Promise<void>(r=>release=r);
+  const c=new TraversalController(draft,{observe:()=>null,stop:async()=>{}},()=>{},{read:readTraversal,update:async(...args)=>{await gate;if(fail){fail=false;throw Error('IDB failure');}return updateTraversal(...args);}});
+  const tasks:Promise<void>[]=[];
+  function Form(){const [,refresh]=useState(0);useEffect(()=>c.subscribe(()=>refresh(n=>n+1)),[]);const value=c.evidence(segment?.id ?? '');
+    const save=(next:Parameters<typeof evidencePatch>[1])=>{const task=c.patchEvidence(segment?.id ?? '',evidencePatch(value,next));tasks.push(task);void task.catch(()=>{});};
+    return <ConditionsStep mission={snapshot?.mission ?? parsed.missions[0] as typeof parsed.missions[number]} execution={{...work.execution,answers:value.answers,occurrences:[]}} disabled={false} photos={[]} onPhoto={async()=> 'discarded'} draftDimension={value.dimensionText} onDimensionText={text=>save({dimensionText:text})} onChange={e=>save({answers:e.answers})}/>;
+  }
+  render(<Form/>);
+  fireEvent.change(screen.getByLabelText('Origem da dimensão'),{target:{value:'measured'}});
+  fireEvent.change(screen.getByLabelText('Umidade'),{target:{value:'wet'}});
+  fireEvent.change(screen.getByLabelText('Conservação'),{target:{value:'regular'}});
+  fireEvent.change(screen.getByLabelText('Dimensão no avanço (cm)'),{target:{value:'25,5'}});
+  expect(c.evidence(segment.id)).toMatchObject({answers:{wetness:'wet',condition:'regular'},dimensionText:'25,5'});
+  await act(async()=>{release();await Promise.allSettled(tasks);});
+  expect(c.saveFailed).toBe(true);expect(screen.getByLabelText('Dimensão no avanço (cm)')).toHaveValue('25,5');
+  await act(async()=>{await c.retry();});
+  expect((await readTraversal(work.id))?.evidence[segment.id]).toMatchObject({answers:{wetness:'wet',condition:'regular'},dimensionText:'25,5'});
+});

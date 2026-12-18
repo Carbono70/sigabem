@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","strict":true,"skipLibCheck":true,"noEmit":true,"lib":["ES2022","DOM"],"paths":{"@supabase/supabase-js":["../../campus_app/homologacao-novo-empacotador/node_modules/@supabase/supabase-js"]}},"include":["entry.ts","production-config.ts"]}

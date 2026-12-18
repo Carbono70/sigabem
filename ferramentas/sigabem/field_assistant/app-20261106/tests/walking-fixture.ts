@@ -1,0 +1,11 @@
+import { strToU8,zipSync } from "fflate";
+import { hash } from "../src/lib/tactile/contract";
+import type { WalkingMission } from "../src/lib/walking/contract";
+export const fixtureMission:WalkingMission={id:"walking-synthetic-v1",project_id:"synthetic-only",module_id:"walking",module_version:1,revision:1,title:"Percurso sintético de teste",instructions:"Ensaio sem dados operacionais",created_at:"2026-11-08T09:00:00Z",map_revision:1,submode:"accessible_path",planned:{start:{id:"start",label:"Entrada",coordinates:[-43.131,-22.899]},end:{id:"end",label:"Saída",coordinates:[-43.130,-22.898]},waypoints:[{id:"p1",label:"Ponto um",coordinates:[-43.1307,-22.8987]},{id:"p2",label:"Ponto dois",coordinates:[-43.1303,-22.8983]}],suggested_path:{type:"LineString",coordinates:[[-43.131,-22.899],[-43.130,-22.898]]},direction:"unspecified"},operator:{id:"synthetic-operator",name:"Agente sintético"},collection:{video:true,occurrence_photos:true,sensors_optional:true},return_contact:{}};
+export const fixtureMap={type:"FeatureCollection",features:[{type:"Feature",properties:{name:"Prédio sintético"},geometry:{type:"Polygon",coordinates:[[[-43.1309,-22.8989],[-43.1307,-22.8989],[-43.1307,-22.8987],[-43.1309,-22.8987],[-43.1309,-22.8989]]]}},{type:"Feature",properties:{name:"Rótulo sem símbolo"},geometry:{type:"Point",coordinates:[-43.1305,-22.8985]}}]};
+export function missionZip(mission=fixtureMission){return pack({"bundle.json":{id:`package-${mission.id}`,project_id:mission.project_id,title:"Ensaio Walking",created_at:mission.created_at,mission_ids:[mission.id]},"missions.json":[mission],"map.geojson":fixtureMap},"missions",mission.project_id,`package-${mission.id}`);}
+export function pack(values:Record<string,unknown | Uint8Array>,kind:"missions" | "results",project_id="synthetic-only",package_id:string=crypto.randomUUID()){
+  const files=Object.fromEntries(Object.entries(values).map(([name,value])=>[name,value instanceof Uint8Array ? value:strToU8(JSON.stringify(value))]));
+  const manifest={format:"gragoata-field",schema_version:2,module_id:"walking",module_version:1,project_id,package_id,kind,created_at:"2026-11-08T09:00:00Z",checksums:Object.fromEntries(Object.entries(files).map(([name,bytes])=>[name,hash(bytes)]))};
+  return zipSync({...files,"manifest.json":strToU8(JSON.stringify(manifest))},{level:0});
+}

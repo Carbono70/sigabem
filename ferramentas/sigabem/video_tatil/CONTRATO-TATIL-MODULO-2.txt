@@ -1,0 +1,155 @@
+VISTORIA TÁTIL — PERFIL DE MISSÕES 2
+Implementado no módulo local em 05/11/2026.
+
+Este documento complementa CONTRATO-MISSOES-v2.txt e prevalece nas diferenças abaixo.
+Envelope permanece format="gragoata-field", schema_version=2, module_id="tactile".
+module_version=2 identifica este perfil. Não confundir versão do envelope com versão do módulo.
+As regras existentes de checksums SHA-256, caminhos seguros, revisões, aprovação e integração continuam.
+Exemplos executáveis: output/contrato-missoes-v2-modulo2/.
+O exemplo contém DUAS missões e o retorno de somente UMA delas, inteiramente sintéticos.
+Os JSONs extraídos com indentação são para leitura; para testar hashes use os bytes dentro do ZIP.
+
+1. PACOTE DE MISSÕES
+kind="missions", module_version=2. Arquivos obrigatórios:
+  bundle.json: {id,project_id,title,created_at,revision:1,mission_ids:[],mission_revisions:{id:revision}}
+  missions.json: array de missões emitidas
+  base.json: snapshot {id,project_id,project_name,map_revision,imported_at,segments,geojson}
+  map.geojson: exatamente o conteúdo de base.geojson
+  guides/<mission_id>-overview.png e guides/<mission_id>-detail.png para CADA missão.
+Todos os arquivos estão no manifesto; arquivos órfãos são rejeitados.
+bundle.id=manifest.package_id e bundle.created_at=manifest.created_at.
+Cada pacote usa uma base/revisão e um destinatário (operator.id). Pode reunir até 1.000 missões.
+Cada missão nova tem exatamente UM item no array segments. IDs e revisões são preservados.
+IDs de segmentos são opacos e podem conter barras. Nunca usar esses IDs como caminhos.
+Cada missão mantém os campos do contrato anterior: id,project_id,base_id,map_revision,revision,status,
+created_at,updated_at,issued_at,package_id,title,campaign,operator,instructions,segments,contexts,
+checks,tile_cm,profile_version,profile. Acrescenta module_version:2, batch_id (string ou null),
+collection,return_contact,capture_guidance,locator.
+package_id de uma missão é o pacote da PRIMEIRA emissão, não o pacote de transporte atual.
+Uma missão emitida pode aparecer em outros pacotes, com conteúdo idêntico. Não reescrever seus campos.
+batch_id agrupa a criação em lote; campaign é apenas o rótulo opcional "Grupo de missões".
+O agente não precisa executar todas as missões do pacote. Progresso é por missão/execução.
+
+2. PEDIDOS DE COLETA
+collection é objeto completo, com booleanos em todos estes campos:
+  media: start_photo,end_photo,start_alert_photo,end_alert_photo,detail_photo,video
+  answers: wetness
+  sensors: gps_endpoints,gps_track,compass,orientation,pace,altitude,steps
+Defaults locais: todos true, exceto gps_track=false. O coordenador pode mudar cada opção.
+Os pedidos orientam o roteiro; sensores nunca são obrigatórios ou bloqueantes.
+Fotos de alerta dependem da presença de alerta; detail_photo depende de ocorrência.
+profile.required_media contém somente os pedidos ativos de start_photo,end_photo,video.
+Ausência de evidências gera pendências para revisão, sem impedir a recepção do resultado.
+profile.answers.wetness: dry|damp|wet|mixed|unknown.
+profile.answers.start_alert e end_alert: present|absent|unknown.
+Demais enums e unidades normativas permanecem no contrato anterior.
+Tipos físicos: direcional|alerta|indeterminado. Nenhum critério obrigatório de cor.
+Para trechos com mudança de umidade, usar wetness=mixed e ocorrências com descrição/posição.
+return_contact: {email:"contact@example.invalid"}; pode ser outro endereço ou string vazia.
+Nenhum número WhatsApp é presumido. O usuário escolhe destinatário no aplicativo do aparelho.
+capture_guidance:
+  {target_duration_seconds:60,preferred_width:1920,preferred_height:1080,preferred_fps:30,
+   landscape_preferred:true,audio_default:false,sensors_blocking:false,preserve_original:true}
+São preferências, não garantias do dispositivo ou limite rígido de gravação.
+
+3. LOCALIZAÇÃO
+locator:
+  coordinate_system:"EPSG:4326", a:[lon,lat], b:[lon,lat], start:[lon,lat], end:[lon,lat],
+  direction:"A-B"|"B-A", bounds:[west,south,east,north], advisory_radius_m:25,
+  gps_required:false, overview_file:"guides/...-overview.png", detail_file:"guides/...-detail.png".
+A/B são respectivamente primeira/última coordenada da LineString. B-A começa em B e termina em A.
+contexts[segment_id].start_description descreve o MARCO A; end_description descreve o MARCO B.
+Esses nomes legados não devem ser interpretados como início/fim da caminhada quando o sentido é B-A.
+As imagens incluem número, A/B, seta de caminhada, norte, escala aproximada e contexto do Mapa.
+O mapa vetorial permite aproximar/recentrar offline. Os PNGs servem de alternativa simples.
+Comparar a posição com locator.start para orientar a chegada, considerando accuracy_m:
+  near somente quando distance+accuracy <= raio;
+  far somente quando distance-accuracy > raio;
+  uncertain nos demais casos ou sem precisão conhecida; unavailable sem coordenadas.
+Não bloquear filmagem ou exportação em nenhum desses estados. Oferecer confirmação manual.
+
+4. RETORNO INDEPENDENTE
+kind="results", module_version=2. results.json={executions:[UMA_EXECUCAO]}.
+Um ZIP por execução de UM segmento. Nome sugerido: segmento-<numero>-<execution_id>.zip.
+Não enviar base, mapas ou guias novamente; apenas results.json, mídia e sensores vinculados.
+O retorno continua com IDs, revision,segment_rev,operator_id,direction,captured_at,coverage,
+answers,measurements,counts,note,media,occurrences e eventual supersedes_id do contrato anterior.
+coverage=full significa segmento completo, não pacote inteiro. Uma visita parcial usa partial.
+Não inventar contagem antes da análise local; counts pode ser null.
+media.kind aceita video,start_photo,end_photo,detail_photo,start_alert_photo,end_alert_photo.
+Fotos: JPEG/PNG/WebP; converter HEIC explicitamente para formato aceito, preservando orientação.
+Vídeos: MOV/MP4/M4V/WebM/MKV/AVI; preservar original, nunca recomprimir silenciosamente para remessa.
+Mídia pode registrar captured_at, gps:{longitude,latitude,accuracy_m}; GPS é opcional.
+Metadados adicionais descritivos da captura podem ser preservados em execution.capture:
+  source (in_app|native_camera|file), app_version, device (modelo/navegador quando conhecido),
+  video (mime_type,codec,width,height,fps,duration_s,bytes,rotation_deg,color_space,hdr),
+  quality_notes (avisos). Dado desconhecido deve ser null/ausente, nunca adivinhado.
+Esses metadados são declarações de campo; o processamento local inspeciona o arquivo real.
+location_check opcional:
+  {status:near|far|uncertain|unavailable,manual_confirmed:boolean,distance_m:number|null,accuracy_m:number|null}.
+Não enviar zeros para sensores desconhecidos. GPS divergente e localização não confirmada são
+informação para revisão, não motivo para recusar transporte do material.
+occurrences continua com description,media_id,seconds,first_block,last_block opcionais.
+Índices de placa devem distinguir observação manual e contagem revisada no texto; não inferir pelo GPS.
+
+5. SENSORES (OPCIONAIS)
+execution.sensors_file aponta a sensors/<arquivo>.json. Omitir se não há arquivo de sensores.
+Para retornos module_version=2, este JSON usa schema_version=2:
+  schema_version:2, execution_id (recomendado), media_id (vídeo, opcional), time_origin (ISO8601),
+  capabilities:{<chave de collection.sensors>:{
+    requested:boolean, available:boolean|null,
+    permission:granted|denied|prompt|not_required|unknown,
+    status:collected|unavailable|denied|not_requested|not_collected|interrupted}},
+  samples:[], steps:null|{...}
+Cada amostra tem elapsed_ms relativo à origem declarada (crescente, não é relógio do servidor),
+timestamp opcional ISO8601 com fuso, e somente os objetos disponíveis:
+  gps: {longitude,latitude,accuracy_m:number|null}
+  altitude: {meters:number|null,accuracy_m:number|null,
+             source:geolocation|barometer|manual|unknown,
+             reference:wgs84_ellipsoid|mean_sea_level|relative|unknown}
+  compass: {degrees:number|null,accuracy_deg:number|null,reference:magnetic|true|unknown}
+  orientation: {pitch_deg:number|null,roll_deg:number|null,screen:landscape|portrait|unknown}
+  pace: {speed_m_s:number|null,steps_per_min:number|null,source:gps|motion_estimate|manual|unknown}
+Altitude negativa é válida; precisão é não negativa. Geolocation altitude é elipsoidal WGS84,
+altura do aparelho, e não cota topográfica do piso. Não calcular inclinação de rampa a partir dela.
+Documentar convenção dos eixos e versão do cálculo de pitch/roll no app de campo.
+steps: {count:inteiro>=0|null,source:native|motion_estimate|manual|unknown,
+        start_ms:number,end_ms:number,method:string,version:string,quality:string}
+Se não existe pedômetro acessível, usar null e status unavailable. Não fingir pedômetro nativo
+em navegador. Estimativa por movimento deve ser identificada, versionada e experimental.
+Passos não equivalem a blocos ou metros. Altitude, ritmo e bússola não produzem aprovação ABNT.
+Limites locais: sensores <=16 MiB, <=20.000 amostras; reduzir frequência conscientemente.
+
+6. REMESSA PELO APARELHO
+Preparar/persistir o ZIP antes de oferecer o botão Compartilhar. Um novo toque chama a folha
+nativa com o arquivo pronto (navigator.canShare/files + navigator.share), se suportado.
+Não é possível escolher silenciosamente WhatsApp/e-mail nem garantir o destinatário.
+WhatsApp: instruir o envio do ZIP como DOCUMENTO. Não mandar o vídeo pela galeria.
+E-mail: mailto com destinatário, assunto contendo segmento/execução e instruções; anexo não é
+garantido por mailto. Oferecer copiar endereço, salvar ZIP e anexar manualmente, ou enviar link
+de download que o destinatário consiga acessar. Não presumir Drive configurado.
+Um vídeo original de 1 minuto pode gerar retorno de 80–100 MB com fotos: acima do anexo comum
+do Gmail. Mostrar tamanho antes de compartilhar; não reduzir qualidade sem escolha explícita.
+Sucesso da folha de compartilhamento NÃO confirma entrega; manter o ZIP após cancelamento,
+falha ou envio, e permitir reenvio com mesmo ID/conteúdo. Dados locais continuam disponíveis.
+Limite local por ZIP: 200 MiB, descompactado 256 MiB. Não implementar fragmentação silenciosa.
+
+7. COMPATIBILIDADE E CONFERÊNCIA
+O módulo local preserva leitura/exportação de missões antigas já existentes (module_version1),
+inclusive as antigas missões com vários segmentos. Retornos versão1 continuam aceitos.
+A NOVA importação de pacotes de missões no aplicativo local requer module_version2 e base.json;
+os antigos ZIPs não carregavam a base completa necessária para preparar novas missões.
+Novo retorno versão2 contém uma única execução; retorno legado versão1 pode conter várias.
+Importar/reimportar pacote idêntico é idempotente. Mesmo ID com conteúdo diferente é erro.
+Revisões e originais são imutáveis; correções de resultado criam novo ID + supersedes_id.
+O novo importador valida tudo antes de gravar. Na recepção de múltiplos ZIPs, cada ZIP tem sua
+própria transação: erro em um não desfaz os outros. Aprovação e integração continuam separadas.
+Imagens/guias são gerados localmente com Pillow; análise de vídeo continua local, um trabalhador.
+Não há chamadas a modelos/IA pagos nem consumo de tokens na operação dessas funções.
+
+8. REPOSITÓRIO
+Cliente local implementado; serviço remoto deve seguir REPOSITORIO-MISSOES-v1.txt.
+Repositório separado do catálogo de navegação SigaBem, com autorização no servidor.
+Configuração inicial vazia de propósito: informar URL/chave publicável do projeto correto após
+implantação do contrato no Assistente de Campo. Não copiar credenciais nem bucket do SigaBem.
+Até essa implantação, arquivos ZIP locais são o fluxo disponível de ponta a ponta.

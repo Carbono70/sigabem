@@ -1,0 +1,39 @@
+CAPAS DO ACERVO — 15/11/2026
+
+Autorização humana no chat do Editor: diretório/categoria Capas no acervo ligado
+ao mapa, disponível automaticamente para escolher a foto ilustrativa do pacote.
+Pasta: dados/repositorio-midias/fotos/capas. Categoria raw media_repository:
+categories ['capas']. Não exige GPS, azimute ou inclusão como foto no mapa.
+
+Editor fornece GET /api/media-repository/covers, contrato sigabem.cover-images/1,
+project_id/project_revision/items; descritores source_id/source_revision/media_hash,
+name/caption/credit/license/category/available/media_url. Scan POST limitado à
+pasta Capas, com token e expected_project_id conferido sob lock. Exportação
+GeoJSON gragoata.cover_images e ZIP manifest.cover_images, originais em media/hash.
+
+Empacotador: etapa02 Imagens do mapa, seletor Foto do mapa. Ao abrir/atualizar,
+consulta categoria e faz scan restrito; não precisa reimportar GeoJSON para ver
+novas capas. Não escolhe ou substitui a foto atual automaticamente. Exige que o
+Editor aberto corresponda ao project_id da fonte congelada. Catálogo e imagens
+são acessados pelo backend via loopback fixo; só busca hashes do catálogo.
+
+Ao salvar escolha de uma capa, copia bytes verificados por SHA256 e normaliza
+para o contrato existente JPEG1600x900, sem recortar nem alterar o original.
+Armazena origem por projeto/source_id/revisão/hash e mantém a imagem escolhida
+localmente; exportar pacote não depende de o Editor estar disponível depois.
+Não altera ícone, caminhos, revisões de textos ou áudios. Seleção usa a API já
+existente map_media; não exige alteração ou publicação do aplicativo.
+
+Sem Editor disponível, oferece capas do catálogo congelado com bytes do ZIP
+portátil ou originais já copiados. Fonte sem bytes não inventa disponibilidade.
+Limites seguem a biblioteca: JPEG/PNG/WebP estático,10MiB,30milhões de pixels;
+derivado JPEG1600x900 até2MiB. Metadados EXIF não passam ao derivado.
+
+Validação:149testes Python aprovados; QA isolado com imagem sintética confirmou
+oferta automática, escolha explícita, proveniência e preservação da foto anterior.
+Na instalação real, o scan encontrou7fotos adicionadas em paralelo pelo usuário,
+catalogadas na revisão2470. Nenhuma imagem fictícia foi inserida no acervo real.
+Consulta/scan preservou arquivo do projeto e a seleção do Empacotador.
+Evidências em dados/empacotador/qa/map-covers-browser-report.json e
+map-covers-live-report.json. Serviço local ativado após verificar fila ociosa.
+Nenhum pacote ou aplicativo publicado.

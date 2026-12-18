@@ -1,0 +1,60 @@
+ACEITE FÍSICO — NÃO EXECUTADO POR AUTOMAÇÃO
+iPhone 13 Pro Max: Safari e PWA instalada. Android: navegador e PWA instalada.
+Registrar modelo, sistema/navegador, versão do app, espaço livre, data e agente.
+Usar projeto/contatos fictícios; nenhum envio real ao coordenador sem autorização.
+
+1. Importar fixtures-local-v2/missions-20-v2.zip com internet e depois em modo avião.
+Confirmar 20 missões independentes, imagens/linha disponíveis; nenhuma conta exigida.
+Executar 5, deixar 15 intactas e exportar 5 arquivos independentes.
+Conferir B-A: foto inicial no extremo B, contexto inicial do marco B.
+
+2. Recusar GPS/bússola/movimento. Percorrer todas as etapas e exportar.
+Repetir sem APIs disponíveis e com GPS ruim/antigo: não bloquear, não afirmar
+local confirmado, não preencher latitude/altitude/contagem por zero.
+Altitude negativa deve permanecer negativa e indicar elipsoide WGS84/aparelho.
+Passos estimados não são contagem nativa nem placas/metragem.
+
+3. Câmera traseira: preview playsinline, áudio desligado, orientação real,
+gravar 5–10 s inicialmente; conferir legibilidade; depois cerca de 60 s, sem corte.
+Medir tamanho/parâmetros efetivos. Marcar ocorrência durante captura e confirmar
+que aparece no tempo correto do clipe, sem texto/painel gravado nos pixels.
+Anexar vídeo nativo original e conferir sync=unknown e ausência de horário inventado.
+
+4. Alternar app, bloquear tela, simular chamada e negar câmera. Registrar os
+eventos e as partes efetivamente persistidas. Fechar/reabrir; não prometer que
+um contêiner interrompido fica reproduzível. Conferir recuperação e aviso.
+Testar armazenamento quase cheio em aparelho de ensaio: gravação deve avisar,
+preservar chunks já salvos e não dizer salvo se a transação falhar.
+
+5. Alertas ausentes: foto de contexto continua; close-up impossível não é exigido.
+Umidade mista e mudança no trecho ficam registradas sem inferência pela imagem.
+Evidência não obtida: motivo visível, restante exportável para coordenador.
+
+6. Preparar ZIP real próximo de 100 MB, registrar nome/tamanho/SHA256.
+Novo toque Compartilhar arquivo: escolher WhatsApp COMO DOCUMENTO ou e-mail.
+Cancelar antes de enviar; conferir arquivo/execução preservados. Repetir e
+comparar bytes/hash. A API resolvida não é prova de envio nem recebimento.
+Não enviar a contato real para o teste sem autorização específica.
+Repetir sem canShare, sem destino compatível, offline, com erro/interrupção;
+Salvar/Baixar deve continuar disponível sem trocar o ZIP por texto.
+
+7. Preparar e-mail: destinatário da missão e edição manual, assunto com segmento
+e execução, resumo codificado corretamente. Sem attach/attachment. Confirmar
+que a interface pede anexar arquivo salvo ou link; Gmail pessoal 25 MB é aviso.
+Rejeitar links blob:, file:, localhost, IP privado e URL com credenciais.
+Não presumir que share preenche destinatário nem informa qual app foi escolhido.
+
+8. Repositório: executar apenas após instalar infraestrutura em homologação.
+Conta sem confirmação/sem concessão não pode listar nem assinar download.
+Revogação deve surtir efeito no servidor. Cancelar download preserva acervo e
+execução. Expiração/rede/hash inválido/tamanho divergente não fazem commit.
+Logout mantém todas as missões e mídias offline. Nenhum resultado é enviado.
+
+9. Retorno: receber cada ZIP no módulo local compatível, conferir identidade,
+versões, fontes e mídia original. Reimportar sem duplicar. Em lote, arquivo ruim
+não desfaz os já recebidos. Revisar sem integrar automaticamente ao Mapa.
+O emissor/receptor local já passou pelo ensaio sintético em diretórios temporários.
+Ainda é necessário testar os arquivos produzidos pelo Assistente no aparelho real.
+
+Registrar cada caso como PASSOU/FALHOU/NÃO TESTADO com evidência e limitações.
+Teste em desktop/emulação NÃO satisfaz os itens de hardware e compartilhamento.

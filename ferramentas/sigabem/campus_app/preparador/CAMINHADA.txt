@@ -1,0 +1,36 @@
+CAMINHADA NO EMPACOTADOR — 08/11/2026
+
+Seção10 Caminhada, separada das missões táteis e do pacote de navegação.
+Submodos: Caminho acessível e Circulação geral. São objetivos de levantamento,
+não certificações. Nenhuma exigência de piso tátil, segmentos ou nós conectados.
+
+Escolher início e fim (iguais ou distintos), passagens ordenadas e opcionais,
+linha sugerida opcional. Também é possível nomear e marcar um ponto manual no
+esquema, sem criar feição no Mapa operacional. Pontos da fonte preservam
+feature_id; pontos manuais não o recebem. O mapa offline completo acompanha ZIP.
+Responsável obrigatório com identificação gerada se campoID estiver vazio;
+contato email opcional, sem endereço pessoal padrão. Sentido pode ser horário,
+anti-horário ou não especificado. Vídeo contínuo, sensores disponíveis e fotos
+opcionais de ocorrências são definidos pelo contrato compartilhado.
+
+Adaptador walking_missions.py chama tatil.walking.WalkingStore; armazenamento
+isolado workspace/walking-missions/<projeto>/walking.sqlite3. Missão imutável:
+criar novamente gera nova identidade. Reexportar a mesma seleção/base/título
+reutiliza os bytes pelo cache do emissor. ZIPs em workspace/mission-exports.
+Não há alteração de geometria, navegação, áudios, aprovações ou publicação.
+
+Contrato canônico: video_tatil/CONTRATO-CAMINHADA-v1.txt, envelopegragoata-field
+schema2, modulewalking versão1. Planejado separado do observado; GPS auxiliar,
+sem snap ou acessibilidade automática. Recepção e análise pertencem ao receptor
+compartilhado; esta seção apenas cria/exporta missões.
+
+Testes: testes de domínio com quatro combinações (2submodos×aberto/circuito),
+zero nós nosPOIs/piso_tatilfalse, ordem, imutabilidade do projeto, corrupção de
+fonte/pontos, exportação real validada e repetição byte-idêntica. UI isolada:
+circuito, reordenação de passagens, ponto manual, exploratória sem passagens,
+export/download e preservação dos dados de navegação. Seis regressões de missões
+táteis passaram. Não houve coleta real nem publicação.
+
+Fixture de integração: verification/walking/fixture/report.json e ZIP indicado.
+Cinco missões sintéticas, incluindo exploração sem waypoints nem linha sugerida.
+O arquivo é exclusivamente de teste; nunca publicar/distribuir como missão real.

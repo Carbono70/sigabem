@@ -1,0 +1,125 @@
+SigaBem — Campus do Gragoatá, Universidade Federal Fluminense (UFF), Niterói–RJ.
+
+DOCUMENTAÇÃO TÉCNICA CONSOLIDADA — 28/11/2026
+Abra dados/documentacao/sistema/05-empacotador-tradicional.html a partir da raiz instalada.
+O índice geral está em dados/documentacao/sistema/index.html e inclui
+explicações da implementação e referência integral do código com linhas.
+As instruções e entregas históricas abaixo permanecem preservadas.
+
+ATUALIZAÇÃO DO PREPARADOR: catálogo completo de POIs, seleção local por pacote
+e diagnósticos em português com original preservado. A fonte atual possui 55
+POIs. Busca de trajetos não se restringe a A/B/C; exportação ainda obedece ao
+validador atual do app. Generalizar os IDs de POI no app/contrato é pendência
+para o chat do aplicativo. Detalhes em preparador/LEIA-ME.txt.
+PREPARADOR LOCAL — 04/11/2026: implementado em preparador/. Iniciar pelo
+arquivo Iniciar-preparador-SigaBem.cmd na raiz (porta 8775). Manual e contrato:
+preparador/LEIA-ME.txt. Decisão posterior do usuário: mapa é fonte da verdade;
+roteiro fornecido era exemplo. O usuário monta os trajetos no módulo, apoiado
+por representação gráfica. Estúdio de voz separado, seletor hoje somente Ana,
+ritmo ajustável com padrão 1,15x e 10 passos. Essa autorização de ajuste de
+ritmo substitui a exigência anterior de velocidade invariável no preparador.
+Não altera aplicativo/editor nem publica pacotes. Exportações são de ensaio,
+com versão própria e validação pelo importador real do aplicativo.
+Nome adotado em 03/11/2026. Identificadores internos e documentos históricos preservados.
+
+CAMPUS ACESSÍVEL - INÍCIO DO PROTÓTIPO A/B/C
+
+Escopo desta entrega
+- Ferramentas locais separadas do editor do Mapa.
+- Leitura SQLite com mode=ro, query_only e transação consistente.
+- Exportação de recorte sanitizado, diagnóstico e candidatos cartográficos.
+- Geração incremental de amostras locais Piper pt-BR Faber, sem API.
+- ZIP de laboratório validado por hashes, ainda sem assinatura pública.
+- Solicitação concreta para criação do app Lovable preparada em lovable-pedido-para-aprovacao.txt.
+Projeto Lovable criado em 2026-11-03, somente com requisitos e contrato de importação, sem envio do mapa. Identificação em lovable-project.json. Prévia construída; 17 testes informados pelo Lovable. Validador do commit 946538f executado localmente contra manifest.json real: aprovado. Uso offline validado no build local de produção (Edge/Chromium); não validado na prévia Lovable ou em telefone.
+
+Execução nesta máquina
+No PowerShell, executar: & './campus_app/Preparar-prototipo.ps1'
+Isso lê a revisão atual do banco (incluindo WAL) sem escrever no original.
+Saídas em campus_app/build; cada execução atualiza somente estas saídas.
+O pacote continua em rascunho; não há opção de aprovação automática.
+
+Arquivos principais
+compile_map.py: grafo diagnóstico por nós consistentes/extremos idênticos; procura até 3 caminhos simples.
+generate_audio.py: carrega voz local uma vez, usa CPU, reaproveita arquivos por hash de texto/modelo/parâmetros.
+audio-texts.json: textos editáveis das amostras, não instruções físicas não validadas.
+package_bundle.py: gera e reabre ZIP, valida referências e hashes.
+build/diagnostico.html: resultados e recorte cartográfico.
+build/ouvir-amostras.html: ouvir as dez amostras no navegador.
+build/campus-abc-prototipo.zip: manifest.json e arquivos de áudio para futura importação.
+build/snapshot.json: fotografia sanitizada local dos dados de entrada; NÃO enviar este mapa completo ao Lovable.
+build/manifest.json: recorte para o aplicativo; candidatos não elegíveis para caminhada.
+
+Limites
+- Sem vistoria, referências semânticas aprovadas ou conexões de entrada confirmadas.
+- Nó próximo à entrada é hipótese de diagnóstico, nunca um conector criado automaticamente.
+- Grafo bidirecional é hipótese analítica; sentidos precisam de validação.
+- Distância é estimativa da polilinha e exclui os acessos pendentes. Tempo não é estimado.
+- Não encontrar várias alternativas no grafo exato não prova inexistência física delas.
+- Integridade por hash não prova autoria. ZIP sem assinatura serve ao laboratório, não à distribuição pública aprovada.
+- Frontend disponível na prévia Lovable; instalação PWA, importação e uso no celular precisam de validação. O mapa real será importado localmente, sem upload ao Lovable.
+
+Voz local
+Piper 1.3.0 e dependências estão em .venv, sem alteração do Python global.
+Voz: models/pt_BR-faber-medium.onnx e configuração; origem pública em huggingface.co/rhasspy/piper-voices.
+Motor: https://github.com/OHF-Voice/piper1-gpl (GPL-3.0).
+Modelo: https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_BR/faber/medium/MODEL_CARD
+Ficha local: models/MODEL_CARD.txt (conjunto de dados declarado CC0).
+Registrar hashes no índice; a licença dos componentes deve ser mantida ao distribuir ferramentas/modelos.
+As vozes Windows listadas falharam no ambiente. A ferramenta entregue utiliza Piper, não essas vozes.
+Compatibilidade: eSpeak do Piper falha em caminhos com acento no Windows; o script copia apenas o dicionário para diretório temporário ASCII e o remove ao concluir.
+Os arquivos de fala foram produzidos e verificados estruturalmente. Pronúncia/clareza aguardam audição e aprovação humana.
+
+Reinstalação em outro ambiente
+Criar venv Python 3.12 em campus_app/.venv, instalar requirements-lock.txt e baixar o modelo/configuração pelos links documentados.
+Não enviar chaves ElevenLabs; nenhuma chave é necessária.
+
+Testes
+Executar: & './campus_app/.venv/Scripts/python.exe' -m unittest discover -s campus_app -p test_pipeline.py -v
+Cobrem topologia sem snapping/cruzamento automático, nó inconsistente, alternativas simples, inelegibilidade de rascunhos, referências/caminhos inválidos e cache de áudio.
+
+Comparação de vozes locais
+Executar: & './campus_app/Comparar-vozes.ps1'
+Abrir: campus_app/build/voice-comparison/index.html
+Faber, Cadu e Jeff usam os mesmos três textos em voice-comparison-texts.json.
+As amostras ficam em diretórios separados; não substituem o áudio do pacote do app.
+Mesmo ajuste length_scale=1.10; volume aproximado por RMS com limite de pico, sem compressão.
+As fichas não documentam sotaque regional; avaliar pela audição, sem assumir que são cariocas.
+A página permite indicar preferência e salvar uma avaliação JSON. Não aplica a voz ao gerador automaticamente.
+Para experimentar geração de outros textos com uma candidata, usar generate_audio.py com --model e --out explícitos.
+O índice de áudio registra corretamente o nome do modelo selecionado. O padrão continua Faber.
+Baixar modelos exige internet; depois a geração/comparação e reprodução são locais, sem API ou créditos.
+
+VALIDAÇÃO INDEPENDENTE — 2026-11-03
+Relatório: verification/relatorio-validacao.html
+39 testes unitários e 28 verificações de navegador passaram.
+Cópia local de fontes: frontend-validation; dependências locais pnpm com lock próprio.
+A cópia não contém os ícones binários do Lovable; instalação PWA em telefone não validada.
+Offline testado no commit 7e597a96; final d54cc1e altera somente dependência de teste, rótulo Trajeto e documentação.
+Dados reais: importação e consulta dos seis sentidos/18 alternativas; dados sintéticos: orientação, modos, áudio e proteções.
+Os percursos reais continuam rascunhos sem instruções aprovadas para caminhada.
+
+Voz feminina para avaliação (03/11/2026)
+Dii adicionada à comparação local, com os mesmos três textos. Idade e sotaque carioca não documentados: o usuário deve avaliar o timbre jovem e a pronúncia. A voz padrão continua Faber.
+Fonte: https://huggingface.co/OpenVoiceOS/pipertts_pt-BR_dii
+Atribuição: TigreGotico Lda; distribuição OpenVoiceOS; licença CC BY-NC-ND 4.0, uso não comercial. Não adaptar o modelo nem a identidade vocal. Consulte models/dii-MODEL_CARD.md e models/dii-source.json para licença, revisão e hashes dos arquivos baixados.
+Para repetir as amostras sem serviço de IA ou créditos de API, execute Comparar-vozes.ps1. Após o download inicial, a síntese é local. Não há alteração artificial de altura da voz.
+
+ROTEIRO CONCISO E DETALHAMENTO — 03/11/2026
+Fonte editorial compartilhada: pilot_content.py. Usa nomes atuais do mapa; não altera o banco do mapa.
+Executar Atualizar-audios-teste.ps1 para gerar o pacote e a página de escuta localmente, sem API de voz.
+Pacote: build/interface-test-ab/SigaBem-teste-interface-A-B.zip, versão 0.3.2237-1 nesta revisão.
+Importar pela seção Mapa do aplicativo, após encerrar eventual sessão anterior. A sessão mantém a versão com que foi iniciada.
+Cinco trechos têm narração resumida; 14 segmentos têm instruções individuais. O avanço depende de confirmação manual.
+Despedida em áudio separada, somente ao finalizar opcionalmente. Preferência pelo leitor de tela desativa gravações.
+Biblioteca gerada: build/interface-test-ab/pontos-de-interesse.json. Nomes e descrições vêm do mapa; descrição ausente permanece não informada.
+Trechos usam bifurcação em T e bifurcação em Y; cruzamento é reservado a encontros de quatro ramais, não presentes neste roteiro.
+Classificação em Y antes da rampa e referências de curvas são inferências editoriais a conferir em campo.
+Página com as vozes Faber e Dii: build/pilot-ab-v1/index.html. O pacote do app mantém Faber.
+Pacotes/arquivos antigos de compartilhamento por WhatsApp são históricos e não são atualizados por este comando.
+
+
+VOZ APROVADA EM 04/11/2026: ANA
+Ana é o nome de apresentação da voz F3 do Supertonic 2, com velocidade 1,15x e 10 passos de síntese. Escolha aprovada para os próximos áudios; configuração em voice-selection.json. A seleção substitui as preferências históricas registradas acima. Os bundles publicados ainda não foram regenerados com Ana. A correção de pronúncia de campus permanece pendente de escolha.
+
+POLÍTICA CONFIRMADA: a partir de 04/11/2026, usar exclusivamente Ana (Supertonic 2, F3, velocidade 1,15x) em toda nova geração de áudios e bundles. Não usar os geradores legados Faber/Dii para novas entregas nem substituir a voz automaticamente em caso de falha. Os bundles anteriores permanecem históricos.

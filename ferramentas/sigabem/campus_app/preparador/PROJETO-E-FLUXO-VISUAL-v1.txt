@@ -1,0 +1,52 @@
+PROJETO E FLUXO VISUAL — implementação local de 14/11/2026
+
+Contrato de armazenamento: sigabem-preparation-project/2.
+Mapa, identificação e apresentação pertencem ao projeto compartilhado.
+preparation.modules.visual.data guarda seleção, trajetos, textos, configurações,
+partição, revisões e associações de áudio. mobility/circulation são apoios
+reservados; photos é recurso reservado. Nenhum deles anuncia capacidade ativa.
+As propriedades visuais na raiz da resposta HTTP são adaptadores da interface;
+o arquivo canônico mantém os dados uma vez, dentro do módulo visual.
+
+Entrada principal: etapa 00, Projeto e fluxo visual.
+Ordem: mapa e informações; localidades; interconexão; trajetos e alternativas;
+descrições; partição e exceções; roteiros; áudios; revisão e exportação local.
+Descrições gerais e resumos são revisados antes dos roteiros por trecho.
+A partição oferece grau de reúso e exceções justificadas, preserva fronteiras
+obrigatórias e exige referências. Papéis inicial/intermediário/final pertencem
+à sequência de cada trajeto; um trecho isolado possui papel single.
+Textos de preparação e chegada usam navigation_texts e vínculos existentes.
+Textos de área/localização ainda sem vínculo executável são rascunhos internos;
+não autorizam localização por sensores ou instruções físicas por si mesmos.
+
+Cada aprovação registra responsável, data e impressão digital das dependências.
+Mudanças anteriores tornam as aprovações seguintes desatualizadas, sem apagar
+textos, gravações ou histórico. Áudios exigem especificação e hash atuais e
+revisão de escuta explícita. Esta preparação conserva os bloqueios de campo e
+de navegação existentes; aprovação editorial não certifica passagem física.
+
+Compatibilidade: ZIP schema_version 2 existente. Campos adicionais preparation,
+visual_subgraph e routes[].section_roles informam a proveniência da preparação.
+O aplicativo existente mantém a leitura dos pacotes antigos. Nenhuma alteração
+ou publicação no Lovable foi necessária para consumir este contrato.
+Mapa: importar exportação integral atômica; congelar revisão/hash no projeto.
+Catálogo de fotos preserva metadados; não supõe arquivos de imagem presentes.
+
+Migração: projetos legados continuam intactos. Criar cópia no novo fluxo gera
+novo ID, pacote distinto, backup e origem com SHA256. As revisões antigas são
+conservadas, mas as novas etapas começam pendentes, sem aprovação presumida.
+Projeto de revisão copiado: f3ed864672bd490b, fonte r2436.
+Original preservado: 87c616201aa5da97 (comparação de bytes/SHA256 confirmada).
+Outros projetos e fontes não foram migrados automaticamente.
+
+Validação: 129 testes Python aprovados. Ensaio isolado no navegador percorreu
+todas as etapas, cópia de legado, revisões explícitas e ZIP local sem erros JS.
+O áudio desse ensaio é sintético/silencioso: não é validação de pronúncia/campo.
+Chat do app verificou também a importação real de fixture do produtor,
+integridade das gravações, preservação dos extras e compatibilidade legada.
+Chat do editor confirmou exportação integral e ausência de necessidade de
+alteração concorrente no mapa. Nenhuma fonte cartográfica foi modificada aqui.
+Evidências em dados/empacotador/qa/project-flow-browser.report.json,
+project-flow-activation.json e producer-visual-workflow-local.json no app.
+Empacotador reiniciado pelo Hub após health.busy=false e ausência de jobs ativos.
+Nenhum pacote enviado ao repositório e nenhum app publicado.

@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),A=require('../web/adjustments.js');
+const route=(id,c,data={})=>({id,kind:'feature',data:{type:'route',geometry:{type:'LineString',coordinates:c},...data}});
+const records=[route('a',[[0,0],[10,0]]),route('b',[[5,0],[5,5]]),route('isolated',[[30,0],[40,0]],{piso:'Concreto',estado:'Bom',slope_grade:'nenhum'}),route('near',[[40.09,0],[45,0]]),route('far',[[45.2,0],[49,0]],{rampa:true}),route('cross',[[2,-2],[2,2]]),route('ai',[[90,0],[91,0]],{status:'proposto por IA'}),route('edited-ai',[[95,0],[96,0]],{status:'proposto por IA'}),{...route('deleted',[[49,0],[60,0]]),deleted:true}];
+const before=JSON.stringify(records),sets=A.build(records,p=>p,['ai']);
+assert(!sets.disconnected.has('a'));assert(!sets.disconnected.has('b'));assert(!sets.disconnected.has('isolated'));assert(sets.disconnected.has('far'));assert(sets.disconnected.has('cross'));assert(!sets.disconnected.has('deleted'));
+assert(!sets.floor.has('isolated'));assert(!sets.condition.has('isolated'));assert(!sets.slope.has('isolated'));assert(!sets.slope.has('far'));assert.deepEqual([...sets.ai],['ai']);assert.equal(JSON.stringify(records),before);
+assert.deepEqual(A.crossbar([[0,0],[10,0]],1),[[5,-7],[5,7]]);
+assert.deepEqual(A.crossbar([[0,0],[0,10]],1),[[7,5],[-7,5]]);
+assert.equal(A.key('view-adjustments-floor'),'floor');assert(!A.virtual('rotas'));
+const fixed=structuredClone(records);fixed[0].data.piso='Asfalto';assert(!A.build(fixed,p=>p).floor.has('a'));
+const enabled=new Set(['floor','disconnected']);
+assert.equal(A.activeKey(records[0],enabled,sets),'floor');
+assert.equal(A.activeKey(records[4],enabled,sets),'disconnected');
+enabled.delete('disconnected');assert.equal(A.activeKey(records[4],enabled,sets),'floor');
+enabled.clear();assert.equal(A.activeKey(records[4],enabled,sets),null);
+assert.equal(A.activeKey(records.at(-1),new Set(['floor']),sets),null);
+assert.equal(JSON.stringify(records),before);
+console.log('PASS: diagnostic sets, connectivity, immutable data, crossbar and independent overlay priority.');

@@ -1,0 +1,98 @@
+COMPATIBILIDADE DO REVISOR — atualização 06/11/2026
+
+Substitui os pontos divergentes do perfil inicial CONTRATO-IMPORTACAO-v1.txt
+e o diagnóstico ALINHAMENTO-APP-2026-11-06.txt. Esses documentos permanecem
+como histórico; o código atual aceita também o perfil antigo sem conversão
+dos ZIPs nem alteração dos relatos/decisões já armazenados.
+
+REFERÊNCIA
+campus_app/frontend-validation/docs/REVIEW-CONTRACT-v1.md e export.ts, lidos
+nesta rodada. O contrato sincronizado define author opcional como remetente declarado.
+As extensões de categorias/prédios seguem a solicitação explícita de alinhamento.
+Foram alterados apenas arquivos do Revisor. Não foram alterados APP, Empacotador,
+Editor, esquemas originais compartilhados ou dados do mapa.
+
+IMPORTAÇÃO ATUAL
+- integridade.json do APP: schema_version 1 e files[path,bytes,mime,sha256].
+  Também aceita o dicionário caminho→hash do perfil preliminar.
+- session_id e identidade/hash/revisão de fonte nulos permanecem desconhecidos.
+  Não são fabricados; comparação sem campus_id conhecido é recusada.
+- Fotos do APP são incluídas por contrato, sem exigir availability. Valida hash,
+  bytes, assinatura e MIME PNG/JPEG/WebP/GIF. Ausência de foto incluída falha.
+- resources.schemes e review/index.json precisam corresponder aos arquivos.
+  Mesmo scheme_id/version pode coexistir com hashes diferentes; seleção por
+  hash exato. Contexto com esquema sem marcação também é exibido.
+- resources.audio é preservado no ZIP; apresentação por referências capturadas
+  de seção/instruções, com ausência explícita e sem atribuir hashes por ID apenas.
+- Grade comparada semanticamente: columns/rows/fixed; metadados de rótulos
+  adicionais no snapshot não invalidam location gerado pelo APP.
+- Integração verificada com cópia do ZIP do exportador APP (anotação e foto
+  sintéticas, esquema real A→B), guardada em examples/APP-EXPORT-SINTETICO.zip.
+  Não representa coleta de campo nem foi importada no acervo de uso.
+
+CATEGORIAS
+Novos rótulos de apresentação/filtro, sem alterar os valores originais:
+poi_condition — Ponto de interesse (defeito, bueiro, obstáculo)
+script — Erro no roteiro (omissão, pontos inexistentes)
+audio — Problemas no áudio (dicção, inteligibilidade)
+observation — Outros
+map_error — Erro no mapa (legado), continua legível/exportável.
+Categorias preliminares também permanecem aceitas para arquivos antigos.
+O Revisor não cria anotações nem reclassifica automaticamente seus relatos.
+
+LOCALIZAÇÃO E PRÉDIOS
+method cell continua área com posição null. pointer/keyboard legados preservam
+posição e incerteza, com aviso textual; não são convertidos para célula-área.
+Os controles Trajeto/Trecho alteram apenas viewBox; zoom altera tamanho visual.
+Grade e posição são globais e imutáveis. Recorte pode deixar a marcação fora da
+janela; a interface informa isso. Não recalcula C4 em função do recorte.
+building_context_version:1 e buildings opcionais. Cada prédio deve fornecer
+building_id, name, original_geometry Polygon/MultiPolygon e normalized_polygons.
+Validação de anéis fechados, finitos, coordenadas normalizadas, contagem e
+estrutura de polígonos/anéis/vértices. Silhuetas são caminhos SVG gerados
+localmente com fill-rule evenodd, mantendo vazios internos. Ausência é válida;
+não desenha retângulos substitutos nem infere prédios. Não executa SVG importado.
+Lista textual de nomes acompanha as silhuetas. Fixture de prédios é sintética
+e identificada como tal; não altera fontes reais.
+
+DEDUPLICAÇÃO E PRESERVAÇÃO
+Identidade semântica ignora APENAS paths de transporte em fotos/áudios e
+context.scheme. Mantém IDs, hashes, texto, localização e dados de captura.
+Identidade de fonte por captura prevalece sobre a agregação do envelope;
+null explícito não é enriquecido por outro relato. Alterações reais continuam
+conflitos. Correspondência semântica também consulta registros antigos sem
+reescrever suas chaves, seus originais ou suas decisões.
+Cada ZIP recebido continua íntegro no acervo, com proveniência adicional.
+Mudança no nome de arquivo recebido não cria autor nem altera o relato.
+
+REMETENTE — IMPLEMENTADO
+review.json.author é opcional; quando presente, aceita exclusivamente:
+{display_name: string, verification: "declared/unverified", role: "sender"}.
+Nome não branco, até 80 caracteres NFC, sem caracteres Cc/Cf. Conteúdo inválido
+é recusado antes de gravar; não normaliza nem reescreve evidência recebida.
+Não aceita email, user_id, token ou outros campos extras em author.
+O nome fica associado à exportação recebida (provenance), não à autoria do
+relato nem ao revisor. Vários remetentes para a mesma anotação são preservados
+sem duplicação ou conflito falso. A tela exibe o nome como texto seguro, com
+aviso de declaração não verificada; o relatório e decisoes.json conservam
+cada proveniência e os ZIPs originais. Arquivos antigos sem author mostram
+"Remetente não informado". Não se infere nome pelo filename.
+Nome seguro do ZIP, created_at e exporter são metadados independentes:
+permanecem no envelope original sem substituição por nome ou data do arquivo.
+
+LIMITAÇÕES MANTIDAS
+Sem multipart, correção automática, regeneração de áudio, fusão de variantes
+ou importação automática de encaminhamentos pelos outros componentes.
+Validação de assinatura de foto não equivale a decodificação integral.
+Comparação geométrica é auxiliar, não prova equivalência completa de atributos.
+
+VERIFICAÇÃO
+39 testes Python passaram: regressões, fonte nula, ZIP do APP, reexportação de
+foto com caminho novo, edição conflitante, GIF, índices divergentes, múltiplos
+hashes de esquema, anéis inválidos/vazios e legado map_error/pointer. Incluem nomes ausentes/válidos/inválidos, limite
+de 80 caracteres, NFC, controles/formatadores, allowlist e múltiplos remetentes.
+Navegador Edge: importação/reimportação, persistência, exportação, filtros,
+foto GIF decodificada, fill-rule evenodd/anéis, área C4 fixa no zoom/recorte,
+desktop/mobile, ausência de erros JS e bloqueio de mutação sem sessão local.
+Testes usam bancos isolados em workspace/browser-test-*. Nenhum relato real
+foi inserido. Não houve ensaio físico nem certificação com leitor de tela.

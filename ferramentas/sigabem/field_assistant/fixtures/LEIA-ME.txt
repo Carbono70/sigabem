@@ -1,0 +1,6 @@
+EXCLUSIVAMENTE SINTÉTICO. Não publicar nem importar em produção.
+20 missões individuais, IDs opacos com /, A-B e B-A alternados.
+5 retornos independentes com fotos, cobertura full e vídeo pendente; 15 não executados.
+Um ZIP legado tem 2 segmentos na mesma missão. Os ZIPs reject-* devem falhar.
+Imagens são diagramas fictícios, não fotos/ortofotos do campus.
+Gerar novamente: python field_assistant/make_fixtures.py

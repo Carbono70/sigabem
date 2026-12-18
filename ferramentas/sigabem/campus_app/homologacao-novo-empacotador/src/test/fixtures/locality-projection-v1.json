@@ -1,0 +1,376 @@
+{
+  "synthetic_only": true,
+  "generated_by": "Python locality_projection from real Editor extraction fixture",
+  "pois": [
+    {
+      "id": "access",
+      "name": "Acesso access",
+      "rev": 1,
+      "source_node_id": "o",
+      "coordinates": [
+        0,
+        0
+      ],
+      "origin": true,
+      "destination": true,
+      "active": true,
+      "access_availability": "available",
+      "served_locality_ids": [
+        "building",
+        "unit1",
+        "unit2"
+      ],
+      "access_service_ids": [
+        "building-service",
+        "unit1-service",
+        "unit2-service"
+      ],
+      "source_metadata": {
+        "type": "poi",
+        "name": "Acesso access",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            0,
+            0
+          ]
+        },
+        "poi_origin": true,
+        "poi_destination": true,
+        "navigation_node_id": "o",
+        "navigation_enabled": "enabled",
+        "access_availability": "available"
+      }
+    },
+    {
+      "id": "target",
+      "name": "Acesso target",
+      "rev": 1,
+      "source_node_id": "d",
+      "coordinates": [
+        0.001,
+        0
+      ],
+      "origin": true,
+      "destination": true,
+      "active": true,
+      "access_availability": "available",
+      "served_locality_ids": [
+        "other"
+      ],
+      "access_service_ids": [
+        "other-service"
+      ],
+      "source_metadata": {
+        "type": "poi",
+        "name": "Acesso target",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            0.001,
+            0
+          ]
+        },
+        "poi_origin": true,
+        "poi_destination": true,
+        "navigation_node_id": "d",
+        "navigation_enabled": "enabled",
+        "access_availability": "available"
+      },
+      "locality_id": "other"
+    }
+  ],
+  "ready": {
+    "status": "ready",
+    "contract": {
+      "schema_version": 2,
+      "selection_policy": "same_list_for_origin_and_destination",
+      "localities": [
+        {
+          "id": "building",
+          "name": "Edificação de teste",
+          "type": "building",
+          "operational_status": "active",
+          "destination_selection": "excluded",
+          "direct_selection": false
+        },
+        {
+          "id": "other",
+          "name": "Outra localidade",
+          "type": "area",
+          "operational_status": "active",
+          "destination_selection": "included",
+          "direct_selection": true
+        },
+        {
+          "id": "unit1",
+          "name": "Unidade unit1",
+          "type": "unit_establishment",
+          "operational_status": "active",
+          "destination_selection": "included",
+          "direct_selection": true,
+          "building_id": "building"
+        }
+      ],
+      "accesses": [
+        {
+          "poi_id": "access",
+          "availability": "available",
+          "navigation_enabled": true,
+          "conditions": []
+        },
+        {
+          "poi_id": "target",
+          "availability": "available",
+          "navigation_enabled": true,
+          "conditions": []
+        }
+      ],
+      "services": [
+        {
+          "locality_id": "building",
+          "poi_id": "access",
+          "priority": "unknown",
+          "mode": "direct"
+        },
+        {
+          "locality_id": "other",
+          "poi_id": "target",
+          "priority": "unknown",
+          "mode": "direct"
+        },
+        {
+          "locality_id": "unit1",
+          "poi_id": "access",
+          "priority": "unknown",
+          "mode": "building_access",
+          "via_building_id": "building"
+        }
+      ],
+      "unit_groups": [
+        {
+          "locality_id": "building",
+          "unit_ids": [
+            "unit1"
+          ],
+          "allow_parent_access": false
+        }
+      ]
+    },
+    "issues": [],
+    "lineage": [
+      {
+        "kind": "locality",
+        "source_id": "building",
+        "source_sha256": "ca8c5f77e66347a89cedda9032cc3a3a77279cd7ed961761806ef3ba2a470fd1",
+        "destination_id": "building"
+      },
+      {
+        "kind": "locality",
+        "source_id": "other",
+        "source_sha256": "58cd41a28829cb6d0fbcafc7e48b4025ab76bd3824193e445fa473182b324af6",
+        "destination_id": "other"
+      },
+      {
+        "kind": "locality",
+        "source_id": "unit1",
+        "source_sha256": "49946a9fb8d080b71829b11070ceb635694bbe59efb3c518dbd3dbd04867cf5f",
+        "destination_id": "unit1"
+      },
+      {
+        "kind": "service",
+        "source_id": "building-service",
+        "source_sha256": "edfb257c862c52219acfccacf0194d816df3d8c702068a8456449924e58b7ea1",
+        "locality_id": "building",
+        "poi_id": "access"
+      },
+      {
+        "kind": "service",
+        "source_id": "other-service",
+        "source_sha256": "5e9a14d3160357ab1130ccce4bbabcf1bd5ea7e04f6f16f5cc798020a77d4faa",
+        "locality_id": "other",
+        "poi_id": "target"
+      },
+      {
+        "kind": "service",
+        "source_id": "unit1-service",
+        "source_sha256": "665a183948f6031b65fac9ab0a00cb0a74169d757250aa4a5daa27807183b29e",
+        "locality_id": "unit1",
+        "poi_id": "access"
+      },
+      {
+        "kind": "access",
+        "source_id": "access",
+        "source_sha256": "041e7eb056d43d90a186edd6e2cdf8f87f9dd7d54ccd77141f085e70fe921d13",
+        "destination_id": "access"
+      },
+      {
+        "kind": "access",
+        "source_id": "target",
+        "source_sha256": "fb3abea66d26182bc5f5fd39951877fb4a4988e80a97b611275efc8caed6a1ef",
+        "destination_id": "target"
+      }
+    ],
+    "selected_ids": [
+      "other",
+      "unit1"
+    ],
+    "required_features": [
+      "locality-navigation-v1",
+      "locality-units-v1"
+    ],
+    "min_app_version": "0.13.0",
+    "selection_meaning": "Somente IDs finais selecionados ficam disponíveis; ancestrais são suporte, sem expansão automática de unidades."
+  },
+  "blocked": {
+    "status": "blocked",
+    "contract": {
+      "schema_version": 2,
+      "selection_policy": "same_list_for_origin_and_destination",
+      "localities": [
+        {
+          "id": "building",
+          "name": "Edificação de teste",
+          "type": "building",
+          "operational_status": "active",
+          "destination_selection": "excluded",
+          "direct_selection": false
+        },
+        {
+          "id": "other",
+          "name": "Outra localidade",
+          "type": "area",
+          "operational_status": "active",
+          "destination_selection": "included",
+          "direct_selection": true
+        },
+        {
+          "id": "unit1",
+          "name": "Unidade unit1",
+          "type": "unit_establishment",
+          "operational_status": "active",
+          "destination_selection": "included",
+          "direct_selection": true,
+          "building_id": "building"
+        }
+      ],
+      "accesses": [
+        {
+          "poi_id": "access",
+          "availability": "available",
+          "navigation_enabled": null,
+          "conditions": []
+        },
+        {
+          "poi_id": "target",
+          "availability": "available",
+          "navigation_enabled": true,
+          "conditions": []
+        }
+      ],
+      "services": [
+        {
+          "locality_id": "building",
+          "poi_id": "access",
+          "priority": "unknown",
+          "mode": "direct"
+        },
+        {
+          "locality_id": "other",
+          "poi_id": "target",
+          "priority": "unknown",
+          "mode": "direct"
+        },
+        {
+          "locality_id": "unit1",
+          "poi_id": "access",
+          "priority": "unknown",
+          "mode": "building_access",
+          "via_building_id": "building"
+        }
+      ],
+      "unit_groups": [
+        {
+          "locality_id": "building",
+          "unit_ids": [
+            "unit1"
+          ],
+          "allow_parent_access": false
+        }
+      ]
+    },
+    "issues": [
+      {
+        "code": "access_navigation_unknown",
+        "poi_id": "access"
+      },
+      {
+        "code": "selected_locality_without_verified_access",
+        "locality_id": "unit1"
+      }
+    ],
+    "lineage": [
+      {
+        "kind": "locality",
+        "source_id": "building",
+        "source_sha256": "ca8c5f77e66347a89cedda9032cc3a3a77279cd7ed961761806ef3ba2a470fd1",
+        "destination_id": "building"
+      },
+      {
+        "kind": "locality",
+        "source_id": "other",
+        "source_sha256": "58cd41a28829cb6d0fbcafc7e48b4025ab76bd3824193e445fa473182b324af6",
+        "destination_id": "other"
+      },
+      {
+        "kind": "locality",
+        "source_id": "unit1",
+        "source_sha256": "49946a9fb8d080b71829b11070ceb635694bbe59efb3c518dbd3dbd04867cf5f",
+        "destination_id": "unit1"
+      },
+      {
+        "kind": "service",
+        "source_id": "building-service",
+        "source_sha256": "edfb257c862c52219acfccacf0194d816df3d8c702068a8456449924e58b7ea1",
+        "locality_id": "building",
+        "poi_id": "access"
+      },
+      {
+        "kind": "service",
+        "source_id": "other-service",
+        "source_sha256": "5e9a14d3160357ab1130ccce4bbabcf1bd5ea7e04f6f16f5cc798020a77d4faa",
+        "locality_id": "other",
+        "poi_id": "target"
+      },
+      {
+        "kind": "service",
+        "source_id": "unit1-service",
+        "source_sha256": "665a183948f6031b65fac9ab0a00cb0a74169d757250aa4a5daa27807183b29e",
+        "locality_id": "unit1",
+        "poi_id": "access"
+      },
+      {
+        "kind": "access",
+        "source_id": "access",
+        "source_sha256": "a1ad706fa2d5b81f2151102c74392821aa05b0d40307df0807b9ab7c366bc738",
+        "destination_id": "access"
+      },
+      {
+        "kind": "access",
+        "source_id": "target",
+        "source_sha256": "fb3abea66d26182bc5f5fd39951877fb4a4988e80a97b611275efc8caed6a1ef",
+        "destination_id": "target"
+      }
+    ],
+    "selected_ids": [
+      "other",
+      "unit1"
+    ],
+    "required_features": [
+      "locality-navigation-v1",
+      "locality-units-v1"
+    ],
+    "min_app_version": "0.13.0",
+    "selection_meaning": "Somente IDs finais selecionados ficam disponíveis; ancestrais são suporte, sem expansão automática de unidades."
+  }
+}

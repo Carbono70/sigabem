@@ -1,0 +1,26 @@
+import type {ReactNode} from 'react';
+import {afterEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {Route as Home} from '../routes/index';
+import {Route as MapChoice} from '../routes/orientacao';
+import {Route as AudioChoice} from '../routes/audio';
+import {syntheticManifest} from './navigation-fixture';
+import {DEFAULT_PREFS} from '../lib/prefs';
+const mocks=vi.hoisted(()=>({app:vi.fn(),navigate:vi.fn()}));
+vi.mock('@/lib/app-state',()=>({useApp:mocks.app}));
+vi.mock('@/components/map-information',()=>({MapInformation:()=> <p>Mapa escolhido sintético</p>}));
+vi.mock('@tanstack/react-router',async original=>({...await original<typeof import('@tanstack/react-router')>(),useNavigate:()=>mocks.navigate,Link:({children,to,search}:{children:ReactNode;to:string;search?:unknown})=><a href={to} onClick={e=>{e.preventDefault();mocks.navigate({to,...(search?{search}:{} )});}}>{children}</a>}));
+afterEach(()=>{cleanup();vi.restoreAllMocks();mocks.navigate.mockReset();});
+it('chooses map before support and requests audio preference before points without starting a journey',async()=>{
+ const setPrefs=vi.fn(),beginSession=vi.fn(),endJourney=vi.fn().mockResolvedValue(true);
+ const state={ready:true,pkg:{manifest:syntheticManifest()},prefs:DEFAULT_PREFS,session:null,setPrefs,beginSession,endJourney};
+ mocks.app.mockReturnValue(state);
+ const H=Home.options.component!,M=MapChoice.options.component!,A=AudioChoice.options.component!;
+ render(<H/>);fireEvent.click(screen.getByRole('button',{name:'Escolher mapa'}));
+ await waitFor(()=>expect(mocks.navigate).toHaveBeenCalledWith({to:'/orientacao'}));
+ cleanup();render(<M/>);expect(screen.getByText('Mapa escolhido sintético')).toBeInTheDocument();expect(screen.getByRole('heading',{name:'Escolha o tipo de apoio'})).toBeInTheDocument();
+ fireEvent.click(screen.getByRole('link',{name:'Orientação pelo caminho tátil'}));expect(mocks.navigate).toHaveBeenLastCalledWith({to:'/audio',search:{origin:'',destination:''}});
+ cleanup();render(<A/>);fireEvent.click(screen.getByLabelText('Meu leitor de tela'));fireEvent.click(screen.getByRole('button',{name:'Continuar'}));
+ expect(setPrefs).toHaveBeenCalledWith(expect.objectContaining({outputMode:'screen_reader',audioChoiceMade:true}));
+ expect(mocks.navigate).toHaveBeenLastCalledWith({to:'/pontos',search:{origin:'',destination:''}});expect(beginSession).not.toHaveBeenCalled();
+});

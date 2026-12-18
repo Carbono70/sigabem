@@ -1,0 +1,17 @@
+Perfis e reúso de áudio — contrato recorded-audio-playlists-v1
+
+A2: MP3 mono, 32 kbps, 44.100 Hz. A3: MP3 mono, 48 kbps, 44.100 Hz. A qualidade de entrega não muda voz, texto ou ritmo. O lote atual usa A3 e Ana/F3 a 1,15x.
+
+No Empacotador: Áudio e transporte do pacote > Qualidade do MP3 e Reúso das gravações. Textos inteiros mantém compatibilidade anterior; clipes por frases requer o consumidor 0.17.1 e a capability recorded-audio-playlists-v1. A mudança de modo exige gerar as referências correspondentes. Alterar somente A2/A3 reencoda o mesmo WAV; não exige nova síntese. As gravações anteriores são preservadas no cache por hash.
+
+As sequências não reescrevem textos. Cada parte guarda audio_id e separator_after. A concatenação exata de transcrição de clipe + separador reproduz o texto completo e seu SHA256 UTF8. Separadores não acrescentam palavras. IDs de clipes e sequências são disjuntos; uma parte só pode apontar a clipe físico, sem recursão. Repetições são permitidas e a duração total soma cada ocorrência. A entrega contém um arquivo por clipe efetivamente utilizado.
+
+O cache da síntese considera o texto exato, pronúncia, voz, modelo, ritmo e semente. A aprovação de escuta não passa automaticamente de uma referência a outra. O WAV original permanece; MP3 tem hash e perfil próprios. A reprodução local no Empacotador monta um WAV temporário em memória para prévia, sem adicionar duplicações ao ZIP.
+
+A homologação resolve as partes em ordem, cancela a fila ao mudar de conteúdo e só termina a referência lógica após a última parte. Nenhum fim de áudio confirma chegada ou avança a navegação. A pausa de áudio segue o limite anteriormente solicitado: duração real total superior a 60 segundos.
+
+Limites de entrega/importação permanecem 256 MiB ZIP, 512 MiB expandido, 5.000 arquivos. O pacote é validado pelo parser do app antes da entrega; não se aumenta limite para acomodar uma exportação. Fonte, geometrias e textos antigos não são migrados por selecionar A2/A3.
+
+Ferramenta build_reuse_package.py: cria cópia, prepara etapas, gera só clipes não encontrados no cache e salva checkpoints para retomada. --prepare-only permite concluir os clipes e aguardar o consumidor antes de exportar. Uma versão exportada nunca é sobrescrita. Revisão técnica automática do cadastro é explicitamente distinta de revisão humana, escuta e validação física. A liberação explícita de ensaio mantém rotas draft/eligible=false e todas as pendências físicas.
+
+Este trabalho de compressão/reúso não implementa o módulo de redação/normalização bloqueado na lista 3.

@@ -1,0 +1,26 @@
+ENSAIO DAS MELHORIAS APÓS TESTE DE CAMPO — 07/11/2026
+
+Dados sintéticos, sem alterar acervo real. Repetir em Android e iPhone.
+
+1. Localizar: ligar textos no enquadramento inicial, verificar nomes reais e
+   desligar; centralizar após arrastar; conferir preenchimento das edificações.
+   Pacote sem nomes deve explicar a ausência, sem inventar rótulos.
+2. Início e Fim: responder se há blocos. Conferir ordem ícones blocos/caminho.
+   Fotografar: um check só depois de salvar; aceitar: dois checks.
+   Tirar outra foto: original preservado, conferir estado da nova captura.
+   Sem blocos dispensa apenas foto específica; foto do caminho é obrigatória.
+3. Tentar avançar pelo rodapé e pelas abas com fotos ausentes/não aceitas:
+   não deve contornar requisitos. Rascunho pode ser salvo e retomado.
+4. Entrar em Filmar abre prévia, sem gravar. Iniciar só ao tocar no controle.
+   Parar permite reproduzir/aceitar. Gravar novamente preserva clipe anterior
+   e exige novo comando de início/aceitação, sem apagar suas ocorrências.
+5. Durante vídeo, ocorrência no topo: quando disponível, foto vinculada ao
+   clipe e segundo correto; quando indisponível/falha, marcação mantida e
+   aviso de que não houve foto. Acrescentar foto posteriormente.
+6. Parar enquanto foto está pendente; duplo toque; permissão negada; falta
+   de espaço. Nada deve indicar foto/vídeo salvo ou aceito antes da persistência.
+7. Rever coleta finalizada: navegar sem ligar câmera nem modificar evidências.
+8. Exportar ZIP e receber no módulo local temporário. Conferir clipes/fotos,
+   marcações e originais; reimportar deve deduplicar, sem alterar o mapa.
+
+Testes automatizados e câmera sintética não substituem estes testes físicos.

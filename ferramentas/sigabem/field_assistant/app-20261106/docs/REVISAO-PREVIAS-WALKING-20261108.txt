@@ -1,0 +1,36 @@
+Revisão das prévias Walking — somente prévia, 08/11/2026
+
+Causa confirmada: WalkingPanel reabria/hasheava todas tomadas e fotos após
+revision/takes mudar, incluindo salvamento de sensores. Substituído por hook
+useWalkingPreviews + cache WalkingPreviewCache. Chave: execução, vídeo exibido
+e estado, IDs das fotos visíveis; referência de cache: mídia/estado/hash/bytes/
+chunks. Notas, sensores e aceitação sem mudança dos bytes não recriam URLs.
+Vídeos de tomadas não exibidas não são carregados. Fotos já verificadas não
+são relidas ao anexar outra. Verificação tardia cancelada não cria URL; saída
+revoga as URLs pertencentes ao cache. Gates de aceitação/freeze/ZIP mantêm
+verificação fresca própria, não usam cache de apresentação como prova.
+
+Diagnóstico/preservação: opção Foto original verificada por ocorrência/foto,
+com nome legível e extensão. Usa verifiedBlob: foto recuperável só se candidato
+igual ao tamanho/SHA originais, <=32MiB, readonly. Bytes disponíveis sem
+certificação continuam separados para vídeo e fotos. Não reescreve hash/partes.
+
+Arquivos: src/components/walking/WalkingPanel.tsx, useWalkingPreviews.ts,
+src/lib/walking/preview-cache.ts, src/lib/walking/AGENTS.md,
+src/test/walking-preview.test.tsx, walking-photo-readonly.test.ts,
+tests/integration-walking/ui-mobile.py, roadmap.md.
+
+Testes focais: cache sem rehash, mudança de hash invalida, cancelamento tardio,
+rerender notas/sensores sem reler vídeo anterior, recuperação foto exata,
+diagnóstico readonly e divergência bloqueada. Browser Chromium 390x844:
+dois submodos, vídeo nativo canvas, nota durante reprodução e espera 4500ms
+(inclui sensores a cada2s): mesmo elemento/src, não pausado, zero loadstart.
+Foto original baixada idêntica aos bytes da imagem exibida. Parcial bloqueado
+e completo continuam exportando, GPS negado, share segundo toque mock.
+Screenshots: docs/testes/emp-walking-20261108/playback-stable-0.png e -2.png.
+
+Integração canônica já usa acceptable/reviewIssues, não completed como gate
+para freeze/prepare: permite skip/subsequência/arrived false, retake cria nova
+execução. Fixtures/ZIPs EMP entregues anteriormente permanecem intactos.
+Safari/iPhone físico e recepção Python externa não validados; sem publicação,
+backend/SQL ou dados operacionais. HEAD consultado d6bca341ab3e899ecb4dc22e587b4f63bc0576e4.

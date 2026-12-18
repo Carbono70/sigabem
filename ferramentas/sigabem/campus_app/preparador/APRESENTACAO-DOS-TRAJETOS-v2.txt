@@ -1,0 +1,20 @@
+Apresentação de trajetos — decisão humana de 15/11/2026
+
+Regra editorial da descrição geral e do resumo das alternativas:
+- estimativa total menor que 10 m: menos de 10 metros;
+- a partir de 10 m: aproximadamente N metros, arredondando à dezena mais próxima;
+- empates arredondam para cima: 15 → 20, 365 → 370;
+- exemplos: 237,8 → 240; 362,8 → 360.
+
+Implementação única em route_presentation_rules.estimated_distance.
+Inventário da regra: Trajetos → Regras de trajetos, item Apresentação da distância estimada.
+A regra não altera distâncias do grafo, critérios de recomendação, metadados numéricos, nem medidas específicas de deslocamento nos trechos.
+Aplica-se à geração de novas descrições e resumos. Uma descrição já vinculada permanece preservada; a leitura/importação de um projeto não reescreve roteiros ou áudios.
+
+Títulos novos usam route_presentation_rules.route_title. Separadores canônicos são U+2192 e U+00B7, sem recodificação genérica de nomes. A geração por localidades usava literais corrompidos; foi corrigida na origem. O pacote 1.0.0 permanece imutável.
+
+Contrato de nomes confirmado com o Editor: name usual, full_name extenso, short_name curto. O adapter do Empacotador converte full_name em descriptive_name no contrato do pacote. O App apresenta descriptive_name (name), com fallback e sem duplicação; não requer alteração de fonte cartográfica.
+
+App: melhorias de seleção de acesso único e omissão de valores ausentes pertencem ao consumidor de homologação. A omissão de desconhecido na apresentação não muda seu estado no cadastro nem concede disponibilidade/acessibilidade.
+
+Áudio: amostra 03 foi preferida pelo usuário. Amostra 04 ainda apresentou número ruim. Não houve autorização para regenerar áudios ou publicar um novo pacote nesta rodada.

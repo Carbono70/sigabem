@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gerar candidato com áudios — SigaBem</title><link rel="stylesheet" href="/style.css"><script src="/audio-builds.js" defer></script></head>
+<body><main class="wrap"><a href="/">Voltar à bancada</a><h1>Gerar candidato com áudios</h1>
+<p>Usa a versão registrada da preparação e sua configuração de voz. O resultado é um candidato para revisão, com caminhada bloqueada.</p>
+<form id="buildForm"><label for="preparationKey">Preparação registrada</label><input id="preparationKey" name="preparation_key" required pattern="[a-f0-9]{64}" size="64" autocomplete="off"><button id="startBuild" type="submit">Gerar candidato</button></form>
+<p>Os textos precisam estar preenchidos. A geração reutiliza gravações compatíveis e pode levar alguns minutos.</p>
+<section aria-labelledby="generationTitle"><h2 id="generationTitle">Andamento da geração</h2><p id="buildStatus" role="status" aria-live="polite">Selecione uma preparação na bancada ou informe sua chave acima.</p><p id="buildError" role="alert"></p><ul id="buildGaps"></ul><a class="button secondary" id="jobReport" hidden download="relatorio-geracao.json">Baixar relatório da geração</a> <a class="button" id="archiveDownload" hidden download="candidato-revisao.zip">Baixar ZIP candidato</a><details><summary>Detalhes técnicos</summary><pre id="buildDetails"></pre></details></section>
+<p>A conclusão da geração não aprova o pacote. A revisão dos roteiros, a escuta e a homologação continuam necessárias.</p>
+</main></body></html>

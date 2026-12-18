@@ -1,0 +1,8 @@
+// Read-only live verification. Uses the Editor currently supervised by the Hub.
+const assert=require('node:assert/strict');const {chromium}=require('../homologador/runtime/node_modules/playwright');
+(async()=>{const status=await(await fetch('http://127.0.0.1:8790/api/status')).json(),base=status.services.editor.url;const browser=await chromium.launch({channel:'msedge',headless:true});try{
+ const page=await browser.newPage(),errors=[],writes=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.method()==='POST')writes.push(r.url())});await page.goto(base);await page.waitForFunction(()=>typeof entities!=='undefined'&&entities.has('50282d83-c0ce-4de4-b7e3-fcae7ac89a0e'),null,{timeout:60000});
+ await page.evaluate(()=>{const road=[...entities.values()].find(e=>e.kind==='feature'&&e.data.type==='route'&&e.data.rua===true);focusMapEntity(road.id)});assert.equal(await page.locator('#vehicle-conditions').count(),0);
+ await page.evaluate(()=>focusMapEntity('50282d83-c0ce-4de4-b7e3-fcae7ac89a0e'));await page.locator('#vehicle-conditions').click();assert.equal(await page.locator('[name=vehicle_crossing]').count(),1);assert.equal(await page.locator('[name=vehicle_crossing_type]').count(),1);assert.equal(await page.locator('[name=parking_access],[name=vehicle_risk]').count(),0);assert((await page.locator('#modal-body').textContent()).includes('Cadastros anteriores preservados'));await page.locator('[data-value=cancel]').click();assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
+ console.log('LIVE PASS: streets have no question/form; paths have presence/type; legacy readable; no writes or browser errors.');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

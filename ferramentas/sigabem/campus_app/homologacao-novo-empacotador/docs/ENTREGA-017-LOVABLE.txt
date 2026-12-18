@@ -1,0 +1,111 @@
+SIGABEM 0.17.0 — FONTE LOVABLE ATUALIZADA; PUBLICAÇÃO PÚBLICA PENDENTE
+14/11/2026 — America/Sao_Paulo
+
+IMPLEMENTADO
+Fluxo 0.16 preservado: mapa, apoio tátil, mesma lista origem/destino, unidade
+quando houver, acesso, alternativas, confirmação de trajeto único, preparação,
+Iniciar, instruções por trecho, confirmações manuais, chegada ao acesso e Siga Bem.
+Narrativas 0.15 aprovadas/hash e preferência leitor/gravação preservadas.
+Transições 0.17 guidance-transitions-v1: validação de fonte/revisão/hash, registro
+canônico Python/proveniência, sentido e binding roteiro/trecho/instrução, marco,
+superfície, métrica/fonte/incerteza e revisão física/editorial. Draft/rejected
+nunca liberam orientação. Âncora interior não pode antecipar giro: requer divisão
+rastreável e nova instrução. Reviewed só no início orientado 0/1. Método tátil
+exige presença e não interrupção explícitas; método métrico exige piso_tatil=false.
+
+Player para no evento, sem usar áudio agregado que atravesse o bloqueio; o usuário
+confirma manualmente o marco/decisão/reencontro tátil. Essa confirmação não confirma
+chegada nem posição por sensor. Rever conteúdo não muda a última chegada confirmada.
+Acessibilidade física aparece separada: Acessibilidade física: há segmento
+cadastrado como não acessível. Nenhuma revisão de orientação altera acessivel=false.
+Sem conectores por snap, escala por peças presumida ou aprovação de campo inventada.
+Contrato em docs/GUIDANCE-TRANSITIONS-v1.md; doc congelado do produtor lido com
+SHA256 cb5f4a51f1eb128acc514d36fd459f8f48b3d4bae2467a342f6b3e2b794a5178.
+
+ATUALIZAÇÃO LOVABLE CONCLUÍDA NO CÓDIGO
+Projeto: d007bb20-22fd-4c22-87d2-84cbacac45c9.
+Editor: https://lovable.dev/projects/d007bb20-22fd-4c22-87d2-84cbacac45c9
+Prévia: https://id-preview--d007bb20-22fd-4c22-87d2-84cbacac45c9.lovable.app
+URL pública existente: https://sigabem-gragoata.lovable.app
+
+Fonte remota inicial: eedcbfb8cf688ef3bace146dd9535b3287e39d4b (0.11.0), árvore
+limpa conferida pela API e agente Lovable. Sem force push/rebase/sobrescrita cega.
+81 arquivos selecionados de código/testes/docs, hashes individuais conferidos:
+qa/sigabem-017-source.json, SHA256
+6c639a6f9e3ffdfed204f462be674e7d944ac168f90e8932791c8e93bddb7596.
+Aplicação commit b371986ffe6a5d91a4c225e2c57061259dfb4a7a.
+Patch final de método/superfície, 4 arquivos, SHA256
+e21b5954e0ee036099f13c536b2df862cd8672699e51e67e830f42de097051f0,
+commit 54aaad9aa57396ae86b4b9b036c76d1c82c690d3.
+Label físico e assert: HEAD FINAL 8f1b8fec176db7fd44b4ba18fd70c5f370045cae.
+src/lib/navigation.ts final SHA256
+1cbdddf35853728e008edce5a4dab8fe8b9d9f2778ad9eebe167999459a22720,
+igual no espelho após reconciliar apenas o espaçamento da linha de label.
+
+Preservados fora da lista: auth/Supabase, env/credenciais, brand/fontes/ícones,
+styles, menu/hidratação, mídia lazy, idb-store, __root__, backend/migrações e
+configurações/dependências. A plataforma havia atualizado seu próprio SDK para
+2.27.1 e previewAuthStorage gerado; essas mudanças remotas foram preservadas.
+Local permanece com runtime/dependências portáteis anteriores já testados;
+builds local/remoto foram conferidos separadamente (81/74 entradas PWA).
+
+VERIFICAÇÃO
+Local: suíte completa 460 aprovados, 1 opcional pulado, incluindo ZIP real r2423
+e fixture do produtor; TypeScript aprovado; build/PWA 81 entradas. Label final
+teve 34 testes dirigidos aprovados, sobrepostos. Logs tests-flow-017.log e
+build-flow-017.log. Não somar rodadas sobrepostas.
+Remoto: 458 testes aprovados, 3 opt-in sem arquivos locais pulados, typecheck e
+build/PWA 74 entradas. Após label final: 35 dirigidos e typecheck/build aprovados.
+QA remoto estático validou navegação/menu/hidratação e abertura offline.
+
+Edge nesta máquina, contexto novo: ZIP REAL r2423 importado, listas iguais,
+exclusões, RU/unidade/acesso, IACS/dois acessos, trajeto único somente consulta,
+recarga offline/integridade e 320 px sem overflow, zero pageErrors.
+qa/real-browser-flow-017.json e capturas real-preparation-017/real-offline-017.png.
+Transição operacional do produtor SINTÉTICA: aviso antes da instrução, sem chegada
+antes do ack, ack não muda índice físico, reload preserva ack, chegada final
+separada. qa/synthetic-guidance-browser-017.json; não é evidência de campo.
+
+PACOTES PRESERVADOS
+REAL r2423: dados/empacotador/exports/gragoata-ensaio-real-r2423-1.0.0.zip,
+SHA256 31d4d1a790053fdd7b5029e789c77f6aeb5704dad0d955155dabc211aeee2aaf.
+Fonte e61c7e608b4ae01eecf3ce85f2da6274b17c368157e935dd731441bdeb6f19e0;
+cópia projeto 53891fed292c68f7, origem fca3b1e2b440d721 rev3.
+109 localidades, 39 acessos, 2 trajetos IACS somente consulta, 2 WAV reais.
+Nenhum evento operacional novo: os 10 planos nativos N/O são drafts e ficam
+em relatório separado real-guidance-review-r2423.json. Não viram AppEvent.
+REAL r2422 anterior preservado, ainda aceito, sem regravar arquivos.
+Fixture SINTÉTICA synthetic-guidance-transitions-v1.zip, SHA256
+2f70e98bf5ecd35989b821f823b5974eab8160abe96ed8a4b77ee3a3b2c18b18,
+4 WAV silenciosos de teste, sem validação física ou aprovação operacional real.
+
+ESTADO EFETIVAMENTE DISPONÍVEL E IMPEDIMENTO
+Prévia remota responde 401 para visitante sem login do Lovable. Não se mudou
+visibilidade nem se extraiu autenticação. Versão 0.17 foi observada no navegador
+interno Lovable/build estático; commit e arquivos foram verificados por API.
+Navegador externo sem sessão encontrou a tela de login, registrado em
+qa/lovable-preview-verification-017.json. Não afirmar prévia anônima validada.
+
+URL PÚBLICA FOI LIDA em Edge isolado: HTTP200, texto visível Versão do aplicativo:
+0.11.0, zero pageErrors. Evidência qa/public-version-before-rollout-017.json e PNG.
+Portanto fonte 0.17 no Lovable NÃO significa 0.17 já pública.
+
+lovable_deploy_project FOI REJEITADO pela revisão automática:
+This would publish/deploy the Lovable app, but the user explicitly required no
+deployment in the approved plan and requested verification before any rollout.
+Não houve contorno por outra ferramenta/agente. O usuário já aprovou o plano
+plan--show diretamente, registrado via respond_to_approval; essa decisão não foi
+tratada como licença para ultrapassar a rejeição específica de publicação.
+O coordenador EMPACOTADOR centraliza a confirmação humana específica para publicar
+o App 0.17, HEAD final acima, na URL existente. Nenhum pedido paralelo foi aberto.
+Após aprovação explícita: publicar esse commit e verificar a versão na URL pública,
+sem publicar mapas/pacotes nem elevar drafts a conteúdo de orientação.
+
+LIMITES PRESERVADOS
+Sem caminhada real N/O/RU aprovada, sem giros/métricas/conexões fabricados,
+sem teste de leitor de tela físico ou celular. Revisão de trajetos/rascunhos,
+condições físicas e dimensões 224/226/228 continua necessária. Não presumir 25 cm.
+Listas distintas, localização ampla e sensores permanecem futuro.
+Não editados banco/mapa/arquivos do Editor ou Empacotador por este chat.
+
+Scope safety follow-up: remote HEAD a00af08a63be863e2da2acd333b8604df95f6928 verified via get_project ready/finished and read_file. Legacy absence or explicit physical_guidance only; topology-only/unknown/null/numeric scopes never operational. Existing physical gates preserved. Local and remote 24 directed tests, types and build passed (local81/remote74PWA entries). No deployment. Supersedes earlier final HEAD. Remote message umsg_01m7e9exjgefmrtdhn062883jq.

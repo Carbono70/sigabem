@@ -1,0 +1,56 @@
+# Evolução Assistente de Campo
+- [x] Paridade Walking: array EMP/email texto≤254, IDs/limites compartilhados, pontos coerentes, start/finish nas extremidades, referências/órfãos/colisões; fixtures reais e negativos, relatórios atualizados, compilação automática OK.
+- [x] Limites Python Walking recebidos em 08/11 09:50: textos, nomes seguros, quantidades, relógios, bundle data/revisão e campos opcionais aplicados; 329 testes e build automático OK. ZIPs/serialização aprovados intactos.
+- [x] Mapa Walking: GPS recente antes de gravar em camada ao vivo, um círculo de precisão, expiração sem dados fictícios e Centralizar prioritário na missão; 310 testes e browser móvel nos dois submodos, compilação OK.
+- [x] Revisão Walking: URLs estáveis sem rehash em sensores/notas, cancelamento tardio, fotos originais recuperáveis readonly no diagnóstico; browser confirma reprodução sem loadstart nos dois submodos, parcial/retake preservados.
+- [x] Fixture EMP Walking real: ZIP/vídeo verificados, 5 retornos Capture/controller/freeze/worker reais com base64/report, harness reexecutável e dois submodos móveis; 303 testes/compilação OK, recepção Python aguarda usuário.
+- [x] Caminhada v1 canônica integrada na prévia; testes, tipos e fluxo móvel real sintético/ZIP/oráculo passaram. EMP real recebido e ensaiado; compilação automática restaurada e confirmada OK em 08/11/2026.
+- [x] Caminhada local isolada: modelo/controlador, persistência, mapa offline, vídeo/ocorrências/fotos opcionais, retake/retry; 284 testes (13 novos), compilação e dois submodos em navegador móvel passaram; docs/ENTREGA-CAMINHADA-LOCAL-20261108.txt.
+- [x] Recepção externa Walking: usuário confirmou payload66cc813 no receptor Python e UI externa, cinco capturas com bytes originais; não reexecutada aqui.
+- [x] Foto guardada verificada visível antes de Aceitar em v3, separada da câmera; navegador móvel conferiu bytes originais nos dois extremos e B-A; 271 testes e compilação OK, sem contrato/publicação.
+- [x] Revisão v3: sensores reais, localização apenas etapa0, fila otimista por segmento/retry, ocorrência topo/intervalo, consulta vídeo/nomes e compartilhar/diagnóstico; 271 testes, tipos e browser móvel passaram, ZIPs anteriores intactos, sem publicação.
+- [x] EMPACOTADOR/PISO recebidos aceitos por parsers reais; quatro retornos com Capture/controller/finalize/prepare reais, H264 original e GPS negado em tests/integration-results-modes, ZIP/base64/fonte/script. Recepção Python dos novos retornos aguarda ensaio do usuário; sem UI/publicação/backend.
+- [x] Integração contrato3 nas quatro combinações nas rotas reais, mapas/fotos/condições/sensores, ledger/ZIP/retorno; 266 testes, tipos/compilação e navegador móvel com quatro ZIPs sintéticos, GPS negado; fontes EMPACOTADOR/PISO validadas, recepção externa dos retornos novos pendente; sem publicação/backend.
+- [x] Preparar eixos internos full/express e single/sequence, ledger local transacional e componentes isolados; 248 testes, tipos/compilação e browser móvel com MediaRecorder real sintético passaram; ligação contrato3 aguarda definição externa, docs/ENTREGA-PREPARACAO-MODOS-20261107.txt.
+- [x] Congelar STOP antes das escritas, compartilhar origem/fim com sensores e isolar retakes; 235 testes passaram, tipos e compilação OK, só prévia; docs/ENTREGA-RELOGIO-STOP-20261107.txt.
+- [x] Prévia: topo nas rotas/histórico/lista/execução/etapas/configuração, sem saltos em autosave ou ações; 224 testes, navegador móvel sintético e compilação OK; docs/ENTREGA-TOPO-20261107.txt.
+- [x] Prévia: Informar condições no Fim, condições explícitas obrigatórias/unknown, Outra/dimensão condicional, validação compartilhada e retorno livre; 221 testes, browser móvel/ZIP e compilação OK; docs/ENTREGA-CONDICOES-20261107.txt.
+- [x] Prévia: cores alerta/direcional independentes com Misturados/Outra/Não informado e genérica antiga intacta; 207 testes, ZIP roundtrip, browser móvel/consulta e compilação OK; docs/ENTREGA-CORES-BLOCOS-20261107.txt.
+- [x] Prévia: câmera automática início/fim com cancelamento/toggle; desenhos móveis 56px; novas vistorias completas só após etapas obrigatórias/finalização; testes, fluxo móvel/ZIP sintético e compilação OK; docs/ENTREGA-CAMERA-COMPLETA-20261107.txt.
+- [x] Exclusão individual confirmada/atômica e antirrecriação; datas locais/ordem, 185 testes e browser sintético/capturas, sem publicação nem dados reais apagados.
+- [x] Complemento Aceitar cinza: motivo durante operação, frozen somente leitura sem falsa ação; 10 testes focais/browser/captura e compilação OK, causa no aparelho não confirmada.
+- [x] Revisão de fluxo: Alerta/Direcional local-only, autosave/retry, refresh mídia após falhas STOP/save e aceite/retomada; 174 testes, browser/ZIP/capturas e compilação OK, só prévia.
+- [x] Revisão Safari: cores sem filtro em editável/frozen claro/escuro; 40 hashes IndexedDB/browser e 80 Node versus WebCrypto corretos, 168 testes passaram, causa real ainda não reproduzida.
+- [x] Corrigir seleção tardia/duplo disparo de fotos por ocorrência, encerrar câmera e consultar diagnóstico por mídia; 158 testes e browser sintético com tracks encerradas.
+- [x] Revisão autorizada: integridade ZIP com falhas controladas, diagnóstico/preservação/supersedes, cobertura/cores/pendências/ocorrências; 149 testes e browser sintético, entrega 07/11.
+- [ ] Identificar causa do ZIP no Safari iPhone real — padrão recebido: cinco fotos >1MiB/2 partes divergentes, foto menor e vídeo verificados; faltam bytes/versão para reprodução física, nenhum hash divergente reparado.
+- [x] Regressão Localizar: pontos importados somente como texto, sem símbolos; 15 testes focais passaram, canvas/capturas Textos off/on com A/B/GPS inspecionados.
+- [x] Revisão pontual HEAD11b3ddfc: foto de ocorrência endpoint:null, rótulo Continuar com gate mantido; 136 testes, browser/ZIP e compilação automática OK.
+- [x] UX 07/11: mapa com nomes reais/preenchimento, gates locais de novas coletas, fotos aceitas e gravação explícita; 136 testes, browser com falhas/concorrência/frozen/ZIP idempotente, capturas e docs/ENTREGA-UX-20261107.txt
+- [x] Complemento PWA: orientação livre, workbox-window direto, destino client portátil, testes e limites documentados em docs/REVISAO-PWA-20261107.txt
+- [ ] Inspecionar artefatos/precache final remoto e repetir Windows/pnpm — artefatos automáticos não expostos no checkout; Windows indisponível
+- [x] Revisão 07/11: conservação canônica/legados, dimensão transitória e revisão frozen sem efeitos; 114 testes e browser dirigido (25,5/5, inválido bloqueado, unknown, seis telas zero escrita/câmera)
+- [x] Fluxo compacto: configuração reutilizável + Localizar/Início/Filmar/Fim/Condições/Revisar; migração de apresentação sem perda
+- [x] Complemento opcional: respostas textuais, categorias/fotos de ocorrências e referências de clipes excluídos
+- [x] Mapa vetorial único, câmera dominante, navegação protegida e salvar/enviar transacional
+- [x] 95 testes, navegador simulado/seis capturas, falhas quota/ZIP/interrupção e docs/ENTREGA-20261106.txt
+- [x] Teste cruzado dos novos campos/photo_ids em 5 ZIPs preservados e deduplicados no Python real — reportado pelo usuário em 07/11; não executado neste projeto
+- [x] Leitor module2 aceita identidade opcional ausente, rejeita projeto divergente; exportador intacto e testes de vínculos de fotos
+- [x] Correção temporal: orientação relativa real, elapsed/media em amostras/eventos/gaps, sync unknown honesto e testes dois clipes/ZIP
+- [x] Revisão UI: alertas por caminhada, rótulos pt-BR, mapa expansível, sensores/proximidade/eventos e retry obrigatório; 75 testes e fluxo dirigido câmera/erro/retry/ZIP
+- [x] Corrigir profile_version textual exato, catálogo CHECKS, steps:null e fixtures/testes sem regravar acervo
+- [x] Corrigir exclusão explícita de mídia interrompida, kinds B-A, GPS/telemetria e fencing lease; 10 testes focados e download dirigido com chunks preservados
+- [x] Alinhar repositório contrato 1: cliente/SQL não aplicado/prévia, descrições A-B, documentação e testes
+- [x] Alinhar emissor real: collection/locator/base/bundle, alertas e telemetria, fixtures/testes e navegador
+- [x] Contrato tátil 1/2, importação segura, fixtures e armazenamento isolado
+- [x] Roteiro, câmera/chunks, sensores opcionais e recuperação
+- [x] ZIP por execução, congelamento, compartilhamento e e-mail
+- [x] Repositório desativado, cliente e SQL separado
+- [x] Guia integração, testes automáticos e E2E simulado
+- [ ] Ensaio físico câmera/share 100 MB — depende dos aparelhos do usuário
+- [x] Catálogo mission_rules CHECKS/PROFILE_VERSION recebido; teste cruzado 20 missões/5 retornos reportado pelo usuário após correção local
+- [x] Recepção/deduplicação de 5 ZIPs com vídeo sintético 2s/PNGs e hash ZIP 104858203 bytes em Node confirmados pelo usuário; não físico
+- [ ] Auth/RPC/RLS/storage reais — infraestrutura desativada e SQL não instalado por instrução
+- [x] Versão do aplicativo consultável (build embutido, created_build local, diagnóstico JSON) — só prévia
+- [x] Fotos: bytes materializados ao gravar + recuperação verificada só por hash original (WebKit) — só prévia
+

@@ -1,0 +1,6 @@
+# Already available in the Python runtime used by Iniciar.ps1 on this computer.
+# Particionamento also uses bundled vendor/partition (Shapely, PyProj, NumPy, Certifi).
+reportlab==4.4.9
+
+# Prévia local das fotos HEIC na Galeria.
+pillow-heif==1.8.1

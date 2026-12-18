@@ -1,0 +1,74 @@
+MISSÕES E CROQUIS — 10/11/2026
+
+FLUXO
+Planejar missões inclui filmagens de segmento, trajetória e circuito. Use a
+seleção de segmentos, título e sentidos e o botão Salvar como missão de filmagem.
+As missões de circulação previamente combinadas aparecem com cartões de mapa.
+Receber coletas permite incorporar vídeos à missão, inclusive gravações anteriores
+ao cadastro. Analisar evidências abre os croquis; as ferramentas de contagem e
+pavimento ficam disponíveis em Vistoria profunda. /filming é somente um endereço
+antigo que redireciona para Receber coletas, sem menu separado.
+
+O painel /route?mission=ID também aceita missões do Assistente de Campo, com
+vídeos, análises já disponíveis, respostas do operador e sensores. Dados são
+adaptados para consulta sem reescrever contratos ou pacotes já emitidos.
+Os cadastros históricos continuam em seus bancos originais; a interface e a
+representação de análise são comuns. Não é uma migração de contrato do Assistente.
+
+CIRCUITO P E CORREÇÃO DE ESCOPO
+Fonte: output/pdf/piloto-rede-tatil-20261107/plano-coleta.json (Um piloto compacto).
+Sequência: 225, 226, 227, 228, 229, 230, 3, 4, 5, 6, 430, 7, 8, 9, 10, 11, 13, 224.
+Início na junção 224–225, seguindo por 225. Vídeo 07.58.18: 303,43 segundos.
+A análise 58ef7c95995acfcd-237bc46b pertence ao circuito inteiro, não ao 225.
+O resultado original é preservado. scope-correction.json registra a correção;
+API, título, biblioteca e exportação usam o escopo corrigido. O vínculo anterior
+fica em previous_binding. Avaliações do pavimento do mesmo SHA-256 são mantidas.
+
+MISSÕES RETROATIVAS
+P, M, A, B, C, D, E, F, G e H já estavam cadastradas e não foram duplicadas.
+P/B/E/G/H recuperam percursos documentados (18/25/19/9/6 segmentos).
+A/M/F são trajetórias; C/D são circuitos sem sequência documentada no plano.
+Esses cinco cadastros mostram contexto aproximado e pedem definição do percurso,
+sem atribuir segmentos por proximidade como se fossem o trajeto realmente filmado.
+Apenas o vídeo do P estava importado nestas dez missões de circulação.
+
+PROCESSAMENTO REUTILIZÁVEL, SEM TOKENS
+tatil/route_analysis.py agrega resultados existentes por identidade do vídeo,
+sem somar análises sobrepostas. Para um percurso conhecido, propõe instantes de
+junções usando ordem, extensão relativa do mapa, placas direcionais detectadas
+e proximidade temporal dos alertas candidatos. É uma hipótese, não identificação
+visual conclusiva. Revisar uma junção atualiza os intervalos e a distribuição
+estimada de contagens. Cortes dentro de um bloco de análise podem produzir
+contagens fracionárias: são alocações estimadas, não placas fracionárias físicas.
+
+O croqui principal é a referência cartográfica anotada. A vista parcial usa
+extensões nominais direcionais detectadas, preservando as direções do mapa.
+Não inclui profundidade dos alertas, lacunas ou compensação de erros. O retorno
+ao ponto inicial não é forçado e o desencontro é mostrado. Não é uma solução de
+reconstrução métrica completa nem deve ser aplicada ao mapa como medida final.
+Ângulos automáticos independentes, arranjos completos das curvas e localização
+métrica automática das ocorrências continuam não resolvidos nesta versão.
+
+VALIDAÇÃO
+A revisão normal concentra perguntas nas junções não localizadas e na cobertura;
+não obriga revisar todos os mosaicos da contagem. Confiança baixa é explicitada
+com o motivo, sem percentuais sem calibração. Confirmar uma associação temporal
+não torna a contagem ou o ângulo confiáveis automaticamente. Alterar o percurso
+invalida o uso das confirmações temporais anteriores; histórico permanece salvo.
+Ausência de GPS, bússola, elevação ou passos nunca bloqueia a filmagem/análise.
+Ocorrências sem posição métrica mantêm instante e segmento candidato, sem
+converter tempo diretamente em distância. GPS é mostrado com precisão informada.
+
+VERIFICAÇÃO E REVERSÃO
+Testes unitários: preservação de contagens, revisão por junção, conflitos de
+revisão, ausência de vídeo, separação de instante e distância, cadastro e revisão
+de filmagens, independência das avaliações geral e por quadro.
+Navegador: cartões das dez missões, P com 18 segmentos, seleção gráfica,
+vista parcial identificada, revisão dirigida, recebimento, análise e tela móvel.
+Dez coletas do Assistente testadas: oito análises reutilizadas; 206 e 429
+reprocessados sem contagem utilizável (relevos sem nitidez / faixa pequena ou
+inclinada). Falhas persistidas e exibidas como pendências, sensores preservados.
+Relatórios JSON
+em output/reorganizacao-missoes-20261110/segmentos.
+Backups anteriores à correção e relatórios das missões ficam em
+output/reorganizacao-missoes-20261110. Nenhuma geometria do Mapa foi alterada.

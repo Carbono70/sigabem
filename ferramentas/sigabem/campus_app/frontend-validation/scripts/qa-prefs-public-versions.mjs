@@ -1,0 +1,4 @@
+import {chromium} from '../../../homologador/runtime/node_modules/playwright/index.mjs';
+import {writeFile} from 'node:fs/promises';
+const browser=await chromium.launch({channel:'msedge',headless:true}),results=[];
+try{for(const origin of ['https://sigabem-homologacao.lovable.app','https://sigabem-gragoata.lovable.app']){const c=await browser.newContext({serviceWorkers:'block'});await c.route('**/*',async r=>{if(!r.request().url().startsWith(origin+'/')||!['GET','HEAD'].includes(r.request().method()))return r.abort();return r.continue()});const p=await c.newPage();const r=await p.goto(origin+'/preferencias',{waitUntil:'domcontentloaded'});results.push({origin,http:r.status(),version:await p.getByText(/Versão do aplicativo:/).innerText(),readOnly:true,noFilesImported:true});await c.close()}}finally{await browser.close();await writeFile('qa/route-preferences-public-versions.json',JSON.stringify(results,null,2))}console.log(JSON.stringify(results,null,2));

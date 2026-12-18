@@ -1,0 +1,11 @@
+Revisão final: 4b96948dfc23c94df8ce2a2c132c230aa975e403.
+Somente prévia; não publicada. Nenhum dado real alterado.
+Câmera automática nos extremos, botão Fechar/Reabrir, cancelamento de
+permissão pendente e descarte de streams tardios. Consulta sem câmera.
+Desenhos Alerta/Direcional ampliados para 56px no ensaio móvel.
+Pergunta sobre cobertura removida; novas vistorias recebem full apenas
+na finalização validada. Rascunho permanece unknown. Histórico preservado.
+Lovable reportou 202 testes / 27 arquivos, build automático e browser móvel
+sintético aprovados. Verificação local: 23 testes / 3 arquivos aprovados.
+Relatório técnico: app-20261106/docs/ENTREGA-CAMERA-COMPLETA-20261107.txt.
+Não houve ensaio físico Safari; diagnóstico anterior de hashes segue pendente.

@@ -1,0 +1,45 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{spawn}=require('node:child_process');
+const {chromium}=require('../../homologador/runtime/node_modules/playwright');
+const root=path.resolve(__dirname,'../../../..'),qa=path.join(root,'dados/empacotador/qa');fs.mkdirSync(qa,{recursive:true});
+const workspace=fs.mkdtempSync(path.join(qa,'guidance-browser-')),id=process.argv[2]||'87c616201aa5da97';
+fs.mkdirSync(path.join(workspace,'projects'));
+const source=path.join(root,'dados/empacotador/projects',id+'.json'),original=fs.readFileSync(source);
+fs.writeFileSync(path.join(workspace,'projects',id+'.json'),original);
+const proc=spawn(path.join(root,'runtime/envs/voz/Scripts/python.exe'),['-B',path.join(__dirname,'server.py'),'--port','8786','--workspace',workspace],{windowsHide:true,stdio:['ignore','pipe','pipe']});
+let browser;const result={isolated_workspace:workspace,page_errors:[],checks:[]};
+(async()=>{try{
+ for(let i=0;i<60;i++){if(proc.exitCode!==null)throw Error('Isolated server exited');try{if((await fetch('http://127.0.0.1:8786/api/health')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
+ browser=await chromium.launch({channel:'msedge',headless:true,args:['--no-first-run','--disable-background-networking']});
+ const page=await browser.newPage({viewport:{width:1280,height:900}});page.on('pageerror',e=>result.page_errors.push(e.message));
+ await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+
+ await page.goto('http://127.0.0.1:8786/');await page.locator('#projects option[value="'+id+'"]').waitFor({state:'attached'});await page.locator('#projects').selectOption(id);
+ await page.getByRole('heading',{name:'Localidades de origem e destino deste pacote'}).waitFor();
+ const originalProject=JSON.parse(original),cfg=originalProject.locality_configuration;
+ const named=name=>cfg.localities.find(l=>l.name===name||l.short_name===name).id;
+ const iacs=named('IACS'),ru=named('RU'),pics2=cfg.localities.find(l=>l.id==='locality/15244903-ad36-5508-ae7f-89c57c3ae5a9').id;
+ assert.equal(await page.locator('[data-poi-select]').count(),0);
+ await page.locator('#clear-localities').click();await page.getByText('Seleção de localidades salva. Refaça a interconexão para conferir esta seleção.').waitFor();
+ await page.locator(`[data-package-locality="${iacs}"]`).check();await page.waitForFunction(id=>window.document.querySelector(`[data-package-locality="${id}"]`)?.checked,iacs);
+ await page.locator(`[data-package-locality="${pics2}"]`).check();
+ await page.waitForTimeout(250);await page.locator('#test-interconnection').click();
+ await page.locator('#interconnection-result').getByText('2 destinos · 2 pares direcionados · 2 calculáveis · 0 pendentes.').waitFor();
+ result.checks.push('only selected localities participate in directed interconnection');
+ await page.locator(`[data-package-locality="${ru}"]`).check();await page.waitForTimeout(250);
+ await page.locator('[data-tab=routes]').click();
+ await page.locator('#origin-locality').selectOption(ru);
+ const unitOptions=await page.locator('#origin-unit option').allTextContents();assert(unitOptions.includes('Ref1')&&unitOptions.includes('Ref2'));
+ const ref1=cfg.unit_groups.find(g=>g.locality_id===ru).unit_ids.find(uid=>cfg.localities.find(l=>l.id===uid).short_name==='Ref1');
+ await page.locator('#origin-unit').selectOption(ref1);await page.locator('#destination-locality').selectOption(iacs);
+ assert.equal(await page.locator('#destination option').count(),3);
+ await page.locator('#find').click();await page.locator('[data-choice]').first().waitFor();await page.locator('[data-choice]').first().click();
+ await page.locator('#add-route').click();await page.locator('[data-section-text]').first().waitFor();
+ result.checks.push('RU requires unit choice','IACS accesses remain in detail','route retains locality and unit identity');
+ await page.locator('[data-tab=source]').click();assert(await page.locator(`[data-package-locality="${ru}"]`).isDisabled());
+ await page.reload();await page.getByRole('heading',{name:'Localidades de origem e destino deste pacote'}).waitFor();
+ const saved=JSON.parse(fs.readFileSync(path.join(workspace,'projects',id+'.json'),'utf8'));
+ assert.equal(saved.selected_locality_ids.length,3);assert.equal(saved.routes.length,1);assert.equal(saved.routes[0].origin_parent_locality_id,ru);assert.equal(saved.routes[0].origin_locality_id,ref1);
+ assert.deepEqual(saved.locality_configuration,cfg);assert.deepEqual(fs.readFileSync(source),original);assert.deepEqual(result.page_errors,[]);
+ result.checks.push('reload persists selection','map curation and production project unchanged','no page errors');result.ok=true;
+ await page.screenshot({path:path.join(qa,'locality-selection.png'),fullPage:true});fs.writeFileSync(path.join(qa,'locality-selection.report.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+ }catch(e){if(browser){const pg=browser.contexts()[0]?.pages()[0];result.body=await pg?.locator('body').innerText();result.error=String(e);fs.writeFileSync(path.join(qa,'locality-selection.failure.json'),JSON.stringify(result,null,2));}throw e;}finally{if(browser)await browser.close();proc.kill();}})().catch(e=>{console.error(e);process.exitCode=1;});

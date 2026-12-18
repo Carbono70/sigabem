@@ -1,0 +1,13 @@
+Imagens do mapa e declaração de compatibilidade — 2026-11-07
+
+Interface: etapa 08, Imagens do mapa. A biblioteca local é compartilhada entre projetos. O usuário escolhe ícone/foto e clica Salvar seleção neste projeto; sem seleção mantém o comportamento anterior. Upload não seleciona automaticamente. Trocar a imagem requer nova exportação/versão; nenhum ZIP existente é sobrescrito.
+
+Normalização com Pillow 11.3.0 (já usado pelas missões de campo): PNG/JPEG/WebP estático de até 10 MiB e 30 milhões de pixels. Ícone PNG512x512 com margens de20px, até1MiB; fotoJPEG1600x900 até2MiB. Imagem inteira proporcional, fundo branco na foto quando necessário, transparência no ícone. Sem recorte automático, distorção ou EXIF. Originais UFF preservados em campus_app/media-library/uff; fontes e licença em FONTES.txt. Foto histórica2016 CC0, marca UFF não é CC0.
+
+Biblioteca workspace/map-media: derivados porSHA, registros porhash dos metadados. Projeto guarda somente map_media_selection. Exportação anexa manifest.map_media schema_version1, icon/photo opcionais e arquivos assets/map-icon.png/assets/map-photo.jpg. Contrato consumidor: frontend-validation/docs/MAP-MEDIA-v1.md. Exportador confere bytes/hash/dimensões/formato e rejeita biblioteca alterada; consumidor isola mídia opcional inválida. Nenhuma alteração nas aprovações de navegação/escuta, textos, geometria, fontes ou áudios.
+
+Compatibilidade de catálogo: frontend-validation/docs/EMPACOTADOR-UPLOAD-compatibility-v1.md. Novos relatórios de exportação recebem publication_protocol=compatibility-v1. Inspeção exige SHA correspondente e deriva declaration do manifesto validado pelo importador real, nunca da versão do pacote. Usa wrappers reserve_distribution_upload_with_compatibility/reserve_distribution_upload_v2_with_compatibility com p_declaration separado. p_release mantém contrato estrito. Sem marcador/SHA correspondente: protocolo antigo, sem enriquecimento de publicação anterior. Relatório deve acompanhar ZIP para manter escolha de protocolo. Conflito não dispara downgrade automático. Finalização, cancelamento, retomada e resultado incerto preservados.
+
+Validação: teste isolado de navegador para biblioteca, previews, seleção, persistência/reload/upload e preservação de rotas/áudio. Testes de normalização/idempotência/alteração de arquivos e export com importador real. Testes simulados de RPC cobrem wrappers ZIP/multipart e conflito sem downgrade. Nenhum upload autenticado nem publicação nesta mudança.
+
+Fixture real de mídia (rota e áudio sintéticos): verification/map-media/fixture/exports/synthetic-uff-media-test-media-v1.zip. Exclusivamente teste, nunca publicar. Captura da UI: verification/map-media/library.png. Pacote Gragoatá Completo0.1.0 anterior permanece intacto.

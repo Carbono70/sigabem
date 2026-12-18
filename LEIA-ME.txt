@@ -1,0 +1,54 @@
+﻿SIGABEM PORTÁTIL - WINDOWS X64
+
+Documentação técnica atual: abra dados/documentacao/sistema/index.html ou
+consulte DOCUMENTACAO.txt para os guias e a referência integral do código.
+
+Leve esta pasta inteira para o outro computador. Ela contém o instalador,
+Python, Node, dependências instaladas, modelos locais e os dados do projeto.
+
+1. Transporte em NTFS ou exFAT, pois os ZIPs podem ultrapassar 4 GiB.
+   Instale em uma unidade NTFS com o espaço livre informado em pacote.json.
+2. Abra Instalar.cmd. A instalação padrão vai para %USERPROFILE%\Sigabem,
+   na pasta pessoal do usuário deste computador.
+   Para escolher outro destino, execute no PowerShell:
+   .\Instalar.ps1 -Destino 'D:\Sigabem'
+3. Aguarde a conferência de integridade, extração e configuração.
+4. Abra Iniciar-Sigabem.cmd dentro da pasta instalada. O Hub abre em 127.0.0.1:8790.
+   O Gêmeo digital fica em 127.0.0.1:8790/gemeo/.
+
+Na instalação, ferramentas/ guarda os aplicativos e modelos.
+runtime/ guarda Python, Node e bibliotecas.
+dados/ guarda mapa, mídias, backups, projetos do Empacotador, anotações,
+missões, vídeos, relatórios de homologação e a documentação do projeto.
+Os snapshots dos bancos SQLite são feitos pela API de backup do SQLite.
+O gêmeo digital leva o snapshot visual que já existe, com revisão própria.
+
+Abra Configurar.cmd depois de mover a instalação inteira. Ele refaz os
+ambientes e vínculos para o novo caminho. Para selecionar outra cópia completa
+dos dados, use Configurar.cmd --dados 'D:\Dados-Sigabem'.
+A transferência dos arquivos de dados para essa outra pasta é uma etapa manual.
+Use uma pasta nova na primeira instalação. Repetir o instalador retoma uma
+extração incompleta. Instalações concluídas mantêm os dados que passaram a usar.
+
+O Hub inicia Editor, Empacotador, Revisor, Vistoria e Artista. O Homologador
+executa sob demanda e usa as fontes de referência incluídas. Windows com Edge
+instalado é necessário para os ensaios de navegador do Homologador. A interface
+e o gêmeo precisam de um navegador com WebGL 2. O Codex é instalado e autenticado
+separadamente quando você quiser usá-lo para desenvolver o projeto.
+
+As configurações de conta, tokens, arquivos .env, caches, ambientes virtuais
+antigos e dados do perfil pessoal do navegador ficam fora do pacote.
+Os ambientes Python são recriados usando as bibliotecas incluídas.
+Os mapas, fotos e vídeos do projeto fazem parte do pacote. Trate a mídia de
+transporte como uma cópia dos seus dados locais.
+Rascunhos salvos somente no navegador precisam ser salvos/exportados antes
+de migrar. O perfil do navegador é próprio de cada computador.
+
+Consulte pacote.json para o inventário de arquivos compactados, espaço exigido,
+contagens e revisões dos bancos. Cada ZIP possui um manifesto de hashes.
+Os resultados antigos do Homologador são registros históricos e podem incluir
+falhas. A verificação da instalação confirma dependências e integridade.
+
+Para atualizar o snapshot do gêmeo, execute na pasta instalada:
+runtime\python\python.exe ferramentas\sigabem\gemeo-digital-demo\exportar.py
+O comando lê os caminhos configurados no Hub.

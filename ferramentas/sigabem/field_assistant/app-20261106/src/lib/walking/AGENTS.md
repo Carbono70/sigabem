@@ -1,0 +1,12 @@
+## Architecture rules
+- Walking v1 canonical validation and serialization live in walking/contract.ts and serialization.ts; immutable source missions and packages stay in the isolated walking database, never in tactile stores.
+- Walking missions.json reads the canonical top-level array emitted by EMP; the earlier wrapped preparation form remains readable without reconstructing source missions.
+- Walking validation uses shared exchange ID/archive limits, preserves permissive email text, and validates point identity and evidence ownership before import; additional Python-specific limits require literal supplied values rather than guessed restrictions.
+- Reuse Capture through its storage port, SensorSession and the STORE archive worker; never manufacture tactile missions or Work rows to own walking evidence.
+- Commands observe take clocks before asynchronous work and retain failed patches/events for explicit retry; only durable ordered manual passages advance progress, and reload never resumes a recording clock.
+- Original takes, chunks and marks are retained; freeze checks fresh selected media and revision fencing in one transaction after byte verification, while transport receipts are separate from frozen evidence.
+- Planned vectors and observed GPS use separate layers; accuracy-less fixes and source gaps break observed lines, never snap GPS or infer a required passage.
+- Live GPS reads gpsLast with a 15-second presentation freshness limit in a separate layer with one accuracy circle; it never creates evidence samples, and framing prefers mission coordinates over context/history.
+- Each canonical execution owns one accepted continuous recording; retry creates a new execution, while passage skips and arrival declarations determine partial status without inventing visits.
+- The route owns runtime disposal, not panel effect cleanup; development effect remounts must not permanently dispose a live Capture, while route departure/pagehide stops tracks and releases the owner lease.
+- Walking preview URLs are cached by displayed media identity and immutable saved state/hash/bytes/chunks; sensor/note revisions never trigger hashing, and cancellation prevents late ownership while freeze/export verify independently.

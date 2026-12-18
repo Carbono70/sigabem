@@ -1,0 +1,108 @@
+Ficha tátil do Editor — contrato aditivo v1, 09/11/2026
+
+Estado: implementado no código do Editor, não carregado no servidor em execução.
+Não reiniciar durante edições. Nenhum registro foi integrado ao banco real.
+Implementação executável: tactile_record.py; testes: tests/test_tactile_record.py.
+Exemplo: audit/ficha-tatil-v1-20261109/exemplo.json.
+
+Transporte e compatibilidade MapBridge
+Usar /api/operations, X-Local-Token, ID idempotente e expected_project_revision.
+Criar uma entidade kind=source, layer_id=null, expected_rev=0, data.type=
+tactile_segment_record e data.schema=gragoata.tactile-segment/1.
+O source antigo type=tactile_inspection e o campo tactile_inspection dos segmentos
+permanecem intactos e aceitos. Não migrar inferindo revisões ou aprovações.
+MapBridge deve oferecer a ficha como integração aditiva sem atualizar a rota.
+Aprovar a ficha não autoriza props.update(changes). O fluxo legado que atualiza
+atributos precisa continuar explicitamente separado e exigir sua revisão humana.
+
+Cabeçalho obrigatório
+project_id, segment_id, base_project_revision, base_segment_revision,
+record_version (inteiro a partir de 1), previous_record_id (null na primeira),
+created_at (ISO 8601), author, evidence (lista de {id, reference, ...}).
+Versões são fontes imutáveis: uma correção cria outro source, com versão seguinte.
+Revisão-base é checada na criação. Edições posteriores do segmento não apagam a
+ficha: ela permanece histórica e a interface sinaliza revisão diferente.
+Desfazer/restaurar/importar usa os mecanismos existentes. O exportador GeoJSON
+e o pacote portátil já transportam sources; não dependem da aparência no mapa.
+IDs de nós, arestas, marcadores e evidências dentro da ficha são referências
+históricas da base, não relações operacionais que devem ser reinterpretadas.
+
+Envelope de valor
+{value: valor ou null, source: field|map|automatic|reported|unknown,
+ reference: referência física/método/evidência não vazia,
+ uncertainty: número >=0 ou null, unit: unidade}
+Incerteza está na mesma unidade do valor. Null significa desconhecido, nunca zero.
+Metadados adicionais recomendados: evidence_ids, observed_at, instrument,
+method, software_version, confidence, limitations, distance_basis
+(surface|horizontal_projection), endpoint_landmarks e coverage.
+
+Separação principal
+observed: informações observadas/informadas/estimadas, sem efeito operacional.
+adopted: mapa de valores escolhidos após revisão. Cada envelope exige evidence_ids
+existentes na ficha e review={reviewer, reviewed_at, decision: adopted}.
+Adopted documenta a decisão; não aplica campos à rota. Não aceita geometry,
+nodeA, nodeB, crosswalk_id ou crosswalk_endpoint: topologia é proposta separada.
+lengths: exatamente map, field, automatic, cada qual envelope de comprimento m.
+O valor pode ser null; a fonte deve corresponder ao canal ou ser unknown/null.
+
+observed.spans: lista de intervalos {from_a_m,to_a_m,distance_reference,
+dimensions:{nome: envelope em m}, counts_by_type:{tipo: envelope em count}}.
+Exemplos de dimensão: tile_length, tile_width, joint_width, clear_width,
+left_margin, right_margin. Misturas são intervalos distintos, não uma média
+silenciosa. Contagens são inteiros >=0 ou null. Intervalos podem representar
+evidências sobrepostas, que exigem reconciliação antes de adotar um total.
+observed.counts_by_type: contagens totais por tipo, com fonte e incerteza.
+observed.occurrences: [{from_a_m,distance_reference,observation:envelope,...}].
+Pode incluir extent_m, side, video_sha256 e time_s. A permanece o extremo
+canônico, mesmo numa coleta B→A. Não converter tempo em distância sem fundamento.
+observed.color_reported e color_estimated: envelopes separados.
+observed.conditions: envelope; observed.surrounding_material pode descrever
+material sob a faixa e adjacente em observações distintas.
+
+Entorno e cobertura
+observed.environment ou spans[].environment: envelope cujo value é outdoor,
+covered_passage, pilotis, indoor, pending ou null. Cobertura pode variar no trecho.
+method=building_intersection é rejeitado como classificação. Interseção é apenas
+candidato: usar pending/ambiguous_overlap e registrar evidências para revisão.
+Auditoria Colméia/RU: audit/ficha-tatil-v1-20261109/colmeia-ru-pendencias.json.
+São 4 segmentos na Colméia e 12 no RU com sobreposição >0,1 m na revisão
+indicada no arquivo, sem concluir cobertura e sem mudar dados operacionais.
+
+Extremos, rebaixamentos e conjuntos compartilhados
+endpoints: A e B, cada qual {node_id:null|ID,curb_marker_ids:[],alert_set_ids:[]}.
+Opcionais description, measurement_landmark, alert_arrangement são envelopes.
+Preservar crosswalk_id/crosswalk_endpoint dos rebaixamentos existentes; não trocar
+esses campos pela ficha. curb_marker_ids amplia a documentação para qualquer
+segmento, mas NÃO cria vínculo operacional nem acompanhamento de movimento.
+O acompanhamento genérico de rebaixamentos fora das faixas ainda exige extensão
+do mecanismo de vínculos, testes de divisão/união/exclusão e revisão separada.
+Não usar a ficha para contornar esse limite.
+alert_sets: [{id,node_id,member_edges:[aresta,...],installed:envelope,...}].
+O ID identifica o mesmo conjunto em todas as fichas da junção; o inventário
+global deve deduplicar pelo ID e reconciliar versões divergentes. installed é
+true/false/null; geometria inferida nunca confirma instalação física.
+Cada aresta é {segment_id,endpoint:A|B,direction:A_to_B|B_to_A}.
+
+Ângulos
+junction_angles: [{node_id,incoming:aresta,outgoing:aresta,
+ convention:signed_turn_degrees,measurements:{map,field,automatic}}].
+Cada measurement é envelope deg entre -180 e 180 ou null. Convenção: mudança
+orientada ao atravessar o nó; 0 reto, positivo esquerda, negativo direita.
+Extremo/sentido devem representar a chegada da incoming e saída da outgoing;
+o integrador verifica isso contra o snapshot. Não há um único ângulo por extremo.
+Não confundir giro da câmera com mudança de direção do caminho.
+
+Geometria e integração
+Este contrato não implementa nem aprova ajustes geométricos. Propostas devem
+ter revisão-base, geometrias antes/depois, evidências, comparação sobreposta,
+nós e dependências afetados, aprovação humana e operação reversível separada.
+Não mover edifícios, conectar por proximidade ou cortar caminhos pelo polígono
+de prédio sem avaliar pilotis/passagens/interiores e casos pendentes.
+
+Editor
+Selecionar um segmento → Propriedades → Vistoria tátil → Abrir fichas e evidências.
+Visualização de todas as versões, comprimentos, valores adotados, observações,
+extremos, conjuntos e ângulos; leitura, sem editor automático de atributos.
+Backup de código antes desta extensão: audit/ficha-tatil-v1-20261109/*.antes.
+
+Negociação de capacidade: /api/state e /api/state?all=1 anunciam capabilities como lista de strings contendo gragoata.tactile-segment/1. O integrador deve exigir esse marcador antes de prévia/integração; ausência significa servidor antigo ou contrato não carregado. O marcador só aparece após carregar este código, não por alteração no banco.

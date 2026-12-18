@@ -1,0 +1,84 @@
+APP SIGABEM — CONCILIAÇÃO D01–D12 / ENTREGA LOCAL 0.14.0 — 14/11/2026
+
+ESCOPO
+Atualização autorizada pelo usuário via encaminhamento do EDITOR DE MAPAS.
+Lidos os documentos de decisões D01–D12 (incluindo os dois D04), as pendências
+consolidadas, os recibos D11/D12 e as regras AGENTS aplicáveis. O trabalho parte
+dos arquivos correntes do app 0.13.0, sem restaurar snapshots ou editar dados novos.
+Não houve mensagem a outro chat, alteração do Empacotador ou reinício do Editor.
+
+CONCILIAÇÃO NECESSÁRIA
+A entrega anterior v2 usava destination_selection=included também para as listas
+de origem/unidades. Isso era escolha técnica do app 0.13.0, não política humana
+aprovada. D12 deixa expressamente aberta a política de origens. Não há autorização
+para ativar Campus/entradas/Moradia como origens nem para excluí-los desse papel
+apenas por estarem fora dos destinos.
+
+IMPLEMENTADO
+Contrato aditivo versionado em docs/LOCALITY-NAVIGATION-v3.md.
+Extensão locality_navigation schema_version=3, origem separada por campo opcional
+origin_selection (included/excluded/undecided). Ausência preservada como pendência,
+sem preencher booleano, copiar destino ou inferir do estado operacional/nó/proximidade.
+destination_selection continua controlando somente destino.
+
+Na v3, a lista de origem e as unidades de origem só usam declaração própria de
+origem. Assim, uma futura origem explicitamente incluída pode continuar excluída
+como destino, inclusive com poi.destination=false no acesso. Disponibilidade física,
+habilitação de orientação, atividade e serviços continuam sendo barreiras distintas.
+Sem origem disponibilizada há aviso na interface; nenhuma entrada é escolhida por
+conta própria. V3 exige locality-roles-v1, além dos dois recursos anteriores, com
+min_app_version >= 0.14.0. Papéis em esquema antigo/declarações inválidas são recusados.
+
+Preservados localidade → unidade → acesso, escolha consciente RU/Ref1/Ref2,
+alternativas de acesso IACS, retorno/cancelamento, contexto da sessão e guardas
+de início/retomada. Ponto sem serviço explícito não vira acesso: referência
+NO-025 não é uma segunda entrada da Moradia por inferência.
+
+COMPATIBILIDADE E LIMITE IMPORTANTE
+Pacotes sem extensão continuam no fluxo legado: destination=false não impede
+origem, mantendo as regras históricas. V1/v2 continuam reconhecidos sem reinterpretação
+ou migração silenciosa. Em particular, v2 retém seu acoplamento histórico; ele NÃO
+é contrato apropriado para transportar os papéis independentes de D12. A nota na
+documentação v2 registra essa limitação. O produtor precisa entregar novo pacote v3
+revisado, com origens explicitamente definidas ou mantidas pendentes. Não foi aplicado
+um conversor de dados do Editor nem regra fixa por nomes/IDs reais.
+
+DECISÕES PRESERVADAS
+Campus/entradas e Moradia fora dos destinos; origem humana em aberto.
+NO-024 atende Moradia; NO-025 é referência. Vínculo esquerdo ao terminal A do 314
+não move POI, cria conector ou certifica trajeto. Nenhuma geometria foi calculada.
+Biblioteca/auditório F e Centro de Línguas fora dos destinos; Línguas com porta
+própria associada à Colmeia. SAI/CASQ próprios. EdUFF excluída temporariamente,
+sem perder atendimento compartilhado confirmado por Maia. CV/lanchonete inativos;
+auditório M excluído e portas inativas. Estruturas PICS/autorregulação incluídas;
+Point/cantinas e estacionamentos excluídos como destinos. Áreas esportivas/Bosque/
+Orla continuam sem curadoria definida. Não foram fabricados estados ou ligações.
+Ruínas/referências e regiões derivadas não viram destinos/acessos/roteiros automaticamente.
+Educação Física, BCG/acessos, Carteirinha, setores adiados e dimensões 224/226/228
+continuam pendentes em seus escopos, sem default de 25 cm.
+
+RECIBOS LIDOS, NÃO OPERAÇÕES DESTE CHAT
+D12: consolidação 2386 → 2387, 26 alterações e 13 relações, limite protegido preservado.
+D11: recibo posterior já registra particionamento 2387 → 2388 e oito pilotis.
+Esses números não garantem revisão atual do banco. Nenhuma leitura/alteração de
+SQLite, regeneração de regiões, exportação de mapa ou publicação foi executada aqui.
+
+VERIFICAÇÕES DESTA ENTREGA
+Suíte completa: 43 arquivos aprovados, 1 pulado; 429 testes aprovados, 1 pulado.
+Oito regressões novas em src/test/locality-roles.test.tsx, com fixtures sintéticas:
+origem pendente sem mutação; futura origem independente de destino=false; referência
+sem acesso; compatibilidade anterior; versionamento; unidades por papel; aviso de
+pendência; disponibilidade desconhecida preservada. Não são decisões sobre origens reais.
+TypeScript --noEmit aprovado após ajuste de estreitamento de tipo sem mudança lógica.
+Build Vite/PWA concluído, 81 entradas verificadas. Log build-locality-roles-014.log.
+APP_VERSION 0.14.0 e compilados descrevem somente o espelho local; nenhuma publicação.
+
+PENDÊNCIAS E LIMITES
+Política de origem depende do usuário. Modelo nativo do Editor, correspondências
+explícitas/adaptação do produtor, pacote v3 real e validação física continuam
+necessários. Não houve teste em dispositivo/leitor de tela real, importação de
+produção com o novo contrato, upload, geração de áudio ou certificação de percurso.
+Os metadados aditivos do banco e os recibos não são prova de contrato consumível.
+Não editados arquivos do Empacotador, configurações ou mapa do Editor. Dependências
+reutilizadas da instalação existente, sem download. Registros remotos históricos
+de lovable-project.json não foram promovidos a publicação desta versão local.

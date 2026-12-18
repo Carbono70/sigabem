@@ -1,0 +1,102 @@
+LOCALIDADES, CONTEXTO E PAPÉIS — D01–D12 — 14/11/2026
+
+Escopo: somente Empacotador. Sem alteração de arquivos do app, banco do Editor,
+serviços, critérios, mapas vigentes, importações de produção ou publicações.
+Decisões D01–D12 conciliadas com as entregas anteriores de IACS, RU e interconexão.
+Recibo D12 confirma consolidação r2386→r2387. Recibo D11 encontrado posteriormente
+confirma particionamento r2387→r2388, com uncovered_m2=0 e overlap_m2=0 registrados.
+São evidências dos recibos, não regeneração ou medição realizada nesta tarefa.
+
+IMPORTAÇÃO E CONTEXTO
+Novo importador versão 4 preserva source_metadata dos POIs e
+snapshot.locality_context (editor-locality-context-v1, schema_version 1).
+Inclui registros de localidades/representações, geometria, condição física,
+revisões, evidências e relações explícitas, sem copiar nós, fotos, legendas ou
+segmentos para esse catálogo de contexto. Esses elementos mantêm os fluxos
+anteriores. Relações como access_service, landmark_reference e
+covered_area_of_building conservam tipo, origem, destino e evidência.
+Preservar relação não é adaptá-la automaticamente ao cadastro nativo.
+Nenhuma associação por nome, distância, categoria ou building_id legado.
+O limite aoi protegido permanece fonte de contexto; não é duplicado ou alterado.
+Fonte importada continua snapshot com revisão própria, não consulta ao vivo.
+Vínculo navigation_node_id e posição visual são preservados separadamente.
+navigation_link.physical_verification=unknown continua unknown; não é criado
+conector geométrico, inclusive para o terminal A do 314 da entrada esquerda.
+O teste usa IDs e nó da fonte recebida, não injeta IDs/nós históricos no mapa.
+
+SELEÇÃO E PAPÉIS
+Selecionar POI significa incluí-lo nos dados do pacote; não aprova destino ou
+origem nem converte referência em acesso. Interface mostra os estados separados.
+Nas fontes novas, destino explicitamente excluído/inativo ou referência não é
+oferecido como chegada. Curadoria não informada gera pendência. POI marcado
+como referência não pode ser convertido em access por configuração do Empacotador.
+O cadastro nativo, quando revisado, mantém destination_selection independente
+de operational_status, availability e navigation_enabled do acesso.
+origin_selection é campo opcional included/excluded/undecided; ausente é
+undecided no transporte v3, jamais derivado de destination_selection ou de
+poi_destination. A implementação só transporta/verifica revisão explícita:
+NENHUMA política geral de origem foi escolhida e nenhuma origem de produção
+foi habilitada. Não decidir localização inicial, uso de GPS ou saída do campus.
+Nas fontes novas, busca/geração informa origem pendente até revisão humana;
+exclusão de destino não equivale a uma exclusão de origem. Os dados continuam
+preservados como contexto. O campo legado Destino/origem não resolve os papéis.
+
+TRANSPORTE E COMPATIBILIDADE
+Sem contexto novo nem origin_selection explícito, contratos anteriores v1/v2
+e pacotes existentes mantêm comportamento legado; não são regravados.
+Upgrade histórico automático de importer<3 conserva versão/comportamento 3:
+separação de papéis exige reimportação explícita, sem migração silenciosa.
+Com contexto novo ou papéis explícitos: locality_navigation schema_version 3,
+unit_groups (inclusive vazio), recurso locality-roles-v1, app mínimo 0.14.0,
+preservando locality-navigation-v1 e locality-units-v1. Formato conferido somente
+por leitura no consumidor local. Envelope do mapa continua schema_version 2.
+locality_catalog preserva a configuração revisada completa; locality_context
+preserva evidências de origem; role_review descreve pendências e contrato.
+Sem configuração explícita de localidades, exportação de fonte nova é bloqueada:
+metadados aditivos não são presumidos como cadastro nativo já implementado.
+Os campos booleanos legados do wire são barreiras de seleção do consumidor;
+estados físicos originais/ausentes permanecem em source_flags/source_metadata
+e availability. Não declarar active=true como prova de abertura física.
+Destinos excluídos na fonte nova não viram destination=true por seleção de POI.
+Consumidores anteriores devem recusar o recurso obrigatório; não degradar.
+
+DECISÕES PRESERVADAS
+Campus/NO-001/NO-040/NO-002: fora dos destinos; possível origem não decidida.
+Moradia: ativa, nome curto Moradia, excluída; NO-024 é acesso, NO-025 referência.
+Galeria/CV/lanchonete inativos fora; auditório M fora e portas inativas.
+Biblioteca/auditório F e Centro de Línguas fora; associação à Colmeia não herda
+atendimento do Maia. Forma própria provável de F continua pendente.
+SAI/CASQ ativos e acessos próprios; não herdar entrada geral do Bloco A.
+IACS mantém uma localidade e dois acessos. RU exige Ref1/Ref2 antes do acesso.
+EdUFF permanece excluída temporariamente; atendimento compartilhado Maia,
+Colmeia/EdUFF não constitui reativação nem orientação interna certificada.
+PICS/autorregulação estruturas ativas destinos; Point/cantinas estruturas fora.
+Ruínas são referências, não acessos/destinos; identidade/condição preservadas.
+Estacionamentos são áreas excluídas; áreas esportivas/Bosque/Orla sem curadoria
+automática. Faixas derivadas não são perímetros físicos dessas localidades.
+Pendências BCG, pilotis N/O, Educação Física, Carteirinha e demais conferências
+não resolvidas por inferência. 224/226/228 seguem sem dimensão presumida.
+Essas decisões só entram em projetos/pacotes novos por fonte e configuração
+revisadas; não foi convertido o pacote vigente nem preenchido cadastro ausente.
+
+INTERCONEXÃO E PRÉVIA
+Pontos excluídos de destino/contextuais não viram destinos do teste em fontes
+novas. Cada unidade aprovada é examinada, sem escolher a mais próxima.
+Quando o grafo conecta mas origem está pendente, relatório distingue
+origin_policy_pending de network_status=connected: não chama isso de ausência
+de caminho físico, nem declara rota autorizada. Nenhuma aprovação é criada.
+Prévia de localidades inclui resumo do contexto, relações e pendências de origem,
+de condição física do vínculo e de ausência de nó explícito.
+
+VERIFICAÇÕES E LIMITES
+test_source_context cobre importação de ZIP sintético, relação acesso versus
+referência, geometria visual distinta do nó, estados desconhecidos, exportação
+v3, política pendente, independência dos papéis e preservação legada.
+test_localities_contract.cjs usa o módulo real consumidor sem modificá-lo:
+IACS v1, RU v2 e papéis v3. Nenhum pacote de produção exportado/publicado.
+test_roles_ui.cjs verifica filtros de destino/origem, pendência e legado.
+Ensaio de interface é lógico/sintético, sem validação visual de navegador,
+serviço reiniciado ou testes físicos/offline no campus.
+Resultado desta atualização: 37 testes Python passaram; ensaios JS do contrato
+real consumidor v1/v2/v3, filtros de papéis e interface de interconexão passaram;
+sintaxe dos cinco módulos Python alterados e dos dois arquivos JS conferida.

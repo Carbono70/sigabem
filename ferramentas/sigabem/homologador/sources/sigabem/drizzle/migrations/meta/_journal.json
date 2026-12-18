@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793757927246,
+      "tag": "0000_private_distribution_validators",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793758517637,
+      "tag": "0001_native_private_distribution_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793758611026,
+      "tag": "0002_distribution_validator_matcher",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793758714751,
+      "tag": "0003_distribution_allowlist_service_only_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793844628396,
+      "tag": "0004_publisher_upload_reservations",
+      "breakpoints": true
+    }
+  ]
+}

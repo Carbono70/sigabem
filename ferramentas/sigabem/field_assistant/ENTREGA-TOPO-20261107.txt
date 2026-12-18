@@ -1,0 +1,12 @@
+Rolagem ao trocar de tela — 07/11/2026
+Revisão Lovable 94b003e9934024ac559f22ecfc143856ded823ad.
+Somente prévia; não publicada.
+Reset instantâneo do documento nas mudanças de rota/histórico/lista/execução/
+etapa/configuração. Restauração anterior do router/navegador desativada.
+Não dispara por autosave, sensores, respostas, gravação, modais ou validação
+que impede navegação. Não modifica foco, zoom/mapas ou câmera.
+Lovable reportou 224 testes / 30 arquivos, build automático OK e ensaio
+Chromium móvel começando rolado >=650px e verificando topo após navegação.
+Safari e BFCache físicos não ensaiados; sem mudança de dados/hashes/contrato.
+Relatório técnico: app-20261106/docs/ENTREGA-TOPO-20261107.txt.
+Verificação local final: 15 testes / 3 arquivos passaram.

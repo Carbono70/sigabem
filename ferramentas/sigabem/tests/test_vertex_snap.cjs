@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');global.proj4=require('../web/vendor/proj4');require('../web/geometry');require('../web/route-editing');const Adjustments=require('../web/adjustments');
+const origin=Geo.metric([-43.132,-22.899]),at=(x,y)=>Geo.geographic([origin[0]+x,origin[1]+y]);
+const route=(id,c,extra={})=>({id,kind:'feature',layer_id:'rotas',data:{type:'route',geometry:{type:'LineString',coordinates:c.map(p=>at(...p))},...extra}});
+const a=route('a',[[0,0],[10,0]]),b=route('b',[[10.5,0],[20,0]]),rows=new Map([a,b].map(e=>[e.id,e])),before=JSON.stringify([...rows]);
+assert(Adjustments.build([...rows.values()],Geo.metric).disconnected.has('a'));
+let hit=RouteEditing.snapVertex(a,1,Geo.metric(at(10.3,.2)),rows,p=>p,1);
+assert.equal(hit.entity.id,'b');assert.deepEqual(hit.coordinate,b.data.geometry.coordinates[0]);
+const moved={...a,data:RouteEditing.vertex(a.data,1,hit.coordinate)};
+assert.equal(Adjustments.build([moved,b],Geo.metric).disconnected.size,0);
+assert.equal(RouteEditing.snapVertex(a,1,Geo.metric(at(5,5)),rows,p=>p,1),null);
+assert.equal(RouteEditing.snapVertex(a,1,Geo.metric(at(10.3,.2)),rows,p=>p,1,()=>false),null);
+const sharedA={...a,data:{...a.data,nodeB:'shared'}},sharedB={...b,data:{...b.data,nodeA:'shared'}};
+assert.equal(RouteEditing.snapVertex(sharedA,1,Geo.metric(at(10.3,.2)),new Map([[a.id,sharedA],[b.id,sharedB]]),p=>p,1),null);
+const t=route('t',[[15,3],[15,1]]);hit=RouteEditing.snapVertex(t,1,Geo.metric(at(15,.3)),rows,p=>p,1);assert(hit);assert(Geo.distance(Geo.metric(hit.coordinate),Geo.metric(at(15,0)))<1e-6);
+assert.equal(Adjustments.build([{...t,data:RouteEditing.vertex(t.data,1,hit.coordinate)},b],Geo.metric).disconnected.size,0);
+assert.equal(JSON.stringify([...rows]),before);
+console.log('PASS: vertex snap joins endpoints and T junctions, diagnostics recompute immediately, hidden/self/shared targets excluded, distance respected and immutable source.');

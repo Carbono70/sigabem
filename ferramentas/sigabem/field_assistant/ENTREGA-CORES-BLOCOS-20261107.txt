@@ -1,0 +1,14 @@
+Cores por tipo de bloco — 07/11/2026
+Revisão Lovable: 835a894b78f35fcb19821f0517876f81d434cca3.
+Somente prévia; não publicada.
+Condições: Cor dos blocos de alerta / Cor dos blocos direcionais,
+paletas independentes com Misturados, Outra e Não informado.
+answers.alert_colour e answers.directional_colour preservadas no ZIP;
+answers.colour genérica anterior preservada literalmente, sem inferência.
+Teste do receptor Python real em armazenamento temporário passou:
+duas combinações de cores (incluindo misturados/custom), manutenção de cor
+genérica anterior e deduplicação. Arquivo: test_separate_colours.py.
+Lovable reportou 207 testes / 28 arquivos, build automático e browser móvel OK.
+Nenhum dado real apagado, nenhum hash histórico alterado; Safari físico pendente.
+Relatório técnico: app-20261106/docs/ENTREGA-CORES-BLOCOS-20261107.txt.
+Verificação local final: 21 testes / 4 arquivos passaram.

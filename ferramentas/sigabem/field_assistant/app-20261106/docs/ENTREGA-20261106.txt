@@ -1,0 +1,122 @@
+ASSISTENTE DE CAMPO — VISTORIA DE CAMINHO TÁTIL
+Implementação do pedido aprovado de 06/11/2026; verificada em 07/11/2026 UTC.
+Projeto: 1f9621f7-48b5-4959-b71d-931129c38687
+
+ESTADO
+Somente prévia modificada. Não publiquei, não instalei backend/SQL, não alterei
+video_tatil, SigaBem, o Mapa acessível nem allowlists. Repositório desativado preservado.
+HEAD observado ao terminar os testes: 3241f62ce459235227ad7a5c41cb7f7b1f9dc9ed.
+O identificador final é gerido automaticamente pelo ambiente; este é o HEAD observado,
+não uma afirmação de que todos os arquivos posteriores de documentação estão nesse commit.
+Não substituí por protótipo: Capture, SensorSession, IndexedDB, archive worker,
+prepare, DraftPersistence e política de versões continuam usados na aplicação.
+
+ARQUIVOS
+src/components/tactile/ExecutionPanel.tsx — orquestração das seis etapas,
+  salvamento contínuo, navegação protegida e salvar/enviar/arquivo pronto.
+src/components/tactile/{DeviceSetup,LocationMap,VectorViewport,VectorBoundary,
+  CameraStep,ConditionsStep,EvidenceList}.tsx — apresentação modular.
+src/lib/tactile/flow.ts — mapeamento legado, nominal textual, marcador relativo,
+  remoção de referência a clipe excluído com proveniência descritiva.
+src/lib/tactile/device.ts — preferências, reconferência de permissão e política
+  de coleta; preferência não significa permissão nem leitura efetiva.
+src/lib/tactile/{db,capture,sensors,contract,results}.ts — extensão aditiva,
+  guarda contra duplo início/parada, wake lock opcional, callbacks stale cercados,
+  categorias futuras preservadas e vínculos até 30 fotos distintas.
+src/routes/{vistoria,index}.tsx, src/components/AppShell.tsx, src/styles.css —
+  nome de interface e enquadramento sem navegação inferior na vistoria.
+src/test/tactile-compact.test.ts — 18 testes adicionais.
+tests/browser/tactile-{compact,failures}.py — fluxos Playwright reproduzíveis;
+  saídas temporárias em /tmp/browser/compact. Sem credenciais/dados reais.
+AGENTS.md — decisões estruturais. roadmap.md — pendências.
+
+COMPATIBILIDADE / RETOMADA
+IndexedDB tátil passa de versão 1 para 2 apenas para acrescentar preferences.
+Nenhuma loja existente é recriada e nenhuma missão/snapshot/mídia é regravada.
+Work.presentation_version=2 é apresentação local, não campo de results.json.
+Estágios antigos: 0→0, 1→4, 2→1, 3→2, 4→3, 5→5. O contexto antigo vai para
+Condições; fotos iniciais continuam em Início, finais em Fim. Todos os answers,
+measurements, chunks e IDs existentes permanecem. Draft é persistido na próxima
+escrita; congelados têm apenas adaptação de apresentação em memória.
+Envelope v1 intocado. Tátil mantém schema_version2/module_id tactile/module_version
+original e profile_version string tactile-inspection-1.0, sem converter IDs/revisões.
+Edição de congelado exige Nova coleta, com supersedes_id; não invalida originais.
+Enviar agora salva/finaliza primeiro e só depois prepara ZIP. Falha de preparação
+não desfaz salvamento; tentar novamente usa mesma execução. Cancelar não apaga nada.
+Compartilhar usa File já pronto, chamado antes de await no novo gesto. Não houve
+envio real, escolha silenciosa de destino ou promessa de recebimento.
+
+NOVOS CAMPOS
+answers segue Record<string,string>. colour, cleanliness, joints, interruptions,
+tile_size_source, tile_size_cm são opcionais. Origem unknown omite tamanho.
+Tamanho nominal 5..100 cm refere-se ao avanço; nunca altera tile_cm da missão,
+medições normativas, contagem, Mapa ou conclusão automática. Origem missão não é
+medição do agente. Missão sintética testada tem tile_cm ausente e ficou sem tamanho.
+occurrences.category preserva strings futuras; photo_ids até30 distintos e somente
+fotos desta execução. Marcação guarda seconds relativo ao clipe e media_id original.
+Ao excluir explicitamente clipe interrompido, media_id/seconds saem da ocorrência
+exportada; descrição mantém ID/instante/motivo. Chunks permanecem locais.
+Galeria/anexo não recebe GPS/data de captura atuais; bytes originais preservados.
+
+TESTES EXECUTADOS
+bunx vitest run: 95 testes passaram, 9 arquivos. Inclui v1, perfil tátil1/2,
+repositório mocks, PWA, relógios multiclipes, partial/exclusão/lease, alertas por
+caminhada, retry de persistência, mapeamento dos seis estágios, preferências entre
+missões, callbacks GPS tardios/negados, nominal textual e links de fotos.
+Sinal de build automático da prévia conferido: build OK (07/11/2026 03:04:49 UTC); testes completos repetidos após ajustes de câmera e congelados.
+Não executei build manual, por regra do ambiente; harness compila e verifica TS.
+
+BROWSER SIMULADO
+Chromium Playwright, câmera sintética, sem áudio; 390×844 retrato, 844×390 paisagem,
+fonte raiz24px e 1280×1800 desktop. Importação real TS do fixture sintético de20
+missões → primeira configuração → B-A (B inicial/A final) → fotos app nos papéis
+start_photo/end_photo confirmadas → vídeo incremental ~2s → marcação de ralo
+vinculada ao clipe → foto de galeria em photo_ids → condições → revisar → salvar
+para depois → preparar ZIP via worker real → baixar → cancelar → preparar/baixar
+novamente: arquivos byte-a-byte iguais. Segunda missão A-B abriu sem configuração
+repetida. Etapa/foto opcional alterada com rede offline no contexto já carregado.
+Nada disso equivale a instalação PWA/reload frio offline deste novo bundle.
+Fluxo de falhas: duplo toque não produziu duas gravações; track ended simulado
+preservou clipe e permaneceu em Filmar, sem avançar para Fim. Quota simulada em
+transação mostrou erro/bloqueou Enviar; retry explícito funcionou. Worker recusado
+após salvar mostrou 'Vistoria salva; não foi possível preparar o ZIP'; restaurar
+worker permitiu preparar. Sem pageerror nos dois fluxos finalizados.
+
+EVIDÊNCIAS
+Onze PNGs em docs/evidencias-20261106: seis telas, paisagem/fonte ampliada,
+interrupção, quota/retry e salvo/ZIP falho. Capturas inspecionadas visualmente.
+Câmera verde é dispositivo sintético do Chromium; não é imagem de vistoria real.
+retorno-sintetico.zip: retorno gerado pela aplicação no fluxo acima, para inspeção
+pelo módulo local em acervo TEMPORÁRIO; não contém dados reais do coordenador.
+Verificado com ZIP/JSON: fotos início em B/fim em A, detail_photo sem captured_at/GPS,
+media_id e seconds no vídeo correto, category drain e photo_ids de mídia existente.
+O retorno contém os IDs e hash reais desse ensaio sintético, não produção.
+
+PENDÊNCIAS CONCRETAS / NÃO ALEGADO
+- Teste cruzado dos NOVOS campos via emissor real + MissionStore Python: não
+  executado nesta entrega. Módulo Python externo não está disponível neste projeto.
+  O ZIP sintético e esta documentação estão prontos para o PISO TÁTIL consumir.
+  Relatos anteriores20→5→Python sem patch são do usuário e não substituem novo teste.
+- Não enviei mensagem ao outro chat: não há ferramenta de envio para esse chat;
+  este arquivo é o handoff concreto. Não alego atualização ou aceitação dele.
+- iPhone13ProMax/Safari/PWA e Android físicos: câmera traseira/lentes/HDR/resolução
+  foto real, orientação/calibração/estabilidade, precisão GPS, bússola/altitude,
+  revogação real, wake lock, chamada/bloqueio/suspensão/morte do processo,
+  quota real e recuperação após fechamento abrupto, compartilhamento nativo
+  (inclusive100MB), WhatsApp/e-mail e fontes de acessibilidade do sistema.
+- Textos/zoom declutter e geometrias de edificações dependem das geometrias reais
+  empacotadas; fixture tem contexto limitado. Sem tiles externos. Círculo GPS
+  usa polygon geográfico de accuracy em metros e amostras antigas não confirmam.
+- Target60s não para automaticamente no código; não fiz gravação física60s.
+- Permissões ausentes/negadas/stale cobertas em testes, não em Safari físico.
+- Formulário mantém measurements pré-existentes; não implementa novos julgamentos
+  normativos. Preferências não persistem autorização. Sensores ficam desligados
+  em Condições/Revisar e ao sair; acesso de orientação pode exigir gesto novo.
+
+PARA REPRODUZIR
+Executar bunx vitest run. Com prévia em localhost8080, executar os dois scripts
+em tests/browser (Python/Playwright já instalado). Usam apenas fixtures sintéticos
+em tests/fixtures/tactile, criam acervo isolado do contexto do navegador e saídas
+em /tmp/browser/compact. Inspecionar screenshots e ZIP; receber no Python apenas
+em acervo temporário. Nenhuma instalação SQL/publicação faz parte desse procedimento.
+

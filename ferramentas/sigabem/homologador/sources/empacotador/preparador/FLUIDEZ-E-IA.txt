@@ -1,0 +1,10 @@
+Roteiros por eventos e propostas de IA
+
+Na etapa 03 Roteiro, a seção Fluidez do roteiro permite gerar uma proposta local ou preparar uma solicitação para o ChatGPT e importar sua resposta JSON.
+A IA não é chamada pelo preparador. Nenhuma chave é necessária e nenhum dado é enviado automaticamente. O usuário escolhe levar os textos e referências ao ChatGPT.
+
+O gerador local v3 cria eventos de deslocamento, decisão e referência. Comandos de continuidade redundantes no mesmo trecho são omitidos; curvas, junções e rampas permanecem explícitas. As instruções por segmento continuam independentes. As regras existentes de partição aguardam um marco identificável para terminar o trecho. A proposta sobre um roteiro existente preserva sua divisão e não substitui textos diferentes da versão gerada arquivada; casos sem baseline seguro são preservados.
+
+A importação de IA exige identidade/hash do roteiro, todos os trechos na ordem original e a referência final literal. Isso NÃO comprova equivalência semântica: a pessoa precisa conferir decisões, direções, rampas e confirmações. Respostas inválidas não são aplicadas. Antes de aplicar, a interface mostra o antes/depois e exige conferência explícita. A aplicação cria backup completo e arquivo do roteiro anterior; mantém a proposta no histórico e marca apenas os áudios dos textos alterados para regeneração. Aprovação editorial, escuta e campo não são registradas automaticamente. IA não altera geometria, sequência de segmentos ou checkpoints.
+
+Testes: fixtures locais para resposta de IA (sem uso real de ChatGPT); testes de rejeição de hash, ordem e referência, preservação de personalizações e invalidação seletiva de áudios. A suíte também testa o importador real com áudio de fixture. A preparação da solicitação foi conferida no servidor local real. Nenhum pacote foi regenerado ou publicado nesta alteração.

@@ -1,0 +1,68 @@
+UNIDADES VINCULADAS — D06 — EMPACOTADOR — 14/11/2026
+
+Complementa LOCALIDADES-v1.txt. Prevalece sobre sua pendência antiga do fluxo RU.
+Foram lidas integralmente as decisões D01 a D06, incluindo as duas decisões D04.
+Nenhum arquivo do app ou dado do Editor foi alterado nesta implementação.
+
+CONTRATO
+Configuração local preserva contract_version=localities-v1 com extensão aditiva
+unit_groups: [{locality_id, unit_ids: [IDs estáveis], allow_parent_access:false}].
+Os vínculos também exigem locality_relations confirmadas. Associação isolada,
+nome ou building_id legado não cria grupo nem menu de unidades. Grupo vazio,
+ciclo, referência inválida, grupo duplicado e grupos aninhados são rejeitados.
+Esta versão não permite opção genérica de chegada ao agrupador: a unidade deve
+ser escolhida explicitamente, mesmo se só uma estiver na curadoria. Cancelar
+ou deixar seleção em branco não gera candidato. Sem unidade apta, fica pendência.
+Curadoria included e operação diferente de inactive são exigidas por unidade;
+estado unknown permanece unknown, não significa confirmação física.
+Não incluir automaticamente unidades excluídas porque seu prédio foi incluído.
+
+TRANSPORTE PARA O APP
+Sem grupo: locality_navigation schema_version=1, recurso locality-navigation-v1,
+app mínimo 0.12.0, mantendo comportamento IACS de dois acessos, sem unidades.
+Com grupos explícitos: locality_navigation schema_version=2, unit_groups,
+recursos locality-navigation-v1 E locality-units-v1, app mínimo 0.13.0.
+Este é o formato encontrado no consumidor local em
+frontend-validation/src/lib/package/localities.ts e compatibility.ts.
+Não se altera o schema_version 2 do envelope principal do mapa.
+parent_id é derivado apenas de part_of confirmado; grupos são transmitidos
+separadamente. Os nomes short_name e descriptive_name são preservados.
+Unidades agrupadas não têm direct_selection habilitada automaticamente.
+Rotas preservam extremos POI concretos e IDs das localidades/unidades escolhidas,
+com origin_parent_locality_id/destination_parent_locality_id quando aplicável.
+Sem configuração explícita, pacotes legados não recebem agrupamentos.
+
+RU
+Botão Preparar RU e refeitórios (D06) prepara proposta revisável, sem salvar.
+IDs locais novos, estáveis e documentados (não IDs nativos do Editor):
+sigabem:locality:ru, sigabem:locality:ru:ref1, sigabem:locality:ru:ref2.
+Nomes: Restaurante Universitário / RU / Restaurante Universitário do Gragoatá;
+Refeitório 1 / Ref1 / Restaurante Universitário — Refeitório 1;
+Refeitório 2 / Ref2 / Restaurante Universitário — Refeitório 2.
+Alternativo do RU: Bandejão. Não usar R1/R2 para refeitórios.
+Cada unidade tem seu próprio atendimento explícito aos pontos D06:
+final/GRG-FINAL-POI-GRA-NO-026 e ...-027, respectivamente.
+Não ligar Carteirinha nem criar acesso genérico ao RU.
+A proposta inicia operação/disponibilidade/habilitação unknown e seleção
+undecided, para revisão explícita; não reaproveita estados históricos r2371
+como confirmação atual. Habilitação unknown não permite orientação.
+Ao revisar curadoria e acessos, a busca recebe localidade + unidade escolhida,
+e usa só os acessos dessa unidade. Não escolhe unidade por proximidade.
+Configuração existente é preservada. Colisão de ID ou acesso já configurado
+exige conciliação manual; não sobrescrever nem duplicar dados mais novos.
+EdUFF, Galeria e auditório M não são adicionados/reativados pela proposta.
+BCG e setores postergados não recebem conexões ou associações presumidas.
+
+INTERFACE
+Etapa 11 possui seleção explícita de unidade por origem/destino quando há grupo
+salvo. Esta interface inicial continua usando JSON revisável para configuração.
+Proposta e prévia não salvam. Salvar mantém revisão esperada e backup anterior.
+Importação do mapa r2371 ou posterior continua sendo ação separada.
+Editor ainda não possui modelo nativo; não foi feita migração de produção.
+
+VERIFICAÇÃO
+test_locality_units cobre nomes, estados desconhecidos, escolha obrigatória,
+curadoria, grupos explícitos, preservação e interconexão por unidade.
+test_localities_contract.cjs lê o módulo real do consumidor, sem alterá-lo,
+e verifica IACS v1 e RU v2: lista inicial RU, Ref1/Ref2 e chegadas das unidades.
+Sem reinício de serviços, publicação, teste físico ou ZIP completo ponta a ponta.

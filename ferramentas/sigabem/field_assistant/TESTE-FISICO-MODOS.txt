@@ -1,0 +1,21 @@
+Roteiro curto de teste dos novos modos — após a publicação do Assistente
+
+1. Publique a atualização pelo Lovable. No mesmo Safari do iPhone, abra o endereço habitual com internet, recarregue e consulte/copie “Versão do aplicativo”. Mantenha as vistorias antigas e os dados locais.
+
+2. No empacotador local (http://127.0.0.1:8775), abra Missões de campo. Prepare primeiro uma missão individual expressa e outra sequência expressa com dois ou três segmentos conectados conhecidos. Confira ordem, sentido e agente e baixe o ZIP. Os pacotes sintéticos de verificação não são missões de campo.
+
+3. Leve o ZIP ao aparelho e importe-o no Assistente atualizado. Depois que o aplicativo e a missão estiverem disponíveis no aparelho, teste sem internet. A localização no mapa e a confirmação manual continuam necessárias; sensores indisponíveis ou sem permissão não devem impedir a filmagem.
+
+4. Individual expressa: confirmar localização, iniciar a filmagem explicitamente, encerrar, reproduzir/aceitar o vídeo e preparar o ZIP. Não devem aparecer exigências de fotos ou condições.
+
+5. Sequência expressa: iniciar no primeiro segmento, filmar continuamente e marcar “Próximo segmento” em cada junção. A tela só deve avançar depois de salvar a passagem. No último segmento, encerrar o percurso, aceitar o vídeo e preparar o ZIP. Não interromper a gravação entre segmentos.
+
+6. Leve os retornos ao PISO TÁTIL (http://127.0.0.1:8766). Confira a prévia de importação: cada segmento deve ter seu intervalo do mesmo vídeo, com sentido e revisão corretos. Reimportar o mesmo ZIP não deve duplicar os registros. A recepção não aprova nem integra resultados ao Mapa automaticamente.
+
+7. Para testar sequência completa, emita outra missão com coleta completa. Após a filmagem contínua, preencha fotos e condições de cada segmento. Confira a imagem guardada antes de aceitá-la; “não sei informar” é uma resposta válida onde oferecida. A sequência expressa continua dispensada dessas etapas.
+
+8. Em um teste separado, interrompa/reabra uma gravação e confira a preservação da tomada anterior. Para concluir a missão, faça uma nova tomada completa; a aplicação não deve inventar continuidade nem apresentar um percurso incompleto como concluído.
+
+Se houver falha, anote a versão do aplicativo, versão do iOS, modo da missão, etapa e mensagem exata. Para erro de mídia/ZIP, preserve os originais e baixe o diagnóstico disponível. Não limpe os dados do Safari para tentar corrigir.
+
+Os testes automatizados e as comparações de vídeo realizados nesta entrega usam dados sintéticos e não substituem este ensaio físico.

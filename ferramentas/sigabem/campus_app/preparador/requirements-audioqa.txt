@@ -1,0 +1,5 @@
+# Isolated runtime/packages/audioqa; do not install into the voice environment.
+faster-whisper==1.2.1
+ctranslate2==4.9.0
+av==16.0.1
+huggingface-hub==2.4.0

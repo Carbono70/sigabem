@@ -1,0 +1,134 @@
+{
+  "synthetic_only": true,
+  "generator": "Python novo_empacotador.operational_metadata.contract_plan",
+  "plan": {
+    "key": "7af177c6d89df113bae9d35d834d3c6c117f4dcca019375958f547c10d24968d",
+    "format": "sigabem.operational-contract-plan/1",
+    "candidate_sha256": "ad8fb709cffc5ccd25db8c506ae43430d8067afc14988dd03721e589f90069c4",
+    "target": "homologation",
+    "operational": false,
+    "approval_granted": false,
+    "min_app_version": "0.20.0",
+    "required_features": [
+      "producer-route-ranking-v1",
+      "navigation-phase-timing-v1"
+    ],
+    "producer_route_ranking": {
+      "contract_version": "producer-route-ranking-v1",
+      "schema_version": 1,
+      "candidate_sha256": "ad8fb709cffc5ccd25db8c506ae43430d8067afc14988dd03721e589f90069c4",
+      "configuration_sha256": "c74a1b8de3b4c99b45907fab5fddc4135d9cdce7fd66ddc21fee51e3293852b2",
+      "entries": [
+        {
+          "route_id": "route-8536c14f3120055a55a526b2",
+          "pair_id": "d7b852e7c4149b7075078d4637bf132bef20e3509fc019d61da2b7e9569d5c25",
+          "rank": 1,
+          "equivalent_m": 60.0,
+          "recommended": true
+        },
+        {
+          "route_id": "route-e21d47b0ffec8ca0ecf7f595",
+          "pair_id": "d7b852e7c4149b7075078d4637bf132bef20e3509fc019d61da2b7e9569d5c25",
+          "rank": 2,
+          "equivalent_m": 90.0,
+          "recommended": false
+        }
+      ]
+    },
+    "navigation_phase_timing": {
+      "contract_version": "navigation-phase-timing-v1",
+      "schema_version": 1,
+      "arrival_guidance": "after_final_confirmation"
+    },
+    "requirements": [
+      "Adaptar entidades e partição sem perder fontes ou eventos.",
+      "Resolver e revisar fases textuais, referências e transições.",
+      "Completar os ativos reais e o construtor do pacote operacional.",
+      "Validar importação, execução, escuta, homologação e aprovação dos bytes finais."
+    ],
+    "meaning": "Plano de metadados para o adaptador; não é manifesto importável nem aprovação."
+  },
+  "pois": [
+    {
+      "id": "origin",
+      "name": "Entrada sintética",
+      "source_node_id": "o"
+    },
+    {
+      "id": "destination",
+      "name": "Destino sintético",
+      "source_node_id": "d"
+    }
+  ],
+  "segments": [
+    {
+      "id": "a",
+      "nodeA": "o",
+      "nodeB": "m",
+      "length_m": 30,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ]
+    },
+    {
+      "id": "b",
+      "nodeA": "m",
+      "nodeB": "d",
+      "length_m": 30,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ]
+    },
+    {
+      "id": "short",
+      "nodeA": "o",
+      "nodeB": "d",
+      "length_m": 10,
+      "rua": false,
+      "piso_tatil": false,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-8536c14f3120055a55a526b2",
+      "origin": "origin",
+      "destination": "destination",
+      "distance_m": 60.0,
+      "segment_ids": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "route-e21d47b0ffec8ca0ecf7f595",
+      "origin": "origin",
+      "destination": "destination",
+      "distance_m": 10.0,
+      "segment_ids": [
+        "short"
+      ]
+    }
+  ]
+}

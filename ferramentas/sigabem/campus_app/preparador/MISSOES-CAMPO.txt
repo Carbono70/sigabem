@@ -1,0 +1,48 @@
+MISSÕES DE CAMPO NO EMPACOTADOR
+
+Criação local na aba Missões de campo, separada dos roteiros e dos áudios de
+navegação. Fonte: GeoJSON do editor ou ZIP portátil arquivado no projeto, com
+SHA-256 conferido. Revisões das entidades vêm da fonte original; snapshots sem
+revisões não podem ser convertidos por suposição.
+
+Dois eixos: coleta completa/expressa e percurso individual/sequência. Sequência
+é ordenada e orientada A-B/B-A, com conexões por IDs de nós explícitos coerentes
+com a geometria. Segmentos próximos sem ligação não são unidos. O desenho mostra
+as etapas e o sentido. Copiar um trajeto apenas preenche o percurso da missão.
+
+Localização é mantida nos dois modos; sensores disponíveis não são bloqueantes.
+Expresso solicita vídeo e sensores, sem fotos/condições. Sequência usa vídeo
+contínuo e transições marcadas pelo operador; GPS não cria transições. Sequência
+completa conserva fotos e condições de cada segmento, coletadas complementarmente.
+
+Banco separado: workspace/field-missions/<id-do-projeto>/missions.sqlite3.
+ZIPs emitidos: workspace/mission-exports. Não entram no catálogo de mapas SigaBem.
+Emissão/revisão/imutabilidade e verificação são reutilizadas de MissionStore,
+video_tatil/tatil/missions.py e mission_packages.py, sem modificar seus arquivos.
+Biblioteca de imagens: requirements-field-missions.txt (Pillow11.3.0).
+
+Novas missões usam module_version3, conforme video_tatil/CONTRATO-TATIL-MODULO-3.txt.
+API save_mission recebe capture_mode, traversal_mode, segment_ids em ordem e
+contexts[sid].direction; o traversal é gerado somente pelo emissor compartilhado.
+Todos os segmentos precisam de piso tátil confirmado, nós explícitos coerentes
+e revisões originais. Não há ligação por aproximação ou revisão inventada.
+Versões1/2 existentes não são alteradas. ZIPs são homogêneos por versão do módulo;
+as quatro combinações da versão3 podem ser reunidas em um mesmo pacote/agente/base.
+Guias: guides/<mission_id>-step-000-{overview,detail}.png, um par para cada etapa.
+O destinatário precisa de um Assistente de Campo compatível com o módulo3.
+
+Testes: test_field_missions.py usa somente fonte sintética em pastas temporárias.
+verification/field-ui-test.mjs abre servidor e navegador isolados para testar a
+interface. Nenhuma missão operacional foi criada, nenhuma publicação realizada.
+O teste de criação/exportação/importação usa o emissor e importador Python reais;
+navegação no navegador utiliza uma fonte sintética. Não é coleta em campo.
+
+Fixture entregue aos chats Assistente de Campo e PISO TÁTIL:
+verification/field-missions/synthetic-modes-v3.zip, 4 missões/4 combinações,
+372288bytes, SHA256482826580c101ffd1b8076fc09c0afb9f6989c97f9908efc3e21b6829750c978.
+Sequências de3 etapas: synthetic-s1 A-B, synthetic-s2 B-A, synthetic-s3 A-B.
+Fonte e agente inteiramente sintéticos, sem contato real. Não usar em campo.
+Gerador: verification/prepare-field-modes-fixtures.py; relatório/IDs das missões
+em verification/field-missions/modes-fixture-report.json.
+O vídeo-oráculo do Assistente tem intervalos0–2/2–4/4–6segundos, a serem verificados
+no retorno pelo coletor/receptor. O empacotador não grava tomadas nem resultados.

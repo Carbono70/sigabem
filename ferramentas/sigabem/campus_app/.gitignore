@@ -1,0 +1,5 @@
+.venv/
+.venv-audition/
+models/audition/
+models/*.onnx
+__pycache__/

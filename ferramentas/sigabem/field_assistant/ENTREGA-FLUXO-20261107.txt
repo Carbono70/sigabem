@@ -1,0 +1,36 @@
+Revisão do Assistente de Campo — 07/11/2026
+Lovable: 8ec491b2900451894651c4573a2a173615a276dd.
+Somente prévia; publicação não realizada.
+
+Início/fim: duas escolhas explícitas com ícones Alerta e Direcional.
+Escolha local block_choices preserva distinção entre ação nova e ausência
+legada; contrato continua registrando presença/ausência de alerta.
+Não são inferidos blocos direcionais de registros antigos.
+
+Salvar rascunho substituído por status de salvamento automático local.
+Falha apresenta Tentar salvar novamente. Retry inclui dimensões e sensores;
+não exige sucesso anterior para tentar novamente. Nenhum envio automático.
+
+Filmagem: Ativar câmera abre apenas prévia; aparece como fallback sem
+prévia ativa/vídeo. Gravar e Parar são explícitos. Aceite selecionado
+mostra confirmação. Refazer mantém os clipes anteriores.
+Falha reproduzida em testes: erro em STOP/save deixava lista de mídias
+desatualizada, ocultando recuperação/aceite. Atualização após falha corrigida,
+sem perder alterações não salvas. Evidências incompletas continuam bloqueadas.
+
+Usuário esclareceu que Aceitar vídeo estava cinza. Estado antigo era
+disabled por frozen/busy/recording; lista só aparece fora da gravação.
+Agora mostra motivo de preparação/salvamento durante operação; em consulta
+finalizada informa Somente leitura, sem falsas ações Aceitar/Recuperar/Excluir.
+Não foi confirmada qual condição ocorreu no Safari físico.
+Fluxo: Gravar → Parar → aguardar gravação local → conferir player →
+Aceitar vídeo → Continuar. Não exige duração mínima nem GPS/bússola.
+
+Lovable reportou 174 testes completos na primeira revisão e 10 testes
+focais após complemento, build automático OK e browser Chromium sintético.
+Browser cobriu falhas/retry, gravação/stop/aceite/continuação, retomada,
+preservação de dois vídeos, consulta frozen e ZIP sem campos locais.
+Não houve ensaio físico no iPhone; hashes históricos não foram alterados.
+Diagnóstico Safari anterior permanece pendente; usuário optou por reiniciar
+os testes após publicar a próxima versão. Não condicionar esta UX à foto antiga.
+Verificação local final: 24 testes / 4 arquivos passaram com maxWorkers=1.

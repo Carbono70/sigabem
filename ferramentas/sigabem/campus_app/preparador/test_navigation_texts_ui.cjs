@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(__dirname+'/dist/navigation-texts.js','utf8');
+const e={id:'draft-text',revision:1,purpose:'journey_overview',target_type:'route',target_id:'r',text:'Descrição em revisão.',review_status:'draft',fact_check_status:'unverified',evidence_refs:[]};
+const fields=new Map();const element=id=>{if(!fields.has(id))fields.set(id,{value:'',onclick:null,onchange:null});return fields.get(id);};
+const ctx={p:{id:'project',routes:[{id:'r',title:'Percurso sintético'}],navigation_texts:{entries:[e,{...e,id:'unbound'}],bindings:[{route_id:'r',purpose:'journey_overview',text_id:e.id}]}},esc:String,$:element,structuredClone,render:()=>{}};
+vm.createContext(ctx);vm.runInContext(source,ctx);
+const catalog=vm.runInContext('navigationTextsUI.texts()',ctx);
+assert.equal(catalog.length,1);assert.equal(catalog[0].id,'narration:draft-text');assert.ok(catalog[0].label.includes('Rascunho'));
+assert.ok(catalog[0].label.includes('Percurso sintético'));
+ctx.p.navigation_texts.bindings=[];assert.equal(vm.runInContext('navigationTextsUI.texts()',ctx).length,0);
+vm.runInContext('navigationTextsUI.view();navigationTextsUI.bind()',ctx);
+element('#nt-text').value='Minha revisão ainda não salva.';element('#nt-facts').value='unverified';element('#nt-text').oninput();
+element('#nt-selected').onchange({target:{value:'unbound'}});element('#nt-text').value=e.text;vm.runInContext('navigationTextsUI.bind()',ctx);
+element('#nt-selected').onchange({target:{value:'draft-text'}});element('#nt-text').value=e.text;vm.runInContext('navigationTextsUI.bind()',ctx);
+assert.equal(element('#nt-text').value,'Minha revisão ainda não salva.');
+assert.ok(fs.readFileSync(__dirname+'/dist/app.js','utf8').includes('.concat(navigationTextsUI.texts())'));
+console.log('Estúdio: textos novos associados entram na revisão de áudio; rascunhos sem associação não são sintetizados em lote.');
+console.log('Revisão: troca de texto preserva o rascunho ainda não salvo.');

@@ -1,0 +1,36 @@
+REFERÊNCIA DOS FUNDOS E REVERSÃO
+
+O modo Cartógrafo usa as mesmas imagens e a mesma grade do serviço
+municipal de ortofotos 2019, em cópia local. Foram preservados os PNGs
+originais da versão anterior e seus limites geográficos.
+
+COMO VOLTAR AO MODO ANTERIOR
+1. Abra Mais opções (•••), no canto superior direito.
+2. Escolha Referência dos fundos.
+3. Selecione Anterior — imagem PNG original.
+4. Clique em Aplicar referência e aguarde a confirmação de salvamento.
+
+A troca cria um checkpoint e altera somente a configuração de exibição
+das duas camadas de fundo. Rotas, edificações, pontos, fotografias e
+legendas continuam com suas coordenadas e atributos. Edições feitas
+após a ativação do novo modo também são mantidas durante a reversão.
+
+Para reativar, escolha Cartógrafo — imagens municipais locais no mesmo
+controle. A opacidade e a visibilidade que você configurou são mantidas.
+
+ALTERNATIVA FORA DO NAVEGADOR
+Execute Reverter-georreferenciamento.cmd nesta pasta. Ele cria um
+checkpoint e muda apenas o modo dos fundos para Anterior, em nova revisão.
+O aplicativo lê a nova configuração automaticamente quando estiver aberto.
+
+SEGURANÇA E ARQUIVOS
+Os novos arquivos são cópias exatas das imagens públicas usadas pelo
+Cartógrafo, com SHA-256 conferido; o aplicativo continua inteiramente local.
+A mudança conserva as geometrias em WGS84 e a edição métrica em SIRGAS
+2000 / UTM 23S. A grade nativa das imagens municipais é EPSG:3857.
+O fotomosaico já usava os mesmos limites WGS84 do Cartógrafo e foi mantido.
+
+Relatório da instalação: audit/georeference-installation.json.
+Manifesto dos arquivos: audit/cartografo-reference-manifest.json.
+Código anterior preservado em audit/georeference-code-before/.
+O histórico da alteração e os backups também estão disponíveis na interface.

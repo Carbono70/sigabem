@@ -1,0 +1,26 @@
+HOMOLOGAÇÃO SIGABEM 0.25.0 — PUBLICADA EM 09/12/2026
+
+Endereço: https://sigabem-homologacao.lovable.app
+Feche e reabra a homologação e confira 0.25.0 em Preferências.
+Mantenha os mapas e o armazenamento existentes.
+
+O pacote texto e áudio permite escolher entre Áudios do SigaBem e Meu
+leitor de tela. O pacote apenas textual continua exclusivo do leitor.
+Importe os mesmos ZIPs 2026.12.09-02 já entregues. Não foram alterados.
+
+Preparação, chegada e despedida podem ser ouvidas no ensaio gravado,
+com os rótulos de revisão preservados. A chegada continua após a
+confirmação final. Esta publicação não aprova caminhada nem muda o mapa.
+
+Verificação independente: HTTP 200, versão e novo contrato nos arquivos
+públicos; navegador isolado com pacotes inteiramente fictícios verificou
+importação, reprodução, confirmações, leitor de tela e recarga offline.
+Nenhum mapa ou áudio real foi enviado à Lovable ou usado no site público.
+O projeto de produção não foi alterado.
+
+Commit: aa1fdfa5b25c3067836a302fe6bf9c1c6029e41d
+Publicação: a5751048-a80d-5efb-bd8a-e31729a787cf
+Suíte remota informada: 701 aprovados, 3 opcionais ignorados; depois do
+ajuste final, 174 testes focados aprovados. Build automático aprovado.
+Typecheck manual não foi executado no ambiente da Lovable.
+Recibo e evidências: D:/SigaBem/publicacao-homologacao-025-20261209.

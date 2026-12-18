@@ -1,0 +1,180 @@
+VISTORIA DE CAMINHO TÁTIL - CONTRATO DE INTEROPERABILIDADE 3
+Definição de 07/11/2026. Nomes e semântica abaixo firmados para implementação.
+Complementa CONTRATO-TATIL-MODULO-2.txt. Perfis 1 e 2 continuam imutáveis e aceitos.
+Estado: emissor/receptor locais e fixtures executáveis implementados e testados.
+A validação de ZIPs produzidos pelo Assistente é registrada separadamente da referência.
+Ensaio dos quatro exports reais aprovado: VERIFICACAO-MODOS-20261107.txt
+(captura controlada e mídia sintética; não é validação física de celular).
+
+1. ENVELOPE E IDENTIDADE
+format="gragoata-field", schema_version=2, module_id="tactile", module_version=3.
+kind="missions" ou "results"; checksums, caminhos seguros e IDs imutáveis do envelope 2.
+Não confundir schema_version do envelope/sensores com module_version.
+Pacotes de missões são homogêneos quanto à versão do módulo (2 OU 3), mas podem
+misturar os quatro modos da versão 3. Mesmo projeto, base/revisão e operator.id.
+Limites de ZIP existentes permanecem: 200 MiB comprimidos e 256 MiB descompactados.
+Não fragmentar, recomprimir, publicar ou enviar material automaticamente.
+
+2. MISSÃO: DOIS EIXOS INDEPENDENTES
+Campos adicionais obrigatórios em missão 3:
+  capture_mode: "full" | "express"
+  traversal_mode: "single" | "sequence"
+  traversal: [
+    {step_index:0, segment_id:"segmento-opaco", segment_rev:1,
+     direction:"A-B", start_node_id:"node-A", end_node_id:"node-B"}, ...
+  ]
+segments, contexts e traversal contêm exatamente os mesmos segmentos, na mesma
+ordem do percurso em segments/traversal. step_index é inteiro consecutivo, desde 0.
+single: exatamente 1 segmento. sequence: 2 a 100 segmentos distintos.
+Todos devem ter attributes.piso_tatil=true. Repetir segmento não é suportado nesta versão.
+Segmentos/revisões/geometrias são cópias exatas do snapshot; não renumerar nem estimar rev.
+attributes.nodeA/nodeB são IDs opacos, não vazios. A-B usa nodeA→nodeB; B-A o inverso.
+A conexão entre etapas exige end_node_id[i] == start_node_id[i+1].
+Não unir por proximidade de coordenadas, tolerância geométrica ou posição GPS.
+Os IDs dos nós não precisam ser arquivos nem caminhos nem feições Point no recorte.
+contexts[sid].direction deve concordar com traversal. As descrições legadas continuam
+referindo-se aos MARCOS A/B, não ao sentido variável da caminhada.
+
+3. PEDIDOS, PERFIL E LOCALIZAÇÃO
+full preserva pedidos e formulário do modo completo 2, por segmento. Em sequence,
+fotos e condições de cada segmento podem ser preenchidas depois da filmagem contínua.
+express: collection.media.video=true; todos os outros collection.media=false;
+collection.answers.wetness=false; profile.required_media=["video"].
+express não exige fotos, condições, contagem, dimensões ou observações. Não preencher
+respostas inexistentes com "good", "dry", zero ou qualquer valor presumido.
+collection.sensors preserva opções do coordenador; sensores são sempre opcionais.
+Localização/mapa offline e confirmação manual continuam disponíveis em todos os modos.
+GPS, precisão, bússola, passos e permissões nunca bloqueiam a coleta/remessa.
+Vídeo aceito e gravado é condição de conclusão, independente de sensores disponíveis.
+profile_version normativo permanece o do perfil atual; module_version define este fluxo.
+
+Arquivos da missão: bundle.json, base.json, map.geojson, missions.json como na versão 2.
+Cada missão 3 acrescenta locators: [{step_index,segment_id, ...campos do locator2}, ...].
+São obrigatórios dois PNGs por etapa:
+  guides/<mission_id>-step-000-overview.png
+  guides/<mission_id>-step-000-detail.png
+O índice tem sempre três dígitos e parte de 000. Nunca usar segment_id no caminho.
+Cada locators[i] usa geometria/sentido da etapa i. locator (singular) é uma cópia
+exata de locators[0], apenas como âncora para interfaces anteriores.
+capture_guidance mantém preferências 1080p/30 fps, sem sensores bloqueantes;
+target_duration_seconds permanece referência POR SEGMENTO, não limite da sequência.
+
+4. API PYTHON DO EMISSOR LOCAL (assinatura estável)
+MissionStore(root_isolada).import_map(geojson_bytes) -> base preservada.
+MissionStore.save_mission({
+  base_id, title, operator:{id,name}, checks, tile_cm:null|number,
+  module_version:3, capture_mode:"full"|"express", traversal_mode:"single"|"sequence",
+  segment_ids:[IDs EM ORDEM], contexts:{sid:{direction:"A-B"|"B-A", ...}},
+  collection, return_contact, campaign, instructions
+}) -> missão rascunho com traversal GERADO pelo emissor.
+Não enviar traversal montado pelo cliente: ordem vem de segment_ids, sentido de contexts.
+save_batch(req com traversal_mode="single") cria missões independentes; sequence usa
+save_mission. Omitir module_version conserva o padrão 2 existente.
+export_bundle([mission_ids], title) -> bytes ZIP validado; import_bundle(bytes, preview=True)
+valida sem persistir. preview=False persiste atomicamente. Reexportação idêntica é estável.
+guide(mission_id, "overview"|"detail", step_index=0) -> PNG da etapa.
+
+5. RETORNO: UMA EXECUÇÃO ORIGINAL POR MISSÃO, VÍDEO COMPARTILHADO
+results.json = {executions:[UMA_EXECUCAO]}. Não repetir o vídeo por segmento.
+Campos raiz existentes preservados: id, mission_id, mission_revision, operator_id,
+captured_at, coverage, media, sensors_file opcional, note, supersedes_id opcional.
+Campos adicionais obrigatórios: capture_mode, traversal_mode, recordings, segment_results.
+segment_id, segment_rev e direction na raiz são a âncora da PRIMEIRA etapa da missão.
+answers={}, measurements={}, counts=null e occurrences=[] na raiz; observações específicas
+pertencem a segment_results. note raiz é observação geral da execução.
+captured_at e time_origin usam ISO8601 com fuso. IDs são únicos e estáveis em reenvios.
+
+segment_results contém UMA entrada para CADA etapa, na ordem da missão:
+  {step_index, segment_id, segment_rev, direction,
+   coverage:"full"|"partial"|"unknown",
+   answers:{}, measurements:{}, counts:null|{direcional,alerta,indeterminado},
+   note:"", occurrences:[], photo_ids:[],
+   video_intervals:[{take_id,media_id,start_ms,end_ms}],
+   location_check:{status:"near"|"far"|"uncertain"|"unavailable",
+                   manual_confirmed:boolean,distance_m:null|number,accuracy_m:null|number}}
+location_check é opcional e segue a semântica não bloqueante da versão 2.
+Cada etapa gravada tem exatamente UM intervalo da tomada aceita. Etapas ainda não
+gravadas usam video_intervals=[] e coverage="unknown"; não inventar cobertura/condições.
+photo_ids aponta fotos reais em media raiz; fotos da junção podem ser compartilhadas
+por etapas vizinhas, sem duplicar bytes. Fotos de um mesmo extremo continuam com kind
+start_photo/end_photo/start_alert_photo/end_alert_photo; o vínculo à etapa vem de photo_ids.
+occurrences segue versão 2, mas pertence à etapa. seconds, quando presente, é tempo
+absoluto dentro do arquivo de vídeo referenciado, não relativo ao segmento.
+express usa answers={}, measurements={}, counts=null e photo_ids=[] em todas as etapas;
+note e ocorrências textuais opcionais são permitidos. Não transforma ausência em condição boa.
+Cobertura do vídeo é distinta de completude de fotos/formulário e da aprovação do coordenador.
+
+6. TOMADAS, RELÓGIO E TRANSIÇÕES (NOMES EXATOS)
+recordings: array de 1 a 20 objetos, cada um ligado a UM media.kind="video":
+  {take_id:"ID", media_id:"ID-video", accepted:true|false,
+   clock:"media_elapsed_ms", time_origin:"ISO8601",
+   duration_ms:6000, termination:"stop"|"interrupted",
+   events:[
+     {id:"ev-start",type:"start",elapsed_ms:0,step_index:0},
+     {id:"ev-next-1",type:"transition",elapsed_ms:2000,step_index:1},
+     {id:"ev-next-2",type:"transition",elapsed_ms:4000,step_index:2},
+     {id:"ev-stop",type:"stop",elapsed_ms:6000,step_index:2}
+   ]}
+Exatamente UMA tomada accepted=true por execução, inclusive no modo single.
+Tomadas recusadas podem ser preservadas em recordings/media com accepted=false;
+nenhum video_interval pode referenciá-las. Não é obrigatório exportar retakes descartados.
+Cada take_id/media_id e cada ID de evento são únicos no retorno. Vídeos sem recording
+e recordings sem vídeo são rejeitados. Retakes não herdam eventos nem intervalos.
+Eventos em ordem estritamente crescente de elapsed_ms, inteiros em milissegundos.
+start é primeiro, em 0 e etapa 0; transition indica a etapa de DESTINO e avança exatamente 1.
+O último evento é stop ou interrupt (coerente com termination) e seu elapsed_ms é duration_ms.
+STOP deve ser observado no relógio da gravação ANTES de aguardar gravação em IndexedDB.
+O relógio se refere ao tempo do arquivo original, com zero no início da tomada; não ao
+tempo de execução da missão nem a um relógio reiniciado na passagem de segmento.
+Registrar id+instante observados antes da transação local; retry usa os MESMOS valores.
+Persistir a transição antes de avançar o estado da tela. GPS nunca gera transições.
+Reload não retoma um MediaRecorder anterior; só preserva material realmente persistido.
+
+Intervalos usam [start_ms,end_ms), inteiros, 0 <= start_ms < end_ms <= duration_ms.
+São derivados EXATAMENTE dos eventos da tomada aceita:
+  etapa0: start até primeira transition (ou término);
+  etapa1: primeira transition até segunda (ou término), e assim por diante.
+Não pode haver lacuna, sobreposição, troca de segmento ou intervalo inventado por GPS.
+As etapas gravadas formam um prefixo do percurso; as restantes ficam unknown/sem intervalo.
+termination="interrupted" nunca permite coverage="full" na última etapa gravada nem na raiz.
+Raiz coverage="full" somente se todas as etapas tiverem intervalo e coverage="full",
+e a tomada terminar por stop na última etapa. Nos demais casos, usar coverage="partial".
+A visita parcial pode ser remetida para revisão, mas nunca anunciada como missão completa.
+Ausência de fotos/respostas de full gera pendências; não descartar o vídeo na recepção.
+
+7. SENSORES E LIMITES DE TEMPO
+Sensores continuam schema_version=2, com execution_id igual ao ID ORIGINAL da execução.
+samples.elapsed_ms é global à sessão de sensores. Para associação ao vídeo, incluir
+media_id e media_t_ms (milissegundos relativos à tomada); sem isso não inferir sincronização.
+media_t_ms deve ser não negativo e estar dentro de duration_ms do vídeo correspondente.
+Um sample pode conter contexto fora do vídeo sem media_id/media_t_ms. Não enviar apenas um
+dos dois campos. Sensores não coletados permanecem null/ausentes, com capabilities honestas.
+Ao analisar etapa, filtrar pelo media_id e intervalo [start_ms,end_ms), preservando tempos
+originais e oferecendo tempo relativo à etapa como informação derivada, identificada.
+O receptor inspeciona o arquivo real ao iniciar a análise. Diferença acima de 250 ms entre duração declarada e arquivo
+gera pendência de sincronização e impede análise automática do intervalo incompatível;
+não corta nem estica timestamps silenciosamente. Importação preserva a evidência original.
+
+8. RECEPTOR LOCAL, CORREÇÕES E APROVAÇÃO
+receive(zip, preview=True/False) aceita retorno 3 apenas de missão 3 correspondente.
+Validação integral antes de gravar: identidades/revisões/modos, conectividade da missão,
+mídias/fotos/sensores, eventos e intervalos. Arquivos órfãos continuam rejeitados.
+O ID original identifica a captura inteira. O receptor pode gerar projeções internas por
+etapa gravada, com IDs locais determinísticos; o Assistente NÃO serializa esses IDs.
+Essas projeções preservam capture_execution_id, step_index, mídia original e intervalo;
+análise, conferência e aprovação continuam POR SEGMENTO. Dados não visitados não viram laudo.
+supersedes_id substitui a CAPTURA original inteira, da mesma missão/revisão. Mesmo ID com
+conteúdo diferente é conflito. Correção anterior ainda não recebida é preservada com aviso.
+Um vídeo é armazenado uma vez por hash. A análise decodifica apenas o intervalo pedido,
+sem transcodificar a remessa, e usa cache distinto por hash+intervalo+configuração.
+Resultados/frame times devem distinguir tempo original do vídeo e relativo ao segmento.
+Nenhuma aprovação ou integração no Mapa ocorre automaticamente.
+
+9. EXEMPLOS DE TEMPO (ORÁCULO)
+Vídeo sintético 6 s / 3 etapas: eventos 0,2000,4000,6000 ms.
+Intervalos esperados: [0,2000), [2000,4000), [4000,6000).
+Inverter a direção de uma etapa deve inverter seus nós e locators, não seus timestamps.
+Retorno sem GPS é válido. Gap 1 ms, intervalo duplicado, segmento repetido, salto de etapa,
+evento de outra tomada, coverage full interrompida e downgrade de perfil são inválidos.
+Fixtures executáveis: output/contrato-missoes-v3/ (somente dados sintéticos).
+Não alterar field_assistant/app-20261106 nem campus_app neste componente.

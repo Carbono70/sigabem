@@ -1,0 +1,61 @@
+SigaBem — informações do bundle de mapa
+
+O manifest.json permanece a fonte estruturada usada pelo aplicativo. MAPA.txt,
+UTF-8 na raiz do ZIP, apresenta as mesmas informações para leitura humana.
+O aplicativo não interpreta texto livre para liberar ou calcular trajetos.
+
+Identificação: map_name, package_id, package_version, source_revision.
+map_info (opcional para compatibilidade com os bundles anteriores):
+  location: local do mapa;
+  institution: instituição;
+  created_at: data ISO 8601 de criação desta versão do pacote;
+  description: descrição do conteúdo e seu escopo.
+
+A data de criação do pacote não indica data de visita ou validação em campo.
+Contagens são calculadas dos arrays reais: pois, routes, sections,
+instructions, audio e segments. Não são totais de todo o campus.
+Campos ausentes em versões antigas devem ser identificados como não informados.
+
+Pacote desta atualização: build/interface-test-ab/SigaBem-Gragoata-0.5.2237-1.zip.
+Base cartográfica: revisão 2237 preservada. Não foi consultado nem modificado
+o banco do editor para esta atualização. As 20 gravações foram preservadas.
+Somente A-B-1 possui roteiro de teste; A-B-2 e A-B-3 são alternativas para consulta.
+
+Ferramenta local (não consome tokens nem requer rede):
+  campus_app/.venv/Scripts/python.exe campus_app/map_info.py INPUT.zip OUTPUT.zip --version NOVA_VERSAO
+O enriquecedor é específico do piloto Gragoatá A-B; recusa outro package_id,
+versão repetida e sobrescrita do arquivo de saída. Não gera áudio.
+Os geradores build_interface_test.py e package_bundle.py também incluem MAPA.txt.
+Não execute build_interface_test.py para uma simples atualização editorial:
+ele recompila a partir do mapa corrente e pode gerar áudio.
+
+Uma versão distribuída é imutável. Alterações no bundle exigem nova versão,
+novo SHA-256 e sequência crescente no catálogo privado. Instalação pelo usuário
+continua explícita e validada antes da troca; o mapa offline é preservado.
+
+
+BUNDLES — contrato 2 e voz Dii (04/11/2026)
+O novo bundle é SigaBem-Gragoata-Dii-0.6.2237-1.zip. Sua versão é
+independente da versão do aplicativo. schema_version=2 informa o novo contrato;
+compatibility especifica app_id=sigabem, min_app_version=0.6.0 e
+required_features=[map-info-v1, recorded-audio-v1, voice-info-v1].
+Versões anteriores que só suportam schema1 recusam schema2 controladamente.
+Campos opcionais novos, sozinhos, não significam incompatibilidade.
+
+voice_info identifica Dii, pt-BR, Piper1.3.0, revisão e hashes do modelo,
+fonte, licença CC-BY-NC-ND-4.0 e atribuição TigreGotico Lda/OpenVoiceOS.
+VOZ-LICENCA.txt contém a ficha original do modelo. Uso não comercial nesta
+fase de testes, sem modificar modelo ou identidade vocal. A ficha exata
+consultada está em models/dii-MODEL_CARD.md, com origem em dii-source.json.
+
+Geração local: Gerar-bundle-Dii.cmd NOVA_VERSAO, ou
+.venv/Scripts/python.exe build_voice_bundle.py --version NOVA_VERSAO
+A ferramenta usa o bundle congelado0.5 por padrão; --source permite apontar
+outro bundle do piloto com textos. Mantém IDs/roteiros/grafo; gera somente
+áudios e metadados e verifica hashes. Não chama API nem gasta créditos de voz.
+Cache incremental reutiliza gravações quando texto/modelo/parâmetros coincidem.
+Não sobrescreve bundles já gerados. Para outro mapa/revisão, preparar um
+bundle fonte adequado e escolher versão coerente antes de distribuir.
+
+O novo bundle contém20WAV,146.911segundos. Integridade e reprodução são
+verificações técnicas; a naturalidade/pronúncia continua sujeita ao teste humano.

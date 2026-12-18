@@ -1,0 +1,287 @@
+VERIFICAÇÃO — 29/10/2026
+
+Resultado: editor local disponível em 127.0.0.1:8765. Banco real separado
+de todas as bases de teste. Nenhum segmento de teste foi criado no mapa real.
+
+AUTOMATIZADOS
+29 testes Python passaram (última execução: 13.643 segundos).
+Cobrem reabertura, transações atômicas, concorrência, versões conflitantes,
+idempotência, lixeira, desfazer/refazer sucessivo, integridade de snapshots,
+restauração como revisão nova, checksums de imagens, exportação/reimportação,
+filtros sem duplicação, topologia explícita, validação, bloqueio/proteção,
+agendamento, prévia sem edição, GeoJSON inválido, revisão desatualizada,
+pacote adulterado, ciclo de camadas, números estáveis, associações, UUIDs
+determinísticos de GeoJSON externo e processamento de pacote por arquivo.
+Comando: python -m unittest discover -s tests -p test_persistence.py -v
+
+Geometria JavaScript: projeção e volta, distância métrica, curva, extremos
+exatos, divisão contínua, fração ao longo da linha, círculo, hexágono e
+translação. Comando: node tests/test_geometry.cjs
+
+CONJUNTO REAL COMPLETO
+Pacote de 1.139.741.300 bytes exportado e reconstruído em instalação limpa.
+964 registros, 937 fotos, 1.876 arquivos de mídia. Comparação exata de
+identificadores, geometrias, metadados, camadas e estilos. SHA-256 de todos
+os binários conferidos. Restauração isolada adicional verificada.
+Pacote: data/exports/gragoata-20261029T042057-b2de3af0.zip
+SHA-256: c719d7768a9d432f4ecc0007e8932d3406e6f6ac02b92a0de84210dc9a1449d8
+Resultado legível por máquina: test-results/full-roundtrip.json.
+Execução: tests/full_roundtrip.py (gera outra exportação e base de teste).
+
+INTERFACE
+Criação de trechos em cadeia, conclusão e nova cadeia desconectada;
+seleção com tolerância visual; alteração de acessibilidade;
+curva com manipulador; divisão de curva em dois filhos preservando
+atributos; deslocamento conjunto; reabertura recuperando rascunho;
+reinício do servidor conservando objetos; conflito real entre duas abas,
+com duas propostas distintas preservadas e reconciliação em nova revisão.
+PDF A4 paisagem gerado pela interface com quadrícula, escala e data.
+Renderizado com Poppler e conferido visualmente em test-results/mapa-teste.png.
+
+BACKUPS EM EXECUÇÃO
+O servidor permaneceu executando durante a madrugada. Às 08:10 havia
+17 backups confirmados, sem erro de backup, com o último às 07:54.
+O teste automático também exercita o vencimento do intervalo de 30 minutos.
+Os backups não substituem o salvamento imediato nem uma cópia em outro disco.
+
+LIMITES DA VERIFICAÇÃO
+Não simula falha física de disco, interrupção elétrica durante fsync ou
+encerramento forçado do processo inteiro do navegador. A recuperação de
+rascunho foi verificada por recarregamento; persistência no disco também
+por reinício do servidor. Não constitui garantia absoluta contra falhas.
+O PDF é uma imagem do mapa com título e rodapé; vetores são exportados em
+GeoJSON. O editor foi exercitado no navegador Chromium disponível, no Windows.
+O conteúdo editável de POI/Edificações foi posteriormente obtido e migrado;
+a verificação complementar está descrita abaixo.
+
+Conferência adicional: criação de camada, círculo paramétrico, legenda
+independente e propriedades de sublinhado/itálico na interface. Servidor
+real conferido com 937 fotos, zero rotas de teste e zero conflitos.
+Mutação sem token retornou HTTP 403; CSP local presente.
+
+MIGRAÇÃO COMPLEMENTAR — CARTÓGRAFO REVISÃO 154
+Exportação integral autenticada pelo navegador, sem alteração do Cartógrafo.
+Checksum dos 6.338.080 bytes reconstruídos com a data original da revisão:
+f4326d789ceca66d21a8ebb183fa7049cce919dab11d14e58ab97d4085998b88
+Idêntico ao checksum do registro validation_heads na origem.
+
+Sete testes específicos passaram: IDs e metadados integrais, posição manual
+e automática das legendas, texto oculto, exclusão de rotas e Supervisão,
+recusa de colisões, repetição idempotente e contagens do snapshot verificado.
+Comando: python -m unittest discover -s tests -p test_editable_migration.py -v
+
+Ensaio em cópia isolada: 968 registros anteriores preservados; 287 novos;
+1.255 registros exportados e reimportados por GeoJSON com atributos iguais.
+A orientação dos anéis de polígonos é normalizada conforme RFC 7946;
+coordenadas e formas são preservadas. Os 1.876 binários não foram duplicados.
+As 145 associações preservam hashes, coordenadas, direções e datas.
+Backup e restauração isolada: 1.255 registros na revisão 31, verificados.
+Resultado: test-results/editable-migration.json.
+
+Aplicação no banco real: revisão 30 → 31, em uma única transação.
+Todos os registros anteriores, incluindo os quatro segmentos, comparados
+antes/depois e iguais. Checkpoints e seus hashes em audit/editable-migration.json.
+
+Interface: escolha de símbolo entre objetos sobrepostos corrigida;
+seleção do ponto IACS (sul) abre o identificador original e três fotos
+carregadas do armazenamento local. As cores de origem são exibidas sem
+substituição automática pela paleta. Pesos e deslocamentos dos textos
+importados são respeitados pelo renderizador.
+
+Teste de arraste na interface: legenda do IACS (sul) movida e gravada;
+coordenada do ponto associado permaneceu exatamente igual à origem.
+Regressão da seleção de radios: node tests/test_forms.cjs — passou.
+
+CÂMERAS ASSOCIADAS AOS PONTOS — 29/10/2026
+Implementação restrita à apresentação, sem alteração de esquema ou dados.
+40 câmeras agrupam as 145 fotografias vinculadas aos pontos. A apresentação
+usa IDs e hashes já existentes; não duplica arquivos nem muda coordenadas.
+
+Teste automatizado: node tests/test_poi_photos.cjs — passou.
+Cobertura: agrupamento determinístico, fotos ocultas/excluídas, vínculos
+ausentes, contagens após adicionar/remover fotos, nenhuma mutação nos
+registros, acompanhamento do ponto e remoção dos listeners/overlays antigos.
+Regressões de formulário e geometria também passaram; JavaScript válido.
+
+Interface em cópia isolada do projeto: galeria por mouse e Enter,
+miniaturas, Anterior/Próxima, setas do teclado, imagem original de
+1920 × 1440 carregada e ausência de erros no console. Visibilidade da
+camada removeu 40 câmeras e as restaurou ao reativar. Abrir a galeria
+com um rascunho ativo não criou segmentos nem concluiu/apagou o rascunho.
+O arraste de 48 pixels do losango deslocou a câmera pelos mesmos 48 pixels.
+As coordenadas das 145 fotos e os quatro segmentos existentes ficaram iguais.
+A área clicável do ícone não cobre o centro do losango.
+Prévia de impressão conferida com câmeras e contadores em preto.
+
+Abrir e navegar pela galeria manteve os 1.255 registros e a revisão do
+banco de teste intactos. As únicas três operações posteriores no teste
+foram dois controles de visibilidade e um movimento intencional de ponto.
+Resultado legível por máquina: test-results/poi-gallery.json.
+
+REFERÊNCIA GEOGRÁFICA REVERSÍVEL — 29/10/2026
+A grade do serviço municipal usado pelo Cartógrafo foi copiada para
+armazenamento próprio: 2.490 endereços de tiles, níveis 18 a 21,
+186.271.247 bytes recebidos, todos os PNGs e SHA-256 conferidos.
+Projeção nativa: EPSG:3857. Não houve transformação de geometrias salvas.
+O fotomosaico já tinha os mesmos limites WGS84 da fonte e foi preservado.
+
+Node: tests/test_raster_reference.cjs — passou. Confere todos os URLs
+locais, a equivalência numérica das bordas com as fórmulas do Cartógrafo,
+os níveis de zoom, o perfil anterior, opacidade e imutabilidade dos metadados.
+Geometria e agrupamento das fotos também passaram nos testes existentes.
+
+tests/verify_georeference.py — passou. Em cópia isolada, instalou a
+referência, criou um novo segmento e depois reverteu/reabilitou o modo.
+Todas as geometrias e atributos anteriores e o novo segmento foram
+preservados. Backup e restauração com as novas mídias foram verificados.
+O perfil com todos os hashes foi preservado na exportação GeoJSON.
+
+Interface: alternância Cartógrafo → Anterior → Cartógrafo gravada;
+zoom de detalhe com imagens locais, contornos e escala conferidos;
+prévia de impressão com fundo, feições e câmeras conferida. Nenhum erro
+foi detectado no console. Fontes raster são reaproveitadas ao ocultar
+pontos e legendas, evitando recarregamento desnecessário dos fundos.
+
+Banco real: revisão 64 → 65. Apenas Ortofoto e Fotomosaico receberam
+configuração de modo; os demais 1.253 registros anteriores ficaram iguais.
+Todos os campos anteriores dos dois fundos também foram mantidos.
+Um registro de proveniência foi acrescentado. Checkpoint anterior e
+backup posterior verificados, com teste isolado de restauração.
+Resultados: audit/georeference-installation.json e test-results/georeference.json.
+Reversão: Mais opções / Referência dos fundos / Anterior / Aplicar referência.
+Alternativa: Reverter-georreferenciamento.cmd. A reversão muda somente os
+modos de exibição e preserva todas as edições posteriores do mapa.
+
+Pacote portátil específico dos fundos: exportado e reimportado em outra
+instalação isolada. 2.261 arquivos únicos, incluindo as imagens anteriores;
+2.490 endereços de tiles. Todos os binários conferidos por SHA-256.
+Perfis, limites, projeção, hashes e opções anteriores comparados e iguais.
+Reversão após a importação também passou. Pacote: 196.055.503 bytes.
+Resultado: test-results/reference-portable.json.
+
+VISIBILIDADE EM GRUPO — 29/10/2026
+Node: tests/test_layer_groups.cjs — passou. Subgrupos, visibilidade parcial,
+ancestrais ocultos, camadas removidas e metadados preservados.
+Interface em base isolada: exibir todas a partir de estado parcial,
+ocultar todas, desfazer e refazer. As 40 câmeras desaparecem e retornam
+com a visibilidade das fotos. Enter no ícone durante um desenho preservou
+o rascunho. Todos os registros geométricos e demais atributos das camadas
+foram comparados e permaneceram iguais. Nenhum erro no console.
+Resultado: test-results/layer-groups.json.
+
+
+30/10/2026 — Extremos e rotação de segmentos
+- JavaScript: testes métricos de alongamento/encurtamento, extremo oposto
+  exato, preservação de curva, rotação e rotação inversa, comprimento,
+  atributos, topologia, bloqueio de vizinho e recusa de segmento degenerado.
+- SQLite: planos reais do frontend aceitos atomicamente; nós e vizinhos
+  consistentes; exportação GeoJSON; reabertura; Desfazer e Refazer.
+- 29 testes existentes de persistência aprovados e 2 novos testes de integração.
+- Navegador: arraste de A em segmento reto e curva; apenas A alterado e B
+  preservado exatamente; curva mantida com 65 coordenadas e controle original.
+  Giro de segmento reto e curvo confirmado pela gravação; Desfazer do giro
+  da curva restaurou a geometria. Nenhum erro/aviso no console de testes.
+- Os gestos foram executados na base isolada
+  test-results/segment-editing-ui-20261030; nenhum segmento de teste foi
+  introduzido na base principal.
+Comandos: node tests/test_route_editing.cjs
+          python -m unittest discover -s tests -p test_route_editing.py
+
+
+30/10/2026 — Rua / pavimentada / terra
+- Testes JS: filtros aninhados, pais ocultos, filhos independentes, união com
+  filtros existentes, classificação exclusiva e valores herdados no desenho.
+- Cópia isolada da base real: 16 terra e 43 pavimentada; invariância exata dos
+  demais atributos, estilos não solicitados, números, geometrias e vínculos.
+  Exportações filtradas, Desfazer e Refazer aprovados; integridade SQLite ok.
+- Navegador isolado: desenhado R60 em terra (pontilhado); Tipo de rua mudou
+  para pavimentada e contínuo, mantendo o identificador. Ocultar pavimentada
+  removeu os trechos correspondentes do mapa. Nenhum erro/aviso de console.
+- Cinco testes existentes de numeração R aprovados; testes de formulários
+  e de visibilidade de grupos aprovados.
+- Base principal: classificação transacional aplicada, 16/43 confirmados
+  por exportação HTTP GeoJSON, integrity_check=ok e foreign_key_check vazio.
+- Backup anterior verificado, revisão 423. Operação: revisão 424.
+  Os gestos sintéticos ficaram somente na base isolada.
+Comandos: node tests/test_route_filters.cjs
+          python -m unittest discover -s tests -p test_road_numbering.py
+
+
+30/10/2026 — Estacionamento e marcador de vaga PCD
+- 29 testes de persistência existentes passaram após a mudança na exportação.
+- 2 testes novos de SQLite/GeoJSON: camada vazia, metadados dos descendentes,
+  exportação da camada pai, exportação própria, importação em instalação limpa,
+  preservação do símbolo/atributos da vaga e Desfazer.
+- JavaScript: quadrados métricos em todos os sentidos, lados iguais, ângulos
+  retos, marcadores PCD independentes, dados exportáveis e ícone local/impresso.
+  Testes de geometria, filtros aninhados, formulários e grupos aprovados.
+- Navegador em cópia isolada: inserida vaga PCD com pictograma azul; quadrado
+  de dois cliques e polígono livre de três vértices gravados. Os três objetos
+  constam da exportação da camada pai. Sem avisos/erros no console.
+- Base principal: apenas o nome do pai mudou e uma camada foi adicionada.
+  Estacionamento permaneceu com zero objetos. Terra=16 e pavimentada=43,
+  confirmados pelas APIs GeoJSON após reiniciar o servidor local.
+  SQLite integrity_check=ok; foreign_key_check vazio.
+- Barra de ferramentas ajustada para quebrar linha em painéis estreitos.
+  Painel de estacionamento é restaurado ao reabrir o aplicativo.
+Comandos: node tests/test_parking.cjs
+          python -m unittest discover -s tests -p test_parking.py
+
+
+30/10/2026 — Seleção automática após criação
+- Navegador em base vazia isolada: dois segmentos criados em cadeia;
+  Propriedades mostrou Segmento 1 e depois Segmento 2 automaticamente,
+  sem interromper o modo de desenho. Barra de rascunho ativa e barra de
+  edição flutuante oculta durante a cadeia. Enter manteve Segmento 2
+  selecionado e revelou novamente a barra flutuante.
+- Foto PNG de teste associada ao Segmento 2: foto automaticamente selecionada
+  após salvar; painel mostrou legenda e prévia. Associação e continuidade
+  exata entre os segmentos conferidas no banco isolado.
+- JavaScript válido. Os testes não criaram objetos na base principal.
+
+
+30/10/2026 — Fechamento de polígonos por snap
+- Base isolada polygon-close-ui-20261031: marcador Início visível e prévia
+  preenchida com contorno fechado. Clique a 10 px do início, após três
+  vértices, concluiu o polígono sem Enter e o selecionou automaticamente.
+- SQLite: triângulo salvo com exatamente quatro coordenadas (três vértices
+  mais fechamento); primeira e última coordenadas idênticas.
+- Retornar ao início com somente dois vértices não concluiu a forma.
+- Snap desligado não fechou ao clicar perto do início; Enter/Concluir
+  continuou funcionando e gerou anel fechado. Cancelamento não criou objetos.
+- GeoJSON com os dois anéis fechados; SQLite integrity_check=ok; console sem
+  erros/avisos. Base principal não recebeu objetos de teste.
+
+
+30/10/2026 — Polígono desaparecia após concluir
+- Diagnóstico na base principal: quatro polígonos ativos em estacionamento;
+  grupo pai rotas-rua com visible=false. Nenhuma geometria foi perdida.
+- Reparo: pai exibido, terra/pavimentada permanecem efetivamente ocultas;
+  comparação dos registros confirmou que os quatro objetos não mudaram.
+  Operação registrada em audit/reparo-visibilidade-estacionamento-20261031.json.
+- JS: revealPlan com múltiplos ancestrais ocultos, preservação das demais
+  ramificações, idempotência e planejamento sem mutar os dados de entrada.
+- Navegador isolado reproduziu o pai oculto. Polígono fechado por snap
+  continuou visível e selecionado, com o pai automaticamente ativado.
+  Um único Desfazer removeu o desenho e restaurou todas as visibilidades;
+  Refazer recuperou a forma visível. SQLite integrity_check=ok.
+
+- Teste do commit real em ambiente JS isolado: destino físico estacionamento,
+  filtro de ruas pavimentadas, seleção do filtro pai e de Rotas. Transações
+  incluem visibilidade necessária e retornam somente os objetos solicitados,
+  preservando seleção automática. Falhas não mutam o estado em memória;
+  edições comuns não sobrescrevem a visibilidade manual.
+  Comando: node tests/test_creation_visibility.cjs
+
+
+30/10/2026 — Cores de preenchimento
+- Navegador isolado: polígono mudou para amarelo; retângulo novo nasceu cinza
+  claro; seletor personalizado alterou a cor para #ef8080; retorno ao cinza
+  claro funcionou. Geometria preservada em edição de cor.
+- Cores persistidas e exportadas em style.fill no GeoJSON. Ícones PCD e áreas
+  fora do estacionamento não recebem o padrão de preenchimento de estacionamento.
+- Testes JS de estilos padrão e isolamento de cores aprovados; testes de
+  visibilidade de criação continuam passando.
+- Na base principal, a única área ativa de estacionamento sem preenchimento
+  definido recebeu cinza claro. Demais registros e geometrias preservados.
+  Registro da operação: audit/estacionamento-cinza-20261031.json.

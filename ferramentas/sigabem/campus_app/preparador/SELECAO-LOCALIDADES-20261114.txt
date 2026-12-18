@@ -1,0 +1,48 @@
+SELEÇÃO DAS LOCALIDADES DE ORIGEM E DESTINO DO PACOTE
+
+Implementado catálogo de localidades na Fonte e nos Trajetos. Seleção única para
+origem/destino, com acessos somente no detalhamento. Apenas curadoria incluída e
+operação não inativa são oferecidas; desconhecido continua explicitamente pendente.
+RU é selecionado como agrupador; Ref1/Ref2 são escolhidos ao preparar um trajeto e
+testados separadamente na interconexão. IACS é uma opção, com dois acessos detalhados.
+
+selected_locality_ids é configuração do projeto do Empacotador. Não muda curadoria
+do mapa nem localidade/acesso na fonte. Sem campo novo, projetos históricos mantêm
+seu contrato; interface deriva uma prévia da seleção antiga, sem gravação por leitura.
+Alteração explícita/teste pela nova interface grava a seleção com backup e revisão
+esperada. Seleção vazia permanece vazia. Localidades usadas em trajetos são protegidas
+contra desmarcação; não se removem roteiros/áudios/aprovações automaticamente.
+Projetos sem cadastro de localidades exibem orientação de preparação na etapa11;
+não se criam localidades a partir de nome/proximidade de POIs.
+
+Busca de trajetos: localidade → unidade, quando houver → acessos no detalhamento.
+Alternativas mantêm IDs da localidade/unidade e dos acessos concretos. Inclusão em
+lote e interconexão usam pares dirigidos das localidades/unidades selecionadas,
+considerando as alternativas de acesso sem tratar cada porta como um destino.
+BCG continua preservando rampa/escada mesmo com limite1. Pontos técnicos/contexto
+permanecem no mapa importado, sem seleção de destinos por checkbox de ponto.
+
+Exportação preserva catálogo/contexto e curadoria original. Na projeção para o App,
+somente localidades/unidades selecionadas são incluídas para origem/destino; demais
+ficam excluídas nessa projeção, com source_destination_selection de procedência.
+Acessos pendentes sem atendimento confirmado permanecem no catálogo contextual,
+não são promovidos ao contrato operacional. Nenhuma caminhada é aprovada por seleção.
+Formato consumidor locality-navigation-v3 existente: não exigiu alteração no App.
+
+VERIFICAÇÃO
+114testesPython passaram. EnsaiosJS de lista compartilhada/interconexão e contrato
+real do consumidor passaram. Edge isolado: selecionar somente IACS/PICS2 reduz teste
+a2destinos/2pares; adicionar RU permite Ref1/Ref2 e mantém dois acessos IACS no
+detalhamento; inclusão de trajeto preserva identidade da unidade/agrupador; seleção
+persiste após recarga, sem pageErrors ou alterações na curadoria/produção.
+ZIPdeQA com2localidades selecionadas passou no importador real, preservando áudios
+reais existentes e curadoria da fonte. Não publicado, não substitui pacote vigente.
+Relatórios em dados/empacotador/qa/locality-selection.report.json e
+locality-selection-consumer.report.json.
+Serviço ativado pelo Hub após busy=false/sem jobs ativos. Projeto87c616201aa5da97
+mantém8localidades principais selecionadas,9localidades/unidades finais,72/72pares
+calculáveis. Fonte/roteiros/áudios existentes preservados. Nada publicado.
+
+Análise da visão ampliada de processo é distinta deste ajuste autorizado: estrutura
+multimódulo, subgrafos por apoio e fluxo guiado ainda precisam de adequação. Não foram
+implementados automaticamente como se a seleção concluísse essa arquitetura.

@@ -1,0 +1,60 @@
+MESMA LISTA PARA ORIGEM E DESTINO — PRÓXIMA VERSÃO — 14/11/2026
+
+AUTORIDADE E PRECEDÊNCIA
+Decisão em continuidade/editor-localidades/D12-ORIGEM-DESTINO-PROXIMA-VERSAO.txt
+e PENDENCIAS-APOS-D01-A-D12.txt. Substitui a pendência anterior e a proposta de
+usar curadorias independentes já nesta versão. Documentos históricos v1/v2/v3
+permanecem registros da implementação de cada momento; este é o ajuste vigente.
+
+IMPLEMENTADO NO EMPACOTADOR
+Uma curadoria destination_selection governa ambos os menus e a geração.
+Operação da localidade, disponibilidade física, habilitação do acesso, escolha
+de unidade e vínculo explícito com o grafo continuam independentes da curadoria.
+origin_selection histórico é preservado nos dados existentes, mas não funciona
+como exceção de inclusão/exclusão por papel. Não são alterados projetos salvos.
+Campos não informados continuam não informados; lista compartilhada não afirma
+que uma porta esteja aberta nem cria caminhos ou acessibilidade certificada.
+
+Selecionar RU exige escolher Ref1/Ref2, tanto na origem quanto no destino;
+cada unidade usa seus próprios acessos. IACS mantém uma localidade com dois
+acessos, sem transformar as portas em unidades. Interconexão examina todos os
+pares direcionados da lista compartilhada; não usa mais o bloqueio obsoleto
+origin_policy_pending. Desconexão e condições de acesso continuam diagnosticadas.
+
+Campus/entradas e Moradia continuam excluídos. Galeria, EdUFF, Centro de
+Vivências/lanchonete e auditórios excluídos não reaparecem apenas como origens.
+Referências continuam contexto, não acessos ou destinos adicionais.
+
+TRANSPORTE E COMPATIBILIDADE
+Novas exportações com locality_configuration usam locality_navigation v3,
+origin_selection igual a destination_selection em cada localidade e marcador
+selection_policy=shared-destinations-v1. O catálogo de configuração original
+preserva campos históricos; a igualdade é aplicada na projeção de distribuição.
+App mínimo 0.14.0, locality-navigation-v1, locality-units-v1 e locality-roles-v1
+mantidos. Se navigation-texts-v1 estiver em uso, mínimo 0.15.0 como já definido.
+Nenhum contrato novo ou alteração do app é necessário para consumir os campos
+iguais. O módulo real do consumidor foi usado nos testes sem edição de arquivos.
+Pacotes antigos e ZIPs vigentes permanecem intocados; não há migração silenciosa.
+Sem configuração nativa, o contrato legado mantém a seleção manual existente,
+que já partilha os pontos entre origem/destino. Novas fontes respeitam exclusões.
+
+TO-DO FUTURO — NÃO IMPLEMENTADO AGORA
+- Melhorar separação de origem/destino e curadoria específica por papel.
+- Avaliar entradas do campus como origens mediante decisão humana futura.
+- Localização atual/manual, confirmação espacial e auxílio por sensores.
+- Rever relação dessas políticas com unidades e acessos, mantendo versões.
+
+LIMITES DESTA ATUALIZAÇÃO
+Somente código, interface, testes e documentação do Empacotador alterados.
+Nenhum banco/mapa do Editor, arquivo do app, rascunho de texto ou pacote vigente
+foi modificado; nenhuma publicação, exportação de produção ou reinício de serviço.
+O código será carregado na próxima inicialização do Empacotador; a sessão atual
+de revisão de textos foi preservada. Não se apresenta teste de código como
+ativação no processo em execução.
+
+VERIFICAÇÕES
+53 testes Python passaram, incluindo quatro testes específicos de lista
+compartilhada, exclusões, campos históricos divergentes, acesso desconhecido/
+desabilitado e unidades RU. Ensaios JS do consumidor real, dos filtros de menu,
+da interconexão e da lista de áudios do Estúdio passaram; sintaxe conferida.
+O teste de integração de textos com ZIP/importador real permanece aprovado.

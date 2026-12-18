@@ -1,0 +1,7 @@
+Referências de trechos — editorial-local-v9
+
+As sugestões aproveitam registros de sinalização do snapshot importado, ligados pelo junction_node_id e pelos IDs dos segmentos envolvidos. Não há associação por proximidade.
+Junções T/Y são descritas como bifurcação. Junções em L são descritas como curva do caminho. A origem do texto fica registrada em endpoint_reference_sources, sem converter instalação desconhecida em confirmação física.
+Nós declarados apenas conexões técnicas (physical_reference=none_declared), políticas de silêncio e alertas descartados continuam respeitados.
+Uma manobra, mudança de piso ou orientação sem referência não força um checkpoint. Sua instrução e seus avisos permanecem dentro do trecho. A chegada ao destino continua confirmável. Limites de comprimento são metas.
+O uso do novo gerador exige regeneração explícita; fontes, versões e roteiros antigos não são reescritos na leitura.

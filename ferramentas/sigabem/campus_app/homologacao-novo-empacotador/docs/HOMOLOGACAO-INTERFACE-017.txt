@@ -1,0 +1,20 @@
+SigaBem homologação — apresentação de localidades e trajetos — 2026-11-15
+
+Publicado apenas em https://sigabem-homologacao.lovable.app
+Projeto93aa528a-84cf-4339-b361-1bda95fdab68;commit7422626ac6ba9ebd0d4c6d37c17b949784bad169;deploymentdacda2ab-3ca6-4076-96ab-412f345fc27e. Versão0.17.0 mantida.
+
+Acesso único elegível é derivado automaticamente e exibido estaticamente;2+exigem escolha;0mantém pendência. Unidade continua explícita. Troca de localidade/unidade descarta escolha obsoleta. Os filtros de disponibilidade/navegação/seleção não mudaram.
+Rótulo descriptive_name + name usual entre parênteses; fallback seguro ao catálogo pelo mesmoid; igualdade de nomes ou sufixo já presente não duplica. Sem short_name redundante. Avisos genéricos de metadados ausentes foram removidos da apresentação; desconhecido não vira disponível.
+Apenas os dois separadores de título conhecidos foram normalizados na exibição. Nenhuma decodificação geral. Distância estimada global: <10 menos de10metros;demais arredondadas dezenas. Medidas registradas e métricas exatas/ordenação/recomendação não mudaram. Narrativas e gravações1.0.0 literalmente preservadas.
+
+TestesLovable:72focados+suíte484passaram/3opt-inignorados;follow-updedup25localitytests;tipos/build65assetspassaram.
+QAindependente no endereço publicado com ZIPcompleto:Instituto de Biologia(BlocoM);autoacessoBlocoA/BlocoM;IACSduploexigeescolha;trocasrecalculam;rotaexibe240m para237,8m;separadores visíveis corretos;preparação/reload/offline mantidos. LeituraIDBcomprovou títulooriginalcorrompido/distância237,8/audio3551/zeroeligible intocados. externalRequests=[]/pageErrors=[]. Relatórioqa/homologation-presentation.json.
+QAatualização:perfilpersistente preparado ANTESdeploy com pacote completo e sessãoBlocoA→CASQtrecho1;apósdeploy mesmo perfil preservou JSONexato da sessão,package/version/3551audio/zeroeligible semreimportar;UI nova comprovada pela labelBiologia. Relatóriosqa/homologation-upgrade-prepare.json eqa/homologation-upgrade-verify.json.
+
+Produção revalidadaHTTP200versão0.11.0 em https://sigabem-gragoata.lovable.app;fonteoriginala00af08a63be863e2da2acd333b8604df95f6928inalterada. CSPself-only/authinerte/repositórioremotodesativado preservados. ZIPoriginalSHA6ed899170aebb9c7d8113709ac2ebb733d53f8b854e98ac44bdca8f8e66fe1d3 reconferido após trabalho. Nenhum novo pacote/áudio.
+
+iPhone: com internet, usar o MESMO ícone instalado ou a MESMA aba deSafari que contém o mapa. NoSafari recarregar a página;noícone fecharereabrir. Aguardar atualização;seinterfaceantiga persistir,reabrirnovamente após alguns segundos. Não limpardados/caches,nãoremoveroícone,nãoreimportarporrotina,nãotrocarentreSafari/PWA para forçar atualização. Instalações/perfis podem ter armazenamento separado. Teste realizado emEdge, não em iPhonefísico. A versão permanece0.17.0;reconhecer interface nova pelo rótuloInstituto de Biologia(BlocoM) e acessoúnico estático.
+
+Código remoto de desenvolvimento deve continuar no projeto dehomologação. frontend-validation local é referência histórica/paratests;esta rodada alterou código viaLovable exclusivamentehomologação e scripts/reciboslocais, não sincronizou toda a fonte remota isolada para a árvore local.
+
+Checagem complementar de cards/resumos: teste publicado passou também ausência de Tempo não informado, Disponibilidade física do acesso não informada, Condições do acesso não informadas e prioridade não informada em alternativas/preparação; aviso real de teste da interface preservado. Sem novo patch ou deploy.

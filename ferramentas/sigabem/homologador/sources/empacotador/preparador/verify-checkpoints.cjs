@@ -1,0 +1,8 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const app=path.resolve(__dirname,'../frontend-validation'),ts=require(require.resolve('typescript',{paths:[app]}));
+require.extensions['.ts']=(mod,file)=>mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
+(async()=>{const {parsePackageFile}=require(path.join(app,'src/lib/package/importer.ts'));const n=require(path.join(app,'src/lib/navigation.ts'));const pkg=await parsePackageFile('test.zip',new Uint8Array(fs.readFileSync(process.argv[2])));const m=pkg.manifest;let checkpoints=0;
+for(const r of m.routes){const steps=n.getRouteSteps(m,r),groups=n.getRouteGroups(m,r);let s=n.startSession(m,r.id,null,'interface_test');assert.equal(s.mode,'trecho');
+for(const g of groups){const end=g.indices.at(-1);assert.equal(n.nextConfirmableIndex(s,steps,groups),end);s=n.confirmSectionEnd(s,steps,groups);assert.equal(s.confirmedIndex,end);checkpoints++;}
+let detailed=n.startSession(m,r.id,null,'interface_test','detalhado');for(let i=0;i<steps.length;i++){const before=detailed.confirmedIndex;if(!steps[i].confirmable){assert.equal(n.confirmAt(detailed,steps,i,groups).confirmedIndex,before);detailed=n.consultNext(detailed,steps.length,groups);assert.equal(detailed.confirmedIndex,before);}else detailed=n.confirmAt(detailed,steps,i,groups);}
+}process.stdout.write(JSON.stringify({ok:true,routes:m.routes.length,checkpoints,importer:'real',navigation:'real',audio:'synthetic test fixtures only'}));})().catch(e=>{process.stderr.write(String(e));process.exitCode=1;});

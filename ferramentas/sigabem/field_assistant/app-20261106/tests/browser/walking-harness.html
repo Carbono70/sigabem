@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caminhada sintética local</title></head><body><div id="root"></div><script type="module">
+import RefreshRuntime from '/@react-refresh';RefreshRuntime.injectIntoGlobalHook(window);window.$RefreshReg$=()=>{};window.$RefreshSig$=()=>type=>type;window.__vite_plugin_react_preamble_installed__=true;
+await import('/@vite/client');
+import React from '/node_modules/.vite/deps/react.js';import ReactDOM from '/node_modules/.vite/deps/react-dom_client.js';import '../../src/styles.css';
+import * as store from '../../src/lib/walking/store.ts';import {openWalking} from '../../src/lib/walking/runtime.ts';
+const {WalkingPanel}=await import('../../src/components/walking/WalkingPanel.tsx');
+const params=new URLSearchParams(location.search),id=params.get('id');
+const row=id ? await store.get('drafts',id):await store.create({id:crypto.randomUUID(),title:'Percurso sintético de teste',submode:params.get('general') ? 'Circulação geral':'Caminho acessível',circuit:params.has('general'),start:{label:'Entrada',coordinate:[-43.131,-22.899]},end:{label:'Saída',coordinate:[-43.130,-22.898]},points:[{id:'point-a',label:'Ponto um',coordinate:[-43.1307,-22.8987]},{id:'point-b',label:'Ponto dois',coordinate:[-43.1303,-22.8983]}],suggestedLine:[[-43.131,-22.899],[-43.130,-22.898]]});
+const runtime=await openWalking(row.id,()=>{}),canvas=document.createElement('canvas');canvas.width=480;canvas.height=270;const ctx=canvas.getContext('2d');let frame=0;const timer=setInterval(()=>{ctx.fillStyle=frame++%2?'#227766':'#eecc66';ctx.fillRect(0,0,480,270);},80);
+runtime.capture.stream=canvas.captureStream(12);
+window.walkingTest={runtime,store,id:row.id};ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(WalkingPanel,{runtime,onBack:()=>{}}));
+window.addEventListener('pagehide',()=>{clearInterval(timer);runtime.dispose();});
+</script></body></html>

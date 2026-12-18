@@ -1,0 +1,31 @@
+FONTES CONSULTADAS — 05/11/2026
+
+Captura: HTTPS/permissões; preferências de resolução não garantem configurações.
+https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia
+https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder
+https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static
+Chunks podem chegar atrasados e variar de tamanho. Não deduzir tempo por quantidade.
+https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/dataavailable_event
+
+Sensores: detectar suporte e solicitar por gesto; ausência não é zero.
+https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent/requestPermission_static
+https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent
+https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates
+Altitude web é relativa ao elipsoide WGS84; pode ser negativa/null.
+https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates/altitude
+Pedômetro nativo não é API genérica exposta ao navegador.
+https://developer.apple.com/documentation/coremotion/cmpedometer
+https://developer.apple.com/documentation/webkitjs/deviceorientationevent
+
+Compartilhamento: preparar File antes, novo gesto chama share imediatamente.
+https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share
+https://webkit.org/blog/13862/the-user-activation-api/
+mailto padroniza endereço e cabeçalhos/corpo, não anexos automáticos.
+https://www.rfc-editor.org/rfc/rfc6068.html
+Gmail pessoal: anexos até 25 MB; outras contas têm limites próprios.
+https://support.google.com/mail/answer/6584?hl=pt-BR
+Documentos WhatsApp: verificar tamanho e compatibilidade no aparelho real.
+https://www.whatsapp.com/messaging?lang=en
+
+As referências não substituem teste físico de câmera, sensores, recuperação e
+compartilhamento no iPhone 13 Pro Max/Safari/PWA e Android.

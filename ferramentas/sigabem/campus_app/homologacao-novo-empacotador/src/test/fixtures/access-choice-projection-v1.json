@@ -1,0 +1,1765 @@
+{
+  "format": "campus-accessible-navigation",
+  "schema_version": 2,
+  "package_id": "synthetic-access-app",
+  "package_version": "1",
+  "campus_id": "synthetic-doors",
+  "source_revision": 1,
+  "generated_at": "2026-11-22T03:11:11.175909+00:00",
+  "publication_status": "draft",
+  "map_name": "Mapa fictício de portas",
+  "compatibility": {
+    "app_id": "sigabem",
+    "min_app_version": "0.21.0",
+    "required_features": [
+      "guidance-transitions-v1",
+      "locality-navigation-v1",
+      "locality-units-v1",
+      "navigation-phase-timing-v1",
+      "navigation-texts-v1",
+      "producer-access-choices-v1",
+      "producer-route-ranking-v1"
+    ]
+  },
+  "pois": [
+    {
+      "id": "a1",
+      "name": "Porta fictícia a1",
+      "source_node_id": "n1",
+      "active": true,
+      "access_availability": "available",
+      "served_locality_ids": [
+        "A"
+      ],
+      "origin": true,
+      "destination": true,
+      "access_service_ids": [
+        "service-a1"
+      ]
+    },
+    {
+      "id": "a2",
+      "name": "Porta fictícia a2",
+      "source_node_id": "n2",
+      "active": true,
+      "access_availability": "available",
+      "served_locality_ids": [
+        "A"
+      ],
+      "origin": true,
+      "destination": true,
+      "access_service_ids": [
+        "service-a2"
+      ]
+    },
+    {
+      "id": "b1",
+      "name": "Porta fictícia b1",
+      "source_node_id": "n3",
+      "active": true,
+      "access_availability": "available",
+      "served_locality_ids": [
+        "B"
+      ],
+      "origin": true,
+      "destination": true,
+      "access_service_ids": [
+        "service-b1"
+      ]
+    },
+    {
+      "id": "b2",
+      "name": "Porta fictícia b2",
+      "source_node_id": "n4",
+      "active": true,
+      "access_availability": "available",
+      "served_locality_ids": [
+        "B"
+      ],
+      "origin": true,
+      "destination": true,
+      "access_service_ids": [
+        "service-b2"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "tactile-long",
+      "nodeA": "n1",
+      "nodeB": "n3",
+      "length_m": 60,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ]
+    },
+    {
+      "id": "short-gap",
+      "nodeA": "n2",
+      "nodeB": "n3",
+      "length_m": 10,
+      "rua": false,
+      "piso_tatil": false,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ]
+    },
+    {
+      "id": "destination-link",
+      "nodeA": "n3",
+      "nodeB": "n4",
+      "length_m": 10,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-14f53bfa4eba1376d8708a5b",
+      "origin": "a1",
+      "destination": "b1",
+      "title": "Localidade fictícia A → Localidade fictícia B",
+      "status": "draft",
+      "eligible": false,
+      "distance_m": 60.0,
+      "distance_method": "frozen_candidate_physical_length",
+      "estimated_time_minutes": null,
+      "recommendation_reason": null,
+      "overview": "",
+      "conditions": [
+        {
+          "code": "tactile_discontinuity",
+          "status": "absent"
+        },
+        {
+          "code": "stairs_or_steps",
+          "status": "absent"
+        },
+        {
+          "code": "ramps",
+          "status": "absent"
+        },
+        {
+          "code": "vehicles",
+          "status": "absent"
+        }
+      ],
+      "section_ids": [
+        "adapted-section-6d9aaeab5ff9b030248ab89b"
+      ],
+      "instruction_ids": [
+        "adapted-instruction-3ef50a6be76a012155f88087",
+        "adapted-instruction-587278c234fc346acb900f9b",
+        "adapted-instruction-d4aef6bf9b2f14d5489fdf94"
+      ],
+      "segment_ids": [
+        "tactile-long"
+      ],
+      "oriented_path": [
+        {
+          "segment_id": "tactile-long",
+          "direction": "forward"
+        }
+      ],
+      "source_pair_id": "8f568a1e2d84e902e06cc700fec3925d3f3d6cf648ff74c0b7c113279682a937",
+      "source_request": {
+        "origin_id": "a1",
+        "destination_id": "b1",
+        "origin_node": "n1",
+        "destination_node": "n3",
+        "origin_locality_id": "A",
+        "destination_locality_id": "B",
+        "context": "walking"
+      },
+      "source_features": {
+        "tactile_discontinuity": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "tactile-long",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "stairs_or_steps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "tactile-long",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "single_step_segment_ids": [],
+          "stairway_segment_ids": [],
+          "unknown_step_count_segment_ids": []
+        },
+        "ramps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "tactile-long",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "vehicles": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "tactile-long",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "tactile-long",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "crossings": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "tactile-long",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_count": 0,
+            "physical_event_ids": [],
+            "types": {}
+          },
+          "shared_circulation": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "tactile-long",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_length_m": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "route-bfbe2ddba9a921b2ca15a7d9",
+      "origin": "a1",
+      "destination": "b2",
+      "title": "Localidade fictícia A → Localidade fictícia B",
+      "status": "draft",
+      "eligible": false,
+      "distance_m": 70.0,
+      "distance_method": "frozen_candidate_physical_length",
+      "estimated_time_minutes": null,
+      "recommendation_reason": null,
+      "overview": "",
+      "conditions": [
+        {
+          "code": "tactile_discontinuity",
+          "status": "absent"
+        },
+        {
+          "code": "stairs_or_steps",
+          "status": "absent"
+        },
+        {
+          "code": "ramps",
+          "status": "absent"
+        },
+        {
+          "code": "vehicles",
+          "status": "absent"
+        }
+      ],
+      "section_ids": [
+        "adapted-section-5582c62004052be93a6bf040"
+      ],
+      "instruction_ids": [
+        "adapted-instruction-f51f0bbd6ad4e19e7fd3ef74",
+        "adapted-instruction-ce7ed2ba591296cd9d9a760c",
+        "adapted-instruction-64d3d034f047de75087f0c89",
+        "adapted-instruction-f1918ef128b8dcc4512296de",
+        "adapted-instruction-6aff06976c8b8cea0b973483"
+      ],
+      "segment_ids": [
+        "tactile-long",
+        "destination-link"
+      ],
+      "oriented_path": [
+        {
+          "segment_id": "tactile-long",
+          "direction": "forward"
+        },
+        {
+          "segment_id": "destination-link",
+          "direction": "forward"
+        }
+      ],
+      "source_pair_id": "fd361c3fd9d78708a5225fae6da022ef0dcb1e0612a74801726cf38122c9c84b",
+      "source_request": {
+        "origin_id": "a1",
+        "destination_id": "b2",
+        "origin_node": "n1",
+        "destination_node": "n4",
+        "origin_locality_id": "A",
+        "destination_locality_id": "B",
+        "context": "walking"
+      },
+      "source_features": {
+        "tactile_discontinuity": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "tactile-long",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "stairs_or_steps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "tactile-long",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "single_step_segment_ids": [],
+          "stairway_segment_ids": [],
+          "unknown_step_count_segment_ids": []
+        },
+        "ramps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "tactile-long",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "vehicles": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "tactile-long",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "tactile-long",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "crossings": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "tactile-long",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "destination-link",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_count": 0,
+            "physical_event_ids": [],
+            "types": {}
+          },
+          "shared_circulation": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "tactile-long",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "destination-link",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_length_m": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "route-20571af73e2945826bb2eceb",
+      "origin": "a2",
+      "destination": "b1",
+      "title": "Localidade fictícia A → Localidade fictícia B",
+      "status": "draft",
+      "eligible": false,
+      "distance_m": 10.0,
+      "distance_method": "frozen_candidate_physical_length",
+      "estimated_time_minutes": null,
+      "recommendation_reason": null,
+      "overview": "",
+      "conditions": [
+        {
+          "code": "tactile_discontinuity",
+          "status": "present"
+        },
+        {
+          "code": "stairs_or_steps",
+          "status": "absent"
+        },
+        {
+          "code": "ramps",
+          "status": "absent"
+        },
+        {
+          "code": "vehicles",
+          "status": "absent"
+        }
+      ],
+      "section_ids": [
+        "adapted-section-b198a0005beb7e17ab545875"
+      ],
+      "instruction_ids": [
+        "adapted-instruction-fba45b311b64ef6607408776",
+        "adapted-instruction-99b07c23ec6d7ff6017664e8",
+        "adapted-instruction-87e9765dd02c012f04557b41",
+        "adapted-instruction-bbf7b55a1ce730e5d455a92f"
+      ],
+      "segment_ids": [
+        "short-gap"
+      ],
+      "oriented_path": [
+        {
+          "segment_id": "short-gap",
+          "direction": "forward"
+        }
+      ],
+      "source_pair_id": "e70bc3b31d4e3e8e89330694d83cbd2e100745c4ca82255ea0516eab53208b7a",
+      "source_request": {
+        "origin_id": "a2",
+        "destination_id": "b1",
+        "origin_node": "n2",
+        "destination_node": "n3",
+        "origin_locality_id": "A",
+        "destination_locality_id": "B",
+        "context": "walking"
+      },
+      "source_features": {
+        "tactile_discontinuity": {
+          "status": "present",
+          "present_segment_ids": [
+            "short-gap"
+          ],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "short-gap",
+              "field": "piso_tatil",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "stairs_or_steps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "short-gap",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "single_step_segment_ids": [],
+          "stairway_segment_ids": [],
+          "unknown_step_count_segment_ids": []
+        },
+        "ramps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "short-gap",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "vehicles": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "short-gap",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "short-gap",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "crossings": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "short-gap",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_count": 0,
+            "physical_event_ids": [],
+            "types": {}
+          },
+          "shared_circulation": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "short-gap",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_length_m": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "route-7008cf426400e26a4e92cb0a",
+      "origin": "a2",
+      "destination": "b2",
+      "title": "Localidade fictícia A → Localidade fictícia B",
+      "status": "draft",
+      "eligible": false,
+      "distance_m": 20.0,
+      "distance_method": "frozen_candidate_physical_length",
+      "estimated_time_minutes": null,
+      "recommendation_reason": null,
+      "overview": "",
+      "conditions": [
+        {
+          "code": "tactile_discontinuity",
+          "status": "present"
+        },
+        {
+          "code": "stairs_or_steps",
+          "status": "absent"
+        },
+        {
+          "code": "ramps",
+          "status": "absent"
+        },
+        {
+          "code": "vehicles",
+          "status": "absent"
+        }
+      ],
+      "section_ids": [
+        "adapted-section-095fa29ab5785768fc84d252",
+        "adapted-section-2a979659761c5cb6f156462c"
+      ],
+      "instruction_ids": [
+        "adapted-instruction-53892223746d3199733a0ce6",
+        "adapted-instruction-a570db903c96ad3f85d92fc5",
+        "adapted-instruction-52c6e63cde7c89a7434b95c0",
+        "adapted-instruction-a06cc6f085fef6e9406229cc",
+        "adapted-instruction-cb78f28cd960137c918e93dd",
+        "adapted-instruction-6195a19d6f74412cc1b62889",
+        "adapted-instruction-51c25da44bba7f0421b89363",
+        "adapted-instruction-4fb7d348c24cd0df57b21b0f"
+      ],
+      "segment_ids": [
+        "short-gap",
+        "destination-link"
+      ],
+      "oriented_path": [
+        {
+          "segment_id": "short-gap",
+          "direction": "forward"
+        },
+        {
+          "segment_id": "destination-link",
+          "direction": "forward"
+        }
+      ],
+      "source_pair_id": "3ef6f658b554ac5a7606e60e51b0e073239b7d123d766d0326f10d2aaf6fb4d8",
+      "source_request": {
+        "origin_id": "a2",
+        "destination_id": "b2",
+        "origin_node": "n2",
+        "destination_node": "n4",
+        "origin_locality_id": "A",
+        "destination_locality_id": "B",
+        "context": "walking"
+      },
+      "source_features": {
+        "tactile_discontinuity": {
+          "status": "present",
+          "present_segment_ids": [
+            "short-gap"
+          ],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "short-gap",
+              "field": "piso_tatil",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "stairs_or_steps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "short-gap",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "single_step_segment_ids": [],
+          "stairway_segment_ids": [],
+          "unknown_step_count_segment_ids": []
+        },
+        "ramps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "short-gap",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "vehicles": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "short-gap",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "short-gap",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "destination-link",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "crossings": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "short-gap",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "destination-link",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_count": 0,
+            "physical_event_ids": [],
+            "types": {}
+          },
+          "shared_circulation": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "short-gap",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "destination-link",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_length_m": 0
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "adapted-section-6d9aaeab5ff9b030248ab89b",
+      "title": "Trecho 1",
+      "instruction_ids": [
+        "adapted-instruction-3ef50a6be76a012155f88087",
+        "adapted-instruction-587278c234fc346acb900f9b",
+        "adapted-instruction-d4aef6bf9b2f14d5489fdf94"
+      ],
+      "segment_ids": [
+        "tactile-long"
+      ],
+      "source_route_id": "route-14f53bfa4eba1376d8708a5b",
+      "source_section_id": "section-2d1e75cc2548b9c026fda7f5",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    },
+    {
+      "id": "adapted-section-5582c62004052be93a6bf040",
+      "title": "Trecho 1",
+      "instruction_ids": [
+        "adapted-instruction-f51f0bbd6ad4e19e7fd3ef74",
+        "adapted-instruction-ce7ed2ba591296cd9d9a760c",
+        "adapted-instruction-64d3d034f047de75087f0c89",
+        "adapted-instruction-f1918ef128b8dcc4512296de",
+        "adapted-instruction-6aff06976c8b8cea0b973483"
+      ],
+      "segment_ids": [
+        "tactile-long",
+        "destination-link"
+      ],
+      "source_route_id": "route-bfbe2ddba9a921b2ca15a7d9",
+      "source_section_id": "section-029a8bc3da276e0162be6b44",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    },
+    {
+      "id": "adapted-section-b198a0005beb7e17ab545875",
+      "title": "Trecho 1",
+      "instruction_ids": [
+        "adapted-instruction-fba45b311b64ef6607408776",
+        "adapted-instruction-99b07c23ec6d7ff6017664e8",
+        "adapted-instruction-87e9765dd02c012f04557b41",
+        "adapted-instruction-bbf7b55a1ce730e5d455a92f"
+      ],
+      "segment_ids": [
+        "short-gap"
+      ],
+      "source_route_id": "route-20571af73e2945826bb2eceb",
+      "source_section_id": "section-c17b2b99ddfcdb281dd00f60",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    },
+    {
+      "id": "adapted-section-095fa29ab5785768fc84d252",
+      "title": "Trecho 1",
+      "instruction_ids": [
+        "adapted-instruction-53892223746d3199733a0ce6",
+        "adapted-instruction-a570db903c96ad3f85d92fc5",
+        "adapted-instruction-52c6e63cde7c89a7434b95c0",
+        "adapted-instruction-a06cc6f085fef6e9406229cc"
+      ],
+      "segment_ids": [
+        "short-gap"
+      ],
+      "source_route_id": "route-7008cf426400e26a4e92cb0a",
+      "source_section_id": "section-c17b2b99ddfcdb281dd00f60",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    },
+    {
+      "id": "adapted-section-2a979659761c5cb6f156462c",
+      "title": "Trecho 2",
+      "instruction_ids": [
+        "adapted-instruction-cb78f28cd960137c918e93dd",
+        "adapted-instruction-6195a19d6f74412cc1b62889",
+        "adapted-instruction-51c25da44bba7f0421b89363",
+        "adapted-instruction-4fb7d348c24cd0df57b21b0f"
+      ],
+      "segment_ids": [
+        "destination-link"
+      ],
+      "source_route_id": "route-7008cf426400e26a4e92cb0a",
+      "source_section_id": "section-55092fe2d49150561368cb20",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    }
+  ],
+  "instructions": [
+    {
+      "id": "adapted-instruction-3ef50a6be76a012155f88087",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-6d9aaeab5ff9b030248ab89b",
+      "source_event_id": "narrative-0bf16c618c0002b9cabaa7cc",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-16ed7b6ef4c64a6539965ed9"
+      ],
+      "segment_ids": [
+        "tactile-long"
+      ],
+      "segment_id": "tactile-long",
+      "start_anchor": {
+        "segment_id": "tactile-long",
+        "direction": "forward",
+        "fraction": 0,
+        "path_offset": 0,
+        "source_action_id": "action-16ed7b6ef4c64a6539965ed9",
+        "source_event_id": "narrative-0bf16c618c0002b9cabaa7cc"
+      }
+    },
+    {
+      "id": "adapted-instruction-587278c234fc346acb900f9b",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-6d9aaeab5ff9b030248ab89b",
+      "source_event_id": "narrative-35c548a43e121ee94433ee00",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "tactile-long"
+      ],
+      "segment_id": "tactile-long"
+    },
+    {
+      "id": "adapted-instruction-d4aef6bf9b2f14d5489fdf94",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-6d9aaeab5ff9b030248ab89b",
+      "source_event_id": "narrative-37bc8787a5002aeef3b2fbff",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    },
+    {
+      "id": "adapted-instruction-f51f0bbd6ad4e19e7fd3ef74",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-5582c62004052be93a6bf040",
+      "source_event_id": "narrative-4368b960835611f99ac9d93c",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-05435db4ecac0df7ac1069d3"
+      ],
+      "segment_ids": [
+        "tactile-long"
+      ],
+      "segment_id": "tactile-long",
+      "start_anchor": {
+        "segment_id": "tactile-long",
+        "direction": "forward",
+        "fraction": 0,
+        "path_offset": 0,
+        "source_action_id": "action-05435db4ecac0df7ac1069d3",
+        "source_event_id": "narrative-4368b960835611f99ac9d93c"
+      }
+    },
+    {
+      "id": "adapted-instruction-ce7ed2ba591296cd9d9a760c",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-5582c62004052be93a6bf040",
+      "source_event_id": "narrative-95f5e9457c1c43e0a3ef870b",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-635f460057c1e671504afd77"
+      ],
+      "segment_ids": [
+        "tactile-long",
+        "destination-link"
+      ]
+    },
+    {
+      "id": "adapted-instruction-64d3d034f047de75087f0c89",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-5582c62004052be93a6bf040",
+      "source_event_id": "narrative-47b48c91a46c9ce88b465017",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-fac152042566364b11adb495"
+      ],
+      "segment_ids": [
+        "destination-link"
+      ],
+      "segment_id": "destination-link",
+      "start_anchor": {
+        "segment_id": "destination-link",
+        "direction": "forward",
+        "fraction": 0,
+        "path_offset": 1,
+        "source_action_id": "action-fac152042566364b11adb495",
+        "source_event_id": "narrative-47b48c91a46c9ce88b465017"
+      }
+    },
+    {
+      "id": "adapted-instruction-f1918ef128b8dcc4512296de",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-5582c62004052be93a6bf040",
+      "source_event_id": "narrative-715777d7c2eb718718a0578d",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "destination-link"
+      ],
+      "segment_id": "destination-link"
+    },
+    {
+      "id": "adapted-instruction-6aff06976c8b8cea0b973483",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-5582c62004052be93a6bf040",
+      "source_event_id": "narrative-cb1ce88953454ffc79d887d9",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    },
+    {
+      "id": "adapted-instruction-fba45b311b64ef6607408776",
+      "text": "Outra forma sintética: non_tactile.",
+      "confirmable": false,
+      "section_id": "adapted-section-b198a0005beb7e17ab545875",
+      "source_event_id": "narrative-5c978ce998851fa7474d1e70",
+      "source_event_kind": "warning",
+      "source_stage": "section_movement",
+      "source_action_ids": [],
+      "segment_ids": [
+        "short-gap"
+      ],
+      "segment_id": "short-gap"
+    },
+    {
+      "id": "adapted-instruction-99b07c23ec6d7ff6017664e8",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-b198a0005beb7e17ab545875",
+      "source_event_id": "narrative-3b548e7149c5c9c4fd78be6b",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-1f8ec1ef894a6ce549a6ecbe"
+      ],
+      "segment_ids": [
+        "short-gap"
+      ],
+      "segment_id": "short-gap",
+      "start_anchor": {
+        "segment_id": "short-gap",
+        "direction": "forward",
+        "fraction": 0,
+        "path_offset": 0,
+        "source_action_id": "action-1f8ec1ef894a6ce549a6ecbe",
+        "source_event_id": "narrative-3b548e7149c5c9c4fd78be6b"
+      }
+    },
+    {
+      "id": "adapted-instruction-87e9765dd02c012f04557b41",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-b198a0005beb7e17ab545875",
+      "source_event_id": "narrative-02f57f357b5ed8fd1f5acdc7",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "short-gap"
+      ],
+      "segment_id": "short-gap"
+    },
+    {
+      "id": "adapted-instruction-bbf7b55a1ce730e5d455a92f",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-b198a0005beb7e17ab545875",
+      "source_event_id": "narrative-74811d2d16dd21219ab7d4aa",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    },
+    {
+      "id": "adapted-instruction-53892223746d3199733a0ce6",
+      "text": "Outra forma sintética: non_tactile.",
+      "confirmable": false,
+      "section_id": "adapted-section-095fa29ab5785768fc84d252",
+      "source_event_id": "narrative-b1f1bc34e1105daed0aba868",
+      "source_event_kind": "warning",
+      "source_stage": "section_movement",
+      "source_action_ids": [],
+      "segment_ids": [
+        "short-gap"
+      ],
+      "segment_id": "short-gap"
+    },
+    {
+      "id": "adapted-instruction-a570db903c96ad3f85d92fc5",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-095fa29ab5785768fc84d252",
+      "source_event_id": "narrative-27a387fa9b4612f91c99d53d",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-f2511e62ee0a11e7c7191397"
+      ],
+      "segment_ids": [
+        "short-gap"
+      ],
+      "segment_id": "short-gap",
+      "start_anchor": {
+        "segment_id": "short-gap",
+        "direction": "forward",
+        "fraction": 0,
+        "path_offset": 0,
+        "source_action_id": "action-f2511e62ee0a11e7c7191397",
+        "source_event_id": "narrative-27a387fa9b4612f91c99d53d"
+      }
+    },
+    {
+      "id": "adapted-instruction-52c6e63cde7c89a7434b95c0",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-095fa29ab5785768fc84d252",
+      "source_event_id": "narrative-9c8630c770862dce4c73be23",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "short-gap"
+      ],
+      "segment_id": "short-gap"
+    },
+    {
+      "id": "adapted-instruction-a06cc6f085fef6e9406229cc",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-095fa29ab5785768fc84d252",
+      "source_event_id": "narrative-b1f932a883f0630209013e20",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    },
+    {
+      "id": "adapted-instruction-cb78f28cd960137c918e93dd",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-2a979659761c5cb6f156462c",
+      "source_event_id": "narrative-696496f2d34e84e994ec95a5",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-df51c37b2a9d07428afec70d"
+      ],
+      "segment_ids": [
+        "short-gap",
+        "destination-link"
+      ]
+    },
+    {
+      "id": "adapted-instruction-6195a19d6f74412cc1b62889",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-2a979659761c5cb6f156462c",
+      "source_event_id": "narrative-a42ddb803fe030032d8e7d5f",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-7fea1e93439d631771ccdc3c"
+      ],
+      "segment_ids": [
+        "destination-link"
+      ],
+      "segment_id": "destination-link",
+      "start_anchor": {
+        "segment_id": "destination-link",
+        "direction": "forward",
+        "fraction": 0,
+        "path_offset": 1,
+        "source_action_id": "action-7fea1e93439d631771ccdc3c",
+        "source_event_id": "narrative-a42ddb803fe030032d8e7d5f"
+      }
+    },
+    {
+      "id": "adapted-instruction-51c25da44bba7f0421b89363",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-2a979659761c5cb6f156462c",
+      "source_event_id": "narrative-dc30b4ba5fc771f68bdfa064",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "destination-link"
+      ],
+      "segment_id": "destination-link"
+    },
+    {
+      "id": "adapted-instruction-4fb7d348c24cd0df57b21b0f",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-2a979659761c5cb6f156462c",
+      "source_event_id": "narrative-9f9095b019d82684288d38f1",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    }
+  ],
+  "navigation_texts": {
+    "contract_version": "navigation-texts-v1",
+    "schema_version": 1,
+    "entries": [
+      {
+        "id": "adapted-text-f4a8a301e4c26d6597ed26c2",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-14f53bfa4eba1376d8708a5b",
+        "purpose": "departure_preparation",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": null,
+        "text_hash": null,
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-14f53bfa4eba1376d8708a5b",
+            "event_id": "narrative-67949c467df43da55cc9bbb5",
+            "event_sha256": "ea2aba69f7b5ce23751bdb9c151d580778a1a1033e7c5c4b5439771d136fd6d4",
+            "text_sha256": null
+          }
+        ],
+        "source_event_ids": [
+          "narrative-67949c467df43da55cc9bbb5"
+        ]
+      },
+      {
+        "id": "adapted-text-5df228de8aee11d36834acd3",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-14f53bfa4eba1376d8708a5b",
+        "purpose": "farewell",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": "Até breve.",
+        "text_hash": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d",
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-14f53bfa4eba1376d8708a5b",
+            "event_id": "narrative-2a8bb28da2a2569792ff7c0a",
+            "event_sha256": "5eb93b544e38cbf7b955c7fc0d1682a1c49482f94391cd42730cfa237b03d5b9",
+            "text_sha256": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d"
+          }
+        ],
+        "source_event_ids": [
+          "narrative-2a8bb28da2a2569792ff7c0a"
+        ]
+      },
+      {
+        "id": "adapted-text-a50f67b44d9468f82fa6ca63",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-bfbe2ddba9a921b2ca15a7d9",
+        "purpose": "departure_preparation",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": null,
+        "text_hash": null,
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-bfbe2ddba9a921b2ca15a7d9",
+            "event_id": "narrative-c2f81c0ef1dcf97c2029f0a7",
+            "event_sha256": "58e5ba9a479eece36535ad2bba8fcd14b87388e08d938831b8c34392d963edd5",
+            "text_sha256": null
+          }
+        ],
+        "source_event_ids": [
+          "narrative-c2f81c0ef1dcf97c2029f0a7"
+        ]
+      },
+      {
+        "id": "adapted-text-3321b8829218923fa7750f26",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-bfbe2ddba9a921b2ca15a7d9",
+        "purpose": "farewell",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": "Até breve.",
+        "text_hash": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d",
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-bfbe2ddba9a921b2ca15a7d9",
+            "event_id": "narrative-d3b5511a86afef86c5d89abf",
+            "event_sha256": "290b423d1334d39ca03c1a25d05e3b90015f6e17aeb1976e7c1e400546e1a768",
+            "text_sha256": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d"
+          }
+        ],
+        "source_event_ids": [
+          "narrative-d3b5511a86afef86c5d89abf"
+        ]
+      },
+      {
+        "id": "adapted-text-97f36508f8e30bd757ef691a",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-20571af73e2945826bb2eceb",
+        "purpose": "departure_preparation",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": null,
+        "text_hash": null,
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-20571af73e2945826bb2eceb",
+            "event_id": "narrative-bb0f2165fddf781282e27d75",
+            "event_sha256": "d7b4f75e409aae39dc56f088bb1886e9972c998a96335d08a4135ffa8da15b92",
+            "text_sha256": null
+          }
+        ],
+        "source_event_ids": [
+          "narrative-bb0f2165fddf781282e27d75"
+        ]
+      },
+      {
+        "id": "adapted-text-b4b1541f053028cf62c0654a",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-20571af73e2945826bb2eceb",
+        "purpose": "farewell",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": "Até breve.",
+        "text_hash": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d",
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-20571af73e2945826bb2eceb",
+            "event_id": "narrative-4a4e7b22f8dba9cd39a10bc0",
+            "event_sha256": "4c017df4f3ae4dd99f24d57d5fc60623b605203f31cc6ca7737ceb36360192f1",
+            "text_sha256": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d"
+          }
+        ],
+        "source_event_ids": [
+          "narrative-4a4e7b22f8dba9cd39a10bc0"
+        ]
+      },
+      {
+        "id": "adapted-text-141c8ff57c701baa0d55de99",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-7008cf426400e26a4e92cb0a",
+        "purpose": "departure_preparation",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": null,
+        "text_hash": null,
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-7008cf426400e26a4e92cb0a",
+            "event_id": "narrative-5bbc2836ebe5be40af3474ae",
+            "event_sha256": "059866b4eb3f7a6e2f6fe26ff7e5bad04c9f9751f85c041d2e37e7e8d348162a",
+            "text_sha256": null
+          }
+        ],
+        "source_event_ids": [
+          "narrative-5bbc2836ebe5be40af3474ae"
+        ]
+      },
+      {
+        "id": "adapted-text-394077cd0284cd29519fef59",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-7008cf426400e26a4e92cb0a",
+        "purpose": "farewell",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": "Até breve.",
+        "text_hash": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d",
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-7008cf426400e26a4e92cb0a",
+            "event_id": "narrative-ff562904a47310de8c929e0f",
+            "event_sha256": "69ea0041d93b09328d3d6c51a459c1df78434b03f962ff348dd6bc9a3fb5a0c1",
+            "text_sha256": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d"
+          }
+        ],
+        "source_event_ids": [
+          "narrative-ff562904a47310de8c929e0f"
+        ]
+      }
+    ],
+    "bindings": []
+  },
+  "producer_route_ranking": {
+    "contract_version": "producer-route-ranking-v1",
+    "schema_version": 1,
+    "candidate_sha256": "4037b911648939445249082cd6bdbf39b5185766004a0c4dd15fe76ddec9c072",
+    "configuration_sha256": "1eac9f9e0a25cc4af17343810c7cccab33420a35ca023bc58f69b9866b33c61b",
+    "entries": [
+      {
+        "route_id": "route-14f53bfa4eba1376d8708a5b",
+        "pair_id": "8f568a1e2d84e902e06cc700fec3925d3f3d6cf648ff74c0b7c113279682a937",
+        "rank": 1,
+        "equivalent_m": 60.0,
+        "recommended": true
+      },
+      {
+        "route_id": "route-bfbe2ddba9a921b2ca15a7d9",
+        "pair_id": "fd361c3fd9d78708a5225fae6da022ef0dcb1e0612a74801726cf38122c9c84b",
+        "rank": 1,
+        "equivalent_m": 80.0,
+        "recommended": true
+      },
+      {
+        "route_id": "route-20571af73e2945826bb2eceb",
+        "pair_id": "e70bc3b31d4e3e8e89330694d83cbd2e100745c4ca82255ea0516eab53208b7a",
+        "rank": 1,
+        "equivalent_m": 90.0,
+        "recommended": true
+      },
+      {
+        "route_id": "route-7008cf426400e26a4e92cb0a",
+        "pair_id": "3ef6f658b554ac5a7606e60e51b0e073239b7d123d766d0326f10d2aaf6fb4d8",
+        "rank": 1,
+        "equivalent_m": 110.0,
+        "recommended": true
+      }
+    ]
+  },
+  "navigation_phase_timing": {
+    "contract_version": "navigation-phase-timing-v1",
+    "schema_version": 1,
+    "arrival_guidance": "after_final_confirmation"
+  },
+  "locality_navigation": {
+    "schema_version": 2,
+    "selection_policy": "same_list_for_origin_and_destination",
+    "localities": [
+      {
+        "id": "A",
+        "name": "Localidade fictícia A",
+        "type": "area",
+        "operational_status": "active",
+        "destination_selection": "included",
+        "direct_selection": true
+      },
+      {
+        "id": "B",
+        "name": "Localidade fictícia B",
+        "type": "area",
+        "operational_status": "active",
+        "destination_selection": "included",
+        "direct_selection": true
+      }
+    ],
+    "accesses": [
+      {
+        "poi_id": "a1",
+        "availability": "available",
+        "navigation_enabled": true,
+        "conditions": []
+      },
+      {
+        "poi_id": "a2",
+        "availability": "available",
+        "navigation_enabled": true,
+        "conditions": []
+      },
+      {
+        "poi_id": "b1",
+        "availability": "available",
+        "navigation_enabled": true,
+        "conditions": []
+      },
+      {
+        "poi_id": "b2",
+        "availability": "available",
+        "navigation_enabled": true,
+        "conditions": []
+      }
+    ],
+    "services": [
+      {
+        "locality_id": "A",
+        "poi_id": "a1",
+        "priority": "primary",
+        "mode": "direct"
+      },
+      {
+        "locality_id": "A",
+        "poi_id": "a2",
+        "priority": "primary",
+        "mode": "direct"
+      },
+      {
+        "locality_id": "B",
+        "poi_id": "b1",
+        "priority": "primary",
+        "mode": "direct"
+      },
+      {
+        "locality_id": "B",
+        "poi_id": "b2",
+        "priority": "primary",
+        "mode": "direct"
+      }
+    ],
+    "unit_groups": []
+  },
+  "segment_revisions": {},
+  "segment_provenance": {},
+  "guidance_transitions": {
+    "contract_version": "guidance-transitions-v1",
+    "schema_version": 1,
+    "source_revision": 1,
+    "source_sha256": "80d73d9602673c1b7da4f02972ca91278bd3a2129112e0473f1df3257a6b70b2",
+    "entries": [
+      {
+        "id": "guidance-draft-752d0f9743a981ee7b6844d8",
+        "route_id": "route-7008cf426400e26a4e92cb0a",
+        "section_id": "adapted-section-2a979659761c5cb6f156462c",
+        "instruction_id": "adapted-instruction-6195a19d6f74412cc1b62889",
+        "at_instruction_id": "adapted-instruction-6195a19d6f74412cc1b62889",
+        "event_type": "resume_tactile",
+        "anchor": {
+          "segment_id": "destination-link",
+          "direction": "forward",
+          "fraction": 0,
+          "segment_revision": null,
+          "segment_sha256": null
+        },
+        "from_method": "metric_guidance",
+        "to_method": "tactile_follow",
+        "distance": null,
+        "reference_kind": null,
+        "landmark": null,
+        "surface": null,
+        "vehicle_risk": "absent",
+        "evidence_refs": [],
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "manual_confirmation_required": true,
+        "connection_review_status": "pending",
+        "physical_passage_confirmed": false,
+        "source_refs": {
+          "snapshot_sha256": "80d73d9602673c1b7da4f02972ca91278bd3a2129112e0473f1df3257a6b70b2",
+          "native_record_sha256": null,
+          "path_offset": 1
+        },
+        "native_transition_candidate_ids": []
+      }
+    ]
+  },
+  "audio": [],
+  "source_info": {
+    "sha256": "80d73d9602673c1b7da4f02972ca91278bd3a2129112e0473f1df3257a6b70b2",
+    "candidate_sha256": "4037b911648939445249082cd6bdbf39b5185766004a0c4dd15fe76ddec9c072",
+    "configuration_sha256": "1eac9f9e0a25cc4af17343810c7cccab33420a35ca023bc58f69b9866b33c61b",
+    "adaptation_sha256": "abd665c35d6356d9e94bdd515a63ab30fdaa82ae5f50d83cccb070a42b4584f5"
+  },
+  "producer_access_choices": {
+    "contract_version": "producer-access-choices-v1",
+    "schema_version": 1,
+    "candidate_sha256": "4037b911648939445249082cd6bdbf39b5185766004a0c4dd15fe76ddec9c072",
+    "configuration_sha256": "1eac9f9e0a25cc4af17343810c7cccab33420a35ca023bc58f69b9866b33c61b",
+    "policy": "offer_relevant_alternatives",
+    "groups": [
+      {
+        "origin_locality_id": "A",
+        "destination_locality_id": "B",
+        "combinations": [
+          {
+            "pair_id": "8f568a1e2d84e902e06cc700fec3925d3f3d6cf648ff74c0b7c113279682a937",
+            "origin_id": "a1",
+            "destination_id": "b1",
+            "recommended_route_id": "route-14f53bfa4eba1376d8708a5b",
+            "rank": 1
+          },
+          {
+            "pair_id": "fd361c3fd9d78708a5225fae6da022ef0dcb1e0612a74801726cf38122c9c84b",
+            "origin_id": "a1",
+            "destination_id": "b2",
+            "recommended_route_id": "route-bfbe2ddba9a921b2ca15a7d9",
+            "rank": 2
+          },
+          {
+            "pair_id": "e70bc3b31d4e3e8e89330694d83cbd2e100745c4ca82255ea0516eab53208b7a",
+            "origin_id": "a2",
+            "destination_id": "b1",
+            "recommended_route_id": "route-20571af73e2945826bb2eceb",
+            "rank": 3
+          },
+          {
+            "pair_id": "3ef6f658b554ac5a7606e60e51b0e073239b7d123d766d0326f10d2aaf6fb4d8",
+            "origin_id": "a2",
+            "destination_id": "b2",
+            "recommended_route_id": "route-7008cf426400e26a4e92cb0a",
+            "rank": 4
+          }
+        ]
+      }
+    ]
+  }
+}

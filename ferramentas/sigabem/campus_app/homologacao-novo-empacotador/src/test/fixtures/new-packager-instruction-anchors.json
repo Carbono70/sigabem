@@ -1,0 +1,2300 @@
+{
+  "pois": [
+    {
+      "id": "o",
+      "source_node_id": "n0",
+      "locality_id": "loc-o"
+    },
+    {
+      "id": "d",
+      "source_node_id": "n8",
+      "locality_id": "loc-d"
+    }
+  ],
+  "segments": [
+    {
+      "id": "e0",
+      "nodeA": "n0",
+      "nodeB": "n1",
+      "length_m": 10.0,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0001,
+            0.0
+          ]
+        ]
+      },
+      "tatil_interrupcoes": false
+    },
+    {
+      "id": "e1",
+      "nodeA": "n1",
+      "nodeB": "n2",
+      "length_m": 10.0,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0.0001,
+            0.0
+          ],
+          [
+            0.0002,
+            0.0
+          ]
+        ]
+      },
+      "tatil_interrupcoes": false
+    },
+    {
+      "id": "e2",
+      "nodeA": "n2",
+      "nodeB": "n3",
+      "length_m": 10.0,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0.0002,
+            0.0
+          ],
+          [
+            0.00030000000000000003,
+            0.0
+          ]
+        ]
+      },
+      "tatil_interrupcoes": false
+    },
+    {
+      "id": "e3",
+      "nodeA": "n3",
+      "nodeB": "n4",
+      "length_m": 10.0,
+      "rua": false,
+      "piso_tatil": false,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": true,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0.00030000000000000003,
+            0.0
+          ],
+          [
+            0.0004,
+            0.0
+          ]
+        ]
+      },
+      "tatil_interrupcoes": false
+    },
+    {
+      "id": "e4",
+      "nodeA": "n4",
+      "nodeB": "n5",
+      "length_m": 10.0,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0.0004,
+            0.0
+          ],
+          [
+            0.0005,
+            0.0
+          ]
+        ]
+      },
+      "tatil_interrupcoes": false
+    },
+    {
+      "id": "e5",
+      "nodeA": "n5",
+      "nodeB": "n6",
+      "length_m": 10.0,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0.0005,
+            0.0
+          ],
+          [
+            0.0006000000000000001,
+            0.0
+          ]
+        ]
+      },
+      "tatil_interrupcoes": false
+    },
+    {
+      "id": "e6",
+      "nodeA": "n6",
+      "nodeB": "n7",
+      "length_m": 10.0,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0.0006000000000000001,
+            0.0
+          ],
+          [
+            0.0007,
+            0.0
+          ]
+        ]
+      },
+      "tatil_interrupcoes": false
+    },
+    {
+      "id": "e7",
+      "nodeA": "n7",
+      "nodeB": "n8",
+      "length_m": 10.0,
+      "rua": false,
+      "piso_tatil": true,
+      "escada": false,
+      "rampa": false,
+      "vehicle_crossing": false,
+      "vehicle_shared_circulation": false,
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0.0007,
+            0.0
+          ],
+          [
+            0.0008,
+            0.0
+          ]
+        ]
+      },
+      "tatil_interrupcoes": false
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-fe7d2084fcdd93be58f36cea",
+      "origin": "o",
+      "destination": "d",
+      "title": "o → d",
+      "status": "draft",
+      "eligible": false,
+      "distance_m": 80.0,
+      "distance_method": "frozen_candidate_physical_length",
+      "estimated_time_minutes": null,
+      "recommendation_reason": null,
+      "overview": "",
+      "conditions": [
+        {
+          "code": "tactile_discontinuity",
+          "status": "present"
+        },
+        {
+          "code": "stairs_or_steps",
+          "status": "absent"
+        },
+        {
+          "code": "ramps",
+          "status": "absent"
+        },
+        {
+          "code": "vehicles",
+          "status": "present"
+        }
+      ],
+      "section_ids": [
+        "adapted-section-048b13b9ce1feb1caf49777f",
+        "adapted-section-477e40f5c571e48930e77929",
+        "adapted-section-0e3c8044e5b0146cab153141"
+      ],
+      "instruction_ids": [
+        "adapted-instruction-5e754df19acdf0a1c9cc42e0",
+        "adapted-instruction-6af57e6eab5665f135ec0138",
+        "adapted-instruction-dcb1560f545f4e96b33f485b",
+        "adapted-instruction-30cb974b1180648bc5f51d0d",
+        "adapted-instruction-96a5b2620d0f602228f1dddf",
+        "adapted-instruction-99766de01a3e46d7763e2b10",
+        "adapted-instruction-30c49e36ada7376ced7e5df4",
+        "adapted-instruction-3af7b2610880f6eb11a6e2dd",
+        "adapted-instruction-34021777272892ec8647e12d",
+        "adapted-instruction-44a9da850e5c8775b55ebb4b",
+        "adapted-instruction-80d7d558b16df3db4cb9dee9"
+      ],
+      "segment_ids": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+      ],
+      "oriented_path": [
+        {
+          "segment_id": "e0",
+          "direction": "forward"
+        },
+        {
+          "segment_id": "e1",
+          "direction": "forward"
+        },
+        {
+          "segment_id": "e2",
+          "direction": "forward"
+        },
+        {
+          "segment_id": "e3",
+          "direction": "forward"
+        },
+        {
+          "segment_id": "e4",
+          "direction": "forward"
+        },
+        {
+          "segment_id": "e5",
+          "direction": "forward"
+        },
+        {
+          "segment_id": "e6",
+          "direction": "forward"
+        },
+        {
+          "segment_id": "e7",
+          "direction": "forward"
+        }
+      ],
+      "source_pair_id": "fff251e8be636157623223ffa83a7bac7cf2b2429c8dedbf1cc2fc599ad14d23",
+      "source_request": {
+        "origin_id": "o",
+        "destination_id": "d",
+        "origin_node": "n0",
+        "destination_node": "n8",
+        "origin_locality_id": "loc-o",
+        "destination_locality_id": "loc-d",
+        "context": "walking"
+      },
+      "source_features": {
+        "tactile_discontinuity": {
+          "status": "present",
+          "present_segment_ids": [
+            "e3"
+          ],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "e0",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "piso_tatil",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e7",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "stairs_or_steps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "e0",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e7",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "single_step_segment_ids": [],
+          "stairway_segment_ids": [],
+          "unknown_step_count_segment_ids": []
+        },
+        "ramps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "e0",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e7",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "vehicles": {
+          "status": "present",
+          "present_segment_ids": [
+            "e3"
+          ],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "e0",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "vehicle_crossing",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e7",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e0",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e7",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "crossings": {
+            "status": "present",
+            "present_segment_ids": [
+              "e3"
+            ],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "e0",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e1",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e2",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e3",
+                "field": "vehicle_crossing",
+                "value": true,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e4",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e5",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e6",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e7",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_count": 1,
+            "physical_event_ids": [
+              "e3"
+            ],
+            "types": {
+              "e3": "unknown"
+            }
+          },
+          "shared_circulation": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "e0",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e1",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e2",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e3",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e4",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e5",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e6",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e7",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_length_m": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "route-baecdeb99c12eb2510540e4b",
+      "origin": "d",
+      "destination": "o",
+      "title": "d → o",
+      "status": "draft",
+      "eligible": false,
+      "distance_m": 80.0,
+      "distance_method": "frozen_candidate_physical_length",
+      "estimated_time_minutes": null,
+      "recommendation_reason": null,
+      "overview": "",
+      "conditions": [
+        {
+          "code": "tactile_discontinuity",
+          "status": "present"
+        },
+        {
+          "code": "stairs_or_steps",
+          "status": "absent"
+        },
+        {
+          "code": "ramps",
+          "status": "absent"
+        },
+        {
+          "code": "vehicles",
+          "status": "present"
+        }
+      ],
+      "section_ids": [
+        "adapted-section-77470b8ad15a1d6ce2b7d18d",
+        "adapted-section-0875896c36402ae6bf3d8e64",
+        "adapted-section-b48dd3a1ca54b2bee9a8bb45"
+      ],
+      "instruction_ids": [
+        "adapted-instruction-3fbccf98bc9a53697573027f",
+        "adapted-instruction-5675befb7ae3e3a7c03244d3",
+        "adapted-instruction-393c00056afb664f91eab5d7",
+        "adapted-instruction-8692709354d8ffda8b5509d3",
+        "adapted-instruction-6996dab8669743341f8ffc69",
+        "adapted-instruction-12027ec97010a23eeb1bca9d",
+        "adapted-instruction-ac8d4d371217652275ccf4a9",
+        "adapted-instruction-89e3bc52c4723623597ad09b",
+        "adapted-instruction-f874f6e3d16c9425c949389f",
+        "adapted-instruction-872e2e9d5414372a576d96d4",
+        "adapted-instruction-0b57b13d0702e42f50ab668e"
+      ],
+      "segment_ids": [
+        "e7",
+        "e6",
+        "e5",
+        "e4",
+        "e3",
+        "e2",
+        "e1",
+        "e0"
+      ],
+      "oriented_path": [
+        {
+          "segment_id": "e7",
+          "direction": "reverse"
+        },
+        {
+          "segment_id": "e6",
+          "direction": "reverse"
+        },
+        {
+          "segment_id": "e5",
+          "direction": "reverse"
+        },
+        {
+          "segment_id": "e4",
+          "direction": "reverse"
+        },
+        {
+          "segment_id": "e3",
+          "direction": "reverse"
+        },
+        {
+          "segment_id": "e2",
+          "direction": "reverse"
+        },
+        {
+          "segment_id": "e1",
+          "direction": "reverse"
+        },
+        {
+          "segment_id": "e0",
+          "direction": "reverse"
+        }
+      ],
+      "source_pair_id": "72e27ea166ba0b239ed331a217f0a6cfc591af19cc497937af66ac95f12d0093",
+      "source_request": {
+        "origin_id": "d",
+        "destination_id": "o",
+        "origin_node": "n8",
+        "destination_node": "n0",
+        "origin_locality_id": "loc-d",
+        "destination_locality_id": "loc-o",
+        "context": "walking"
+      },
+      "source_features": {
+        "tactile_discontinuity": {
+          "status": "present",
+          "present_segment_ids": [
+            "e3"
+          ],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "e7",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "piso_tatil",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e0",
+              "field": "piso_tatil",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "stairs_or_steps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "e7",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e0",
+              "field": "escada",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "single_step_segment_ids": [],
+          "stairway_segment_ids": [],
+          "unknown_step_count_segment_ids": []
+        },
+        "ramps": {
+          "status": "absent",
+          "present_segment_ids": [],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "e7",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e0",
+              "field": "rampa",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only"
+        },
+        "vehicles": {
+          "status": "present",
+          "present_segment_ids": [
+            "e3"
+          ],
+          "unknown_segment_ids": [],
+          "evidence": [
+            {
+              "segment_id": "e7",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "vehicle_crossing",
+              "value": true,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e0",
+              "field": "vehicle_crossing",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e7",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e6",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e5",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e4",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e3",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e2",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e1",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            },
+            {
+              "segment_id": "e0",
+              "field": "vehicle_shared_circulation",
+              "value": false,
+              "segment_revision": null,
+              "source": "registered_map_attribute"
+            }
+          ],
+          "absence_scope": "registered_map_only",
+          "crossings": {
+            "status": "present",
+            "present_segment_ids": [
+              "e3"
+            ],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "e7",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e6",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e5",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e4",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e3",
+                "field": "vehicle_crossing",
+                "value": true,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e2",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e1",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e0",
+                "field": "vehicle_crossing",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_count": 1,
+            "physical_event_ids": [
+              "e3"
+            ],
+            "types": {
+              "e3": "unknown"
+            }
+          },
+          "shared_circulation": {
+            "status": "absent",
+            "present_segment_ids": [],
+            "unknown_segment_ids": [],
+            "evidence": [
+              {
+                "segment_id": "e7",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e6",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e5",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e4",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e3",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e2",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e1",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              },
+              {
+                "segment_id": "e0",
+                "field": "vehicle_shared_circulation",
+                "value": false,
+                "segment_revision": null,
+                "source": "registered_map_attribute"
+              }
+            ],
+            "absence_scope": "registered_map_only",
+            "known_length_m": 0
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "adapted-section-048b13b9ce1feb1caf49777f",
+      "title": "Trecho 1",
+      "instruction_ids": [
+        "adapted-instruction-5e754df19acdf0a1c9cc42e0",
+        "adapted-instruction-6af57e6eab5665f135ec0138",
+        "adapted-instruction-dcb1560f545f4e96b33f485b"
+      ],
+      "segment_ids": [
+        "e0",
+        "e1",
+        "e2"
+      ],
+      "source_route_id": "route-fe7d2084fcdd93be58f36cea",
+      "source_section_id": "section-7bcf17877611dc0157f23e16",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    },
+    {
+      "id": "adapted-section-477e40f5c571e48930e77929",
+      "title": "Trecho 2",
+      "instruction_ids": [
+        "adapted-instruction-30cb974b1180648bc5f51d0d",
+        "adapted-instruction-96a5b2620d0f602228f1dddf",
+        "adapted-instruction-99766de01a3e46d7763e2b10",
+        "adapted-instruction-30c49e36ada7376ced7e5df4",
+        "adapted-instruction-3af7b2610880f6eb11a6e2dd"
+      ],
+      "segment_ids": [
+        "e3"
+      ],
+      "source_route_id": "route-fe7d2084fcdd93be58f36cea",
+      "source_section_id": "section-32e23d8227ff80d85c7894c7",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    },
+    {
+      "id": "adapted-section-0e3c8044e5b0146cab153141",
+      "title": "Trecho 3",
+      "instruction_ids": [
+        "adapted-instruction-34021777272892ec8647e12d",
+        "adapted-instruction-44a9da850e5c8775b55ebb4b",
+        "adapted-instruction-80d7d558b16df3db4cb9dee9"
+      ],
+      "segment_ids": [
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+      ],
+      "source_route_id": "route-fe7d2084fcdd93be58f36cea",
+      "source_section_id": "section-de29b865e615842a522531f1",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    },
+    {
+      "id": "adapted-section-77470b8ad15a1d6ce2b7d18d",
+      "title": "Trecho 1",
+      "instruction_ids": [
+        "adapted-instruction-3fbccf98bc9a53697573027f",
+        "adapted-instruction-5675befb7ae3e3a7c03244d3",
+        "adapted-instruction-393c00056afb664f91eab5d7"
+      ],
+      "segment_ids": [
+        "e7",
+        "e6",
+        "e5",
+        "e4"
+      ],
+      "source_route_id": "route-baecdeb99c12eb2510540e4b",
+      "source_section_id": "section-cdb375987a521907b0b727b4",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    },
+    {
+      "id": "adapted-section-0875896c36402ae6bf3d8e64",
+      "title": "Trecho 2",
+      "instruction_ids": [
+        "adapted-instruction-8692709354d8ffda8b5509d3",
+        "adapted-instruction-6996dab8669743341f8ffc69",
+        "adapted-instruction-12027ec97010a23eeb1bca9d",
+        "adapted-instruction-ac8d4d371217652275ccf4a9",
+        "adapted-instruction-89e3bc52c4723623597ad09b"
+      ],
+      "segment_ids": [
+        "e3"
+      ],
+      "source_route_id": "route-baecdeb99c12eb2510540e4b",
+      "source_section_id": "section-6c8891d834af45722cdc937a",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    },
+    {
+      "id": "adapted-section-b48dd3a1ca54b2bee9a8bb45",
+      "title": "Trecho 3",
+      "instruction_ids": [
+        "adapted-instruction-f874f6e3d16c9425c949389f",
+        "adapted-instruction-872e2e9d5414372a576d96d4",
+        "adapted-instruction-0b57b13d0702e42f50ab668e"
+      ],
+      "segment_ids": [
+        "e2",
+        "e1",
+        "e0"
+      ],
+      "source_route_id": "route-baecdeb99c12eb2510540e4b",
+      "source_section_id": "section-bd350a2f7d5a7737f91fa726",
+      "source_checkpoint": {
+        "status": "requires_review",
+        "native_candidates": [],
+        "derived_feature_reference": null
+      },
+      "text": null
+    }
+  ],
+  "instructions": [
+    {
+      "id": "adapted-instruction-5e754df19acdf0a1c9cc42e0",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-048b13b9ce1feb1caf49777f",
+      "source_event_id": "narrative-587ce365f8c78280b2bb12b9",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-b1d32c47f6050cb337b91644"
+      ],
+      "segment_ids": [
+        "e0",
+        "e1",
+        "e2"
+      ],
+      "start_anchor": {
+        "segment_id": "e0",
+        "direction": "forward",
+        "fraction": 0,
+        "path_offset": 0,
+        "source_action_id": "action-b1d32c47f6050cb337b91644",
+        "source_event_id": "narrative-587ce365f8c78280b2bb12b9"
+      },
+      "segment_id": "e0"
+    },
+    {
+      "id": "adapted-instruction-6af57e6eab5665f135ec0138",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-048b13b9ce1feb1caf49777f",
+      "source_event_id": "narrative-3af732d16339328243433bf1",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e2"
+      ],
+      "segment_id": "e2"
+    },
+    {
+      "id": "adapted-instruction-dcb1560f545f4e96b33f485b",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-048b13b9ce1feb1caf49777f",
+      "source_event_id": "narrative-82ff16948140ec6b45789002",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    },
+    {
+      "id": "adapted-instruction-30cb974b1180648bc5f51d0d",
+      "text": "Aviso sintético: vehicle.",
+      "confirmable": false,
+      "section_id": "adapted-section-477e40f5c571e48930e77929",
+      "source_event_id": "narrative-6c7cfcd58c55c80944e58a82",
+      "source_event_kind": "warning",
+      "source_stage": "section_movement",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e3"
+      ],
+      "segment_id": "e3"
+    },
+    {
+      "id": "adapted-instruction-96a5b2620d0f602228f1dddf",
+      "text": "Aviso sintético: non_tactile.",
+      "confirmable": false,
+      "section_id": "adapted-section-477e40f5c571e48930e77929",
+      "source_event_id": "narrative-536837142222b98bc1767e1f",
+      "source_event_kind": "warning",
+      "source_stage": "section_movement",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e3"
+      ],
+      "segment_id": "e3"
+    },
+    {
+      "id": "adapted-instruction-99766de01a3e46d7763e2b10",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-477e40f5c571e48930e77929",
+      "source_event_id": "narrative-c6621f69f656344f3eaa64da",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-b22a642c5860663e0c800635"
+      ],
+      "segment_ids": [
+        "e3"
+      ],
+      "segment_id": "e3",
+      "start_anchor": {
+        "segment_id": "e3",
+        "direction": "forward",
+        "fraction": 0,
+        "path_offset": 3,
+        "source_action_id": "action-b22a642c5860663e0c800635",
+        "source_event_id": "narrative-c6621f69f656344f3eaa64da"
+      }
+    },
+    {
+      "id": "adapted-instruction-30c49e36ada7376ced7e5df4",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-477e40f5c571e48930e77929",
+      "source_event_id": "narrative-364e74f65b49990b4c907482",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e3"
+      ],
+      "segment_id": "e3"
+    },
+    {
+      "id": "adapted-instruction-3af7b2610880f6eb11a6e2dd",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-477e40f5c571e48930e77929",
+      "source_event_id": "narrative-4ec86997ce42b87f30590fa8",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    },
+    {
+      "id": "adapted-instruction-34021777272892ec8647e12d",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-0e3c8044e5b0146cab153141",
+      "source_event_id": "narrative-8e69c711a5f502ba38c978c2",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-1a62f0d1994a0653edfa2866"
+      ],
+      "segment_ids": [
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+      ],
+      "start_anchor": {
+        "segment_id": "e4",
+        "direction": "forward",
+        "fraction": 0,
+        "path_offset": 4,
+        "source_action_id": "action-1a62f0d1994a0653edfa2866",
+        "source_event_id": "narrative-8e69c711a5f502ba38c978c2"
+      },
+      "segment_id": "e4"
+    },
+    {
+      "id": "adapted-instruction-44a9da850e5c8775b55ebb4b",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-0e3c8044e5b0146cab153141",
+      "source_event_id": "narrative-4d1e5b2e7298d7a53fe42964",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e7"
+      ],
+      "segment_id": "e7"
+    },
+    {
+      "id": "adapted-instruction-80d7d558b16df3db4cb9dee9",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-0e3c8044e5b0146cab153141",
+      "source_event_id": "narrative-83d3967d38d2f26db9b5943e",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    },
+    {
+      "id": "adapted-instruction-3fbccf98bc9a53697573027f",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-77470b8ad15a1d6ce2b7d18d",
+      "source_event_id": "narrative-ee22ecfe919aa06515966421",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-c9dc6f3eab87703e0606a3a0"
+      ],
+      "segment_ids": [
+        "e7",
+        "e6",
+        "e5",
+        "e4"
+      ],
+      "start_anchor": {
+        "segment_id": "e7",
+        "direction": "reverse",
+        "fraction": 1,
+        "path_offset": 0,
+        "source_action_id": "action-c9dc6f3eab87703e0606a3a0",
+        "source_event_id": "narrative-ee22ecfe919aa06515966421"
+      },
+      "segment_id": "e7"
+    },
+    {
+      "id": "adapted-instruction-5675befb7ae3e3a7c03244d3",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-77470b8ad15a1d6ce2b7d18d",
+      "source_event_id": "narrative-98bd27fcb5236b3811aa68e5",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e4"
+      ],
+      "segment_id": "e4"
+    },
+    {
+      "id": "adapted-instruction-393c00056afb664f91eab5d7",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-77470b8ad15a1d6ce2b7d18d",
+      "source_event_id": "narrative-eb9a940d4b05fc5b8ffbac26",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    },
+    {
+      "id": "adapted-instruction-8692709354d8ffda8b5509d3",
+      "text": "Outra forma sintética: vehicle.",
+      "confirmable": false,
+      "section_id": "adapted-section-0875896c36402ae6bf3d8e64",
+      "source_event_id": "narrative-41947b074b0467d573640f9a",
+      "source_event_kind": "warning",
+      "source_stage": "section_movement",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e3"
+      ],
+      "segment_id": "e3"
+    },
+    {
+      "id": "adapted-instruction-6996dab8669743341f8ffc69",
+      "text": "Aviso sintético: non_tactile.",
+      "confirmable": false,
+      "section_id": "adapted-section-0875896c36402ae6bf3d8e64",
+      "source_event_id": "narrative-339f2423de608d575c461cce",
+      "source_event_kind": "warning",
+      "source_stage": "section_movement",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e3"
+      ],
+      "segment_id": "e3"
+    },
+    {
+      "id": "adapted-instruction-12027ec97010a23eeb1bca9d",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-0875896c36402ae6bf3d8e64",
+      "source_event_id": "narrative-794db7d3dbdcc038f37d098f",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-7aadf69d37f3cb989654ad9b"
+      ],
+      "segment_ids": [
+        "e3"
+      ],
+      "segment_id": "e3",
+      "start_anchor": {
+        "segment_id": "e3",
+        "direction": "reverse",
+        "fraction": 1,
+        "path_offset": 4,
+        "source_action_id": "action-7aadf69d37f3cb989654ad9b",
+        "source_event_id": "narrative-794db7d3dbdcc038f37d098f"
+      }
+    },
+    {
+      "id": "adapted-instruction-ac8d4d371217652275ccf4a9",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-0875896c36402ae6bf3d8e64",
+      "source_event_id": "narrative-bd9a604c5fd76757fe570e86",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e3"
+      ],
+      "segment_id": "e3"
+    },
+    {
+      "id": "adapted-instruction-89e3bc52c4723623597ad09b",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-0875896c36402ae6bf3d8e64",
+      "source_event_id": "narrative-ebde38d4f385698677f418e1",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    },
+    {
+      "id": "adapted-instruction-f874f6e3d16c9425c949389f",
+      "text": null,
+      "confirmable": false,
+      "section_id": "adapted-section-b48dd3a1ca54b2bee9a8bb45",
+      "source_event_id": "narrative-09a2498c0e32bb0e8a876954",
+      "source_event_kind": "unresolved_action",
+      "source_stage": "section_movement",
+      "source_action_ids": [
+        "action-00ab0ab3226c17630820f537"
+      ],
+      "segment_ids": [
+        "e2",
+        "e1",
+        "e0"
+      ],
+      "start_anchor": {
+        "segment_id": "e2",
+        "direction": "reverse",
+        "fraction": 1,
+        "path_offset": 5,
+        "source_action_id": "action-00ab0ab3226c17630820f537",
+        "source_event_id": "narrative-09a2498c0e32bb0e8a876954"
+      },
+      "segment_id": "e2"
+    },
+    {
+      "id": "adapted-instruction-872e2e9d5414372a576d96d4",
+      "text": null,
+      "confirmable": true,
+      "section_id": "adapted-section-b48dd3a1ca54b2bee9a8bb45",
+      "source_event_id": "narrative-7ee60dc15dbdcdc41897c3f5",
+      "source_event_kind": "checkpoint_pending",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": [
+        "e0"
+      ],
+      "segment_id": "e0"
+    },
+    {
+      "id": "adapted-instruction-0b57b13d0702e42f50ab668e",
+      "text": "Confirme sua chegada pelo botão.",
+      "confirmable": false,
+      "section_id": "adapted-section-b48dd3a1ca54b2bee9a8bb45",
+      "source_event_id": "narrative-8ff7eed5adb5fdd942d7a9a2",
+      "source_event_kind": "confirmation_reminder",
+      "source_stage": "await_checkpoint_confirmation",
+      "source_action_ids": [],
+      "segment_ids": []
+    }
+  ],
+  "navigation_texts": {
+    "contract_version": "navigation-texts-v1",
+    "schema_version": 1,
+    "entries": [
+      {
+        "id": "adapted-text-12715f9d80302f4e5c604aab",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-fe7d2084fcdd93be58f36cea",
+        "purpose": "departure_preparation",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": null,
+        "text_hash": null,
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-fe7d2084fcdd93be58f36cea",
+            "event_id": "narrative-23fafeeec30ff03d56fdb787",
+            "event_sha256": "144290840fd159fa8842afc38800cb6d1ee7bfe7f8a2aef4f88345d868339e23",
+            "text_sha256": null
+          }
+        ],
+        "source_event_ids": [
+          "narrative-23fafeeec30ff03d56fdb787"
+        ]
+      },
+      {
+        "id": "adapted-text-5a38bb24b1b2e49e56643a0d",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-fe7d2084fcdd93be58f36cea",
+        "purpose": "farewell",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": "Até breve.",
+        "text_hash": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d",
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-fe7d2084fcdd93be58f36cea",
+            "event_id": "narrative-87d855ce8a8fc7f289eabf27",
+            "event_sha256": "5d13b974c17e878f774236874730c1fe9676ffb204cfa81cb7fb1aacc7a11090",
+            "text_sha256": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d"
+          }
+        ],
+        "source_event_ids": [
+          "narrative-87d855ce8a8fc7f289eabf27"
+        ]
+      },
+      {
+        "id": "adapted-text-af2e8f5dc7232412271708eb",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-baecdeb99c12eb2510540e4b",
+        "purpose": "departure_preparation",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": null,
+        "text_hash": null,
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-baecdeb99c12eb2510540e4b",
+            "event_id": "narrative-f601e049a6cc4540834f4652",
+            "event_sha256": "b3356c132d1578ae49664a5ecf56731b141d9dee9f2051f28807ad2a0d027873",
+            "text_sha256": null
+          }
+        ],
+        "source_event_ids": [
+          "narrative-f601e049a6cc4540834f4652"
+        ]
+      },
+      {
+        "id": "adapted-text-33fa2529afbbefa1f151e88f",
+        "revision": 1,
+        "target_type": "route",
+        "target_id": "route-baecdeb99c12eb2510540e4b",
+        "purpose": "farewell",
+        "support_profile": "visual",
+        "language": "pt-BR",
+        "text": "Até breve.",
+        "text_hash": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d",
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "source_refs": [
+          {
+            "route_id": "route-baecdeb99c12eb2510540e4b",
+            "event_id": "narrative-6c8d923f80afad15adf4b022",
+            "event_sha256": "d78bd5ddd6ca02dc6e7f54f5ea8fa41e7b7206010c50667b1342f6035c2e2cb0",
+            "text_sha256": "7a373a2853e716cd617ca829040adda2efd487985a9667ae35e5dd5cb14ffd9d"
+          }
+        ],
+        "source_event_ids": [
+          "narrative-6c8d923f80afad15adf4b022"
+        ]
+      }
+    ],
+    "bindings": []
+  },
+  "producer_route_ranking": {
+    "contract_version": "producer-route-ranking-v1",
+    "schema_version": 1,
+    "candidate_sha256": "c4d0c3e58b15a12c524ba14f84deda6f843f8e1fb0bd224ac6e6046120c1007c",
+    "configuration_sha256": "06810df4f58ba23854279c9f1c923097499d9221080bff9ea8357e2ec68646e2",
+    "entries": [
+      {
+        "route_id": "route-fe7d2084fcdd93be58f36cea",
+        "pair_id": "fff251e8be636157623223ffa83a7bac7cf2b2429c8dedbf1cc2fc599ad14d23",
+        "rank": 1,
+        "equivalent_m": 160.0,
+        "recommended": true
+      },
+      {
+        "route_id": "route-baecdeb99c12eb2510540e4b",
+        "pair_id": "72e27ea166ba0b239ed331a217f0a6cfc591af19cc497937af66ac95f12d0093",
+        "rank": 1,
+        "equivalent_m": 160.0,
+        "recommended": true
+      }
+    ]
+  },
+  "navigation_phase_timing": {
+    "contract_version": "navigation-phase-timing-v1",
+    "schema_version": 1,
+    "arrival_guidance": "after_final_confirmation"
+  },
+  "segment_revisions": {
+    "e0": 1,
+    "e1": 1,
+    "e2": 1,
+    "e3": 1,
+    "e4": 1,
+    "e5": 1,
+    "e6": 1,
+    "e7": 1
+  },
+  "segment_provenance": {
+    "e0": {
+      "revision": 1,
+      "sha256": "08f7c54a80a1afd083d2125217dd7b1cb7a003955a8cbeafe5f40cd27078b86d",
+      "canonical_json": "{\"directions\":[\"forward\",\"reverse\"],\"escada\":false,\"geometry\":{\"coordinates\":[[0.0,0.0],[0.0001,0.0]],\"type\":\"LineString\"},\"id\":\"e0\",\"length_m\":10.0,\"nodeA\":\"n0\",\"nodeB\":\"n1\",\"piso_tatil\":true,\"rampa\":false,\"rua\":false,\"tatil_interrupcoes\":false,\"vehicle_crossing\":false,\"vehicle_shared_circulation\":false}",
+      "native_record_sha256": "39d7f5c0833c0823713a6487e753fe49ced0b965fbc0dfbac91e4d1e17121468"
+    },
+    "e1": {
+      "revision": 1,
+      "sha256": "f09da67318f02238c5a44830bad6942cce97f489ef2e77097e53c2c9ca7f5748",
+      "canonical_json": "{\"directions\":[\"forward\",\"reverse\"],\"escada\":false,\"geometry\":{\"coordinates\":[[0.0001,0.0],[0.0002,0.0]],\"type\":\"LineString\"},\"id\":\"e1\",\"length_m\":10.0,\"nodeA\":\"n1\",\"nodeB\":\"n2\",\"piso_tatil\":true,\"rampa\":false,\"rua\":false,\"tatil_interrupcoes\":false,\"vehicle_crossing\":false,\"vehicle_shared_circulation\":false}",
+      "native_record_sha256": "4725ab23f50f1f9fd787f2066edbb58004e144eca4c8fc5eeb5ff6701c80162e"
+    },
+    "e2": {
+      "revision": 1,
+      "sha256": "044071e4007e9d6675102477d16b7beb9966e27d992167d702b070308fd81536",
+      "canonical_json": "{\"directions\":[\"forward\",\"reverse\"],\"escada\":false,\"geometry\":{\"coordinates\":[[0.0002,0.0],[0.00030000000000000003,0.0]],\"type\":\"LineString\"},\"id\":\"e2\",\"length_m\":10.0,\"nodeA\":\"n2\",\"nodeB\":\"n3\",\"piso_tatil\":true,\"rampa\":false,\"rua\":false,\"tatil_interrupcoes\":false,\"vehicle_crossing\":false,\"vehicle_shared_circulation\":false}",
+      "native_record_sha256": "3048e7759c263227b6ce880ee86f81b2dc80a335633e127e43c1f7a40ee28f35"
+    },
+    "e3": {
+      "revision": 1,
+      "sha256": "34a85885fd4eac57985f427d0275e6370f4ce09d5da8b937aa51024eba86d097",
+      "canonical_json": "{\"directions\":[\"forward\",\"reverse\"],\"escada\":false,\"geometry\":{\"coordinates\":[[0.00030000000000000003,0.0],[0.0004,0.0]],\"type\":\"LineString\"},\"id\":\"e3\",\"length_m\":10.0,\"nodeA\":\"n3\",\"nodeB\":\"n4\",\"piso_tatil\":false,\"rampa\":false,\"rua\":false,\"tatil_interrupcoes\":false,\"vehicle_crossing\":true,\"vehicle_shared_circulation\":false}",
+      "native_record_sha256": "0292f02febdea9d43abce207127fffbe4ad6454812f0686cb8945a612719df39"
+    },
+    "e4": {
+      "revision": 1,
+      "sha256": "01c7825bc12d51ad66c6b7217ca6a9daf9dbee56c4493d0e9e178a5c765fa25d",
+      "canonical_json": "{\"directions\":[\"forward\",\"reverse\"],\"escada\":false,\"geometry\":{\"coordinates\":[[0.0004,0.0],[0.0005,0.0]],\"type\":\"LineString\"},\"id\":\"e4\",\"length_m\":10.0,\"nodeA\":\"n4\",\"nodeB\":\"n5\",\"piso_tatil\":true,\"rampa\":false,\"rua\":false,\"tatil_interrupcoes\":false,\"vehicle_crossing\":false,\"vehicle_shared_circulation\":false}",
+      "native_record_sha256": "07510a7db3aa68bae11bc2c8d31b61c4f6954a88ed9a457d26aaf9c0fc0458b5"
+    },
+    "e5": {
+      "revision": 1,
+      "sha256": "e1933e3d4ac61524d372f39383b6b5fb0b50d6424c19e42b482927478781d68d",
+      "canonical_json": "{\"directions\":[\"forward\",\"reverse\"],\"escada\":false,\"geometry\":{\"coordinates\":[[0.0005,0.0],[0.0006000000000000001,0.0]],\"type\":\"LineString\"},\"id\":\"e5\",\"length_m\":10.0,\"nodeA\":\"n5\",\"nodeB\":\"n6\",\"piso_tatil\":true,\"rampa\":false,\"rua\":false,\"tatil_interrupcoes\":false,\"vehicle_crossing\":false,\"vehicle_shared_circulation\":false}",
+      "native_record_sha256": "4b566335ea4370dc5ecca42ef074719ee1bf2141828360f2ade8700371e47ea9"
+    },
+    "e6": {
+      "revision": 1,
+      "sha256": "40f2375e3fe61fdb59b89c0730ab88e8a1da815097139090ed1370af317ccbb4",
+      "canonical_json": "{\"directions\":[\"forward\",\"reverse\"],\"escada\":false,\"geometry\":{\"coordinates\":[[0.0006000000000000001,0.0],[0.0007,0.0]],\"type\":\"LineString\"},\"id\":\"e6\",\"length_m\":10.0,\"nodeA\":\"n6\",\"nodeB\":\"n7\",\"piso_tatil\":true,\"rampa\":false,\"rua\":false,\"tatil_interrupcoes\":false,\"vehicle_crossing\":false,\"vehicle_shared_circulation\":false}",
+      "native_record_sha256": "883a0a119d9d0698c17e4bcdc42d3e21d0d9b607a06ff7054cdcfc805978a376"
+    },
+    "e7": {
+      "revision": 1,
+      "sha256": "27b08e388a74ac8558ad8f084cd4e730012ad68033f8a08c3df8ff9b5d3ee164",
+      "canonical_json": "{\"directions\":[\"forward\",\"reverse\"],\"escada\":false,\"geometry\":{\"coordinates\":[[0.0007,0.0],[0.0008,0.0]],\"type\":\"LineString\"},\"id\":\"e7\",\"length_m\":10.0,\"nodeA\":\"n7\",\"nodeB\":\"n8\",\"piso_tatil\":true,\"rampa\":false,\"rua\":false,\"tatil_interrupcoes\":false,\"vehicle_crossing\":false,\"vehicle_shared_circulation\":false}",
+      "native_record_sha256": "876bd1805c7b9d19aa147e06b7e48edb9f9ef41651176bff0b7f5a8845b5947d"
+    }
+  },
+  "guidance_transitions": {
+    "contract_version": "guidance-transitions-v1",
+    "schema_version": 1,
+    "source_revision": 1,
+    "source_sha256": "f91a04f5df157c223f824aad3da161a3eaad6fd96ea88baa4d08ce0097b6b34f",
+    "entries": [
+      {
+        "id": "guidance-draft-21ee0e10ea4bbed8100d106c",
+        "route_id": "route-fe7d2084fcdd93be58f36cea",
+        "section_id": "adapted-section-477e40f5c571e48930e77929",
+        "instruction_id": "adapted-instruction-99766de01a3e46d7763e2b10",
+        "at_instruction_id": "adapted-instruction-99766de01a3e46d7763e2b10",
+        "event_type": "leave_tactile",
+        "anchor": {
+          "segment_id": "e3",
+          "direction": "forward",
+          "fraction": 0,
+          "segment_revision": 1,
+          "segment_sha256": "34a85885fd4eac57985f427d0275e6370f4ce09d5da8b937aa51024eba86d097"
+        },
+        "from_method": "tactile_follow",
+        "to_method": "metric_guidance",
+        "distance": null,
+        "reference_kind": null,
+        "landmark": null,
+        "surface": null,
+        "vehicle_risk": "present",
+        "evidence_refs": [],
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "manual_confirmation_required": true,
+        "connection_review_status": "pending",
+        "physical_passage_confirmed": false,
+        "source_refs": {
+          "snapshot_sha256": "f91a04f5df157c223f824aad3da161a3eaad6fd96ea88baa4d08ce0097b6b34f",
+          "native_record_sha256": "0292f02febdea9d43abce207127fffbe4ad6454812f0686cb8945a612719df39",
+          "path_offset": 3
+        },
+        "native_transition_candidate_ids": []
+      },
+      {
+        "id": "guidance-draft-381e370b5493c88b63512cf7",
+        "route_id": "route-fe7d2084fcdd93be58f36cea",
+        "section_id": "adapted-section-477e40f5c571e48930e77929",
+        "instruction_id": "adapted-instruction-99766de01a3e46d7763e2b10",
+        "at_instruction_id": "adapted-instruction-99766de01a3e46d7763e2b10",
+        "event_type": "before_vehicle_zone",
+        "anchor": {
+          "segment_id": "e3",
+          "direction": "forward",
+          "fraction": 0,
+          "segment_revision": 1,
+          "segment_sha256": "34a85885fd4eac57985f427d0275e6370f4ce09d5da8b937aa51024eba86d097"
+        },
+        "from_method": "tactile_follow",
+        "to_method": "metric_guidance",
+        "distance": null,
+        "reference_kind": null,
+        "landmark": null,
+        "surface": null,
+        "vehicle_risk": "present",
+        "evidence_refs": [],
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "manual_confirmation_required": true,
+        "connection_review_status": "pending",
+        "physical_passage_confirmed": false,
+        "source_refs": {
+          "snapshot_sha256": "f91a04f5df157c223f824aad3da161a3eaad6fd96ea88baa4d08ce0097b6b34f",
+          "native_record_sha256": "0292f02febdea9d43abce207127fffbe4ad6454812f0686cb8945a612719df39",
+          "path_offset": 3
+        },
+        "native_transition_candidate_ids": []
+      },
+      {
+        "id": "guidance-draft-fe12a964b4eef3f1ef3c4352",
+        "route_id": "route-fe7d2084fcdd93be58f36cea",
+        "section_id": "adapted-section-0e3c8044e5b0146cab153141",
+        "instruction_id": "adapted-instruction-34021777272892ec8647e12d",
+        "at_instruction_id": "adapted-instruction-34021777272892ec8647e12d",
+        "event_type": "resume_tactile",
+        "anchor": {
+          "segment_id": "e4",
+          "direction": "forward",
+          "fraction": 0,
+          "segment_revision": 1,
+          "segment_sha256": "01c7825bc12d51ad66c6b7217ca6a9daf9dbee56c4493d0e9e178a5c765fa25d"
+        },
+        "from_method": "metric_guidance",
+        "to_method": "tactile_follow",
+        "distance": null,
+        "reference_kind": null,
+        "landmark": null,
+        "surface": null,
+        "vehicle_risk": "absent",
+        "evidence_refs": [],
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "manual_confirmation_required": true,
+        "connection_review_status": "pending",
+        "physical_passage_confirmed": false,
+        "source_refs": {
+          "snapshot_sha256": "f91a04f5df157c223f824aad3da161a3eaad6fd96ea88baa4d08ce0097b6b34f",
+          "native_record_sha256": "07510a7db3aa68bae11bc2c8d31b61c4f6954a88ed9a457d26aaf9c0fc0458b5",
+          "path_offset": 4
+        },
+        "native_transition_candidate_ids": []
+      },
+      {
+        "id": "guidance-draft-0961b45d5db73a9c7fa40aad",
+        "route_id": "route-baecdeb99c12eb2510540e4b",
+        "section_id": "adapted-section-0875896c36402ae6bf3d8e64",
+        "instruction_id": "adapted-instruction-12027ec97010a23eeb1bca9d",
+        "at_instruction_id": "adapted-instruction-12027ec97010a23eeb1bca9d",
+        "event_type": "leave_tactile",
+        "anchor": {
+          "segment_id": "e3",
+          "direction": "reverse",
+          "fraction": 1,
+          "segment_revision": 1,
+          "segment_sha256": "34a85885fd4eac57985f427d0275e6370f4ce09d5da8b937aa51024eba86d097"
+        },
+        "from_method": "tactile_follow",
+        "to_method": "metric_guidance",
+        "distance": null,
+        "reference_kind": null,
+        "landmark": null,
+        "surface": null,
+        "vehicle_risk": "present",
+        "evidence_refs": [],
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "manual_confirmation_required": true,
+        "connection_review_status": "pending",
+        "physical_passage_confirmed": false,
+        "source_refs": {
+          "snapshot_sha256": "f91a04f5df157c223f824aad3da161a3eaad6fd96ea88baa4d08ce0097b6b34f",
+          "native_record_sha256": "0292f02febdea9d43abce207127fffbe4ad6454812f0686cb8945a612719df39",
+          "path_offset": 4
+        },
+        "native_transition_candidate_ids": []
+      },
+      {
+        "id": "guidance-draft-2ea3300541e6b174160be1e0",
+        "route_id": "route-baecdeb99c12eb2510540e4b",
+        "section_id": "adapted-section-0875896c36402ae6bf3d8e64",
+        "instruction_id": "adapted-instruction-12027ec97010a23eeb1bca9d",
+        "at_instruction_id": "adapted-instruction-12027ec97010a23eeb1bca9d",
+        "event_type": "before_vehicle_zone",
+        "anchor": {
+          "segment_id": "e3",
+          "direction": "reverse",
+          "fraction": 1,
+          "segment_revision": 1,
+          "segment_sha256": "34a85885fd4eac57985f427d0275e6370f4ce09d5da8b937aa51024eba86d097"
+        },
+        "from_method": "tactile_follow",
+        "to_method": "metric_guidance",
+        "distance": null,
+        "reference_kind": null,
+        "landmark": null,
+        "surface": null,
+        "vehicle_risk": "present",
+        "evidence_refs": [],
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "manual_confirmation_required": true,
+        "connection_review_status": "pending",
+        "physical_passage_confirmed": false,
+        "source_refs": {
+          "snapshot_sha256": "f91a04f5df157c223f824aad3da161a3eaad6fd96ea88baa4d08ce0097b6b34f",
+          "native_record_sha256": "0292f02febdea9d43abce207127fffbe4ad6454812f0686cb8945a612719df39",
+          "path_offset": 4
+        },
+        "native_transition_candidate_ids": []
+      },
+      {
+        "id": "guidance-draft-c0fa670cf22f4689920db098",
+        "route_id": "route-baecdeb99c12eb2510540e4b",
+        "section_id": "adapted-section-b48dd3a1ca54b2bee9a8bb45",
+        "instruction_id": "adapted-instruction-f874f6e3d16c9425c949389f",
+        "at_instruction_id": "adapted-instruction-f874f6e3d16c9425c949389f",
+        "event_type": "resume_tactile",
+        "anchor": {
+          "segment_id": "e2",
+          "direction": "reverse",
+          "fraction": 1,
+          "segment_revision": 1,
+          "segment_sha256": "044071e4007e9d6675102477d16b7beb9966e27d992167d702b070308fd81536"
+        },
+        "from_method": "metric_guidance",
+        "to_method": "tactile_follow",
+        "distance": null,
+        "reference_kind": null,
+        "landmark": null,
+        "surface": null,
+        "vehicle_risk": "absent",
+        "evidence_refs": [],
+        "review_status": "draft",
+        "fact_check_status": "unverified",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "manual_confirmation_required": true,
+        "connection_review_status": "pending",
+        "physical_passage_confirmed": false,
+        "source_refs": {
+          "snapshot_sha256": "f91a04f5df157c223f824aad3da161a3eaad6fd96ea88baa4d08ce0097b6b34f",
+          "native_record_sha256": "3048e7759c263227b6ce880ee86f81b2dc80a335633e127e43c1f7a40ee28f35",
+          "path_offset": 5
+        },
+        "native_transition_candidate_ids": []
+      }
+    ]
+  },
+  "audio": [],
+  "source_revision": 1,
+  "source_info": {
+    "sha256": "f91a04f5df157c223f824aad3da161a3eaad6fd96ea88baa4d08ce0097b6b34f"
+  },
+  "fixture_source": "Wholly synthetic Editor fixture, adaptation/4; no real project data."
+}

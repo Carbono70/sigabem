@@ -1,0 +1,56 @@
+STOP / relógio por tomada — 07/11/2026 — somente prévia
+
+Causa: persistStopped aguardava a fila de chunks antes de consultar performance.now
+e encerrar os sensores. A latência de armazenamento alongava duration_s e permitia
+amostras relativas além da parada. Capture e SensorSession também consultavam
+origens monotônicas separadas.
+
+Correção:
+- Cada tomada mantém origem, fim, contador, fila de escrita, falha e promessa
+  próprios. Uma nova tomada não inicia enquanto a anterior está sendo guardada.
+- STOP explícito congela o instante observado imediatamente; onstop externo
+  congela na chegada do evento, caso ainda não exista fim. onstop tardio não
+  substitui o instante anterior. Encerramento de track/unmount também congela.
+- SensorSession.begin recebe exatamente a origem da captura; end recebe seu
+  mesmo fim e encerra a associação ao clipe antes de esperar chunks/hash/IDB.
+- STOP concorrente aguarda a mesma conclusão, sem finalizar duas vezes.
+- Refazer cria outra identidade, origem, fila e contador; preserva mídia anterior.
+- Fotos pendentes não impedem STOP; falhas mantêm mídia interrompida e gates.
+
+Arquivos:
+src/lib/tactile/capture.ts
+src/lib/tactile/sensors.ts
+src/test/tactile-stop-clock.test.ts (novo)
+src/test/tactile-photo-race.test.ts (fixtures usam start real da classe)
+src/lib/tactile/AGENTS.md
+roadmap.md
+docs/ENTREGA-RELOGIO-STOP-20261107.txt
+
+Validação executada:
+- 235 testes / 33 arquivos passaram.
+- 4 novos testes usam relógio controlado e promessas deliberadamente atrasadas:
+  STOP em 1100ms com origem 100ms mantém duração 1s mesmo após espera até 8100ms;
+  onstop externo mantém 0,5s; STOP duplo e retake concorrente finalizam uma vez;
+  falha de escrita não contamina o relógio nem a fila da tomada seguinte.
+- Testes existentes de dois clipes/telemetria/ZIP, foto durante STOP, congelados,
+  integridade/recuperação e condições completas passaram.
+- oj typecheck -b --noEmit: saída zero, sem erros.
+- Última compilação automática consultada: build OK, 22:26:33 UTC.
+
+Referência HEAD consultada após validação: f281f64fe171. O gerenciamento de commit
+é automático; este documento não promete que essa referência inclua a própria
+documentação posterior.
+
+Limites: duração é o intervalo monotônico observado pela aplicação, não análise
+da duração codificada no contêiner. Parada externa só é conhecida quando seu
+evento chega. Não há promessa de precisão de frames nem ensaio iPhone físico
+neste pedido. Nenhum histórico, mídia, hash, contrato ou exportador foi reescrito;
+nenhum modo/campo contrato3, backend, SQL ou publicação foi implementado.
+
+Integração proposta após contrato3:
+Uma passagem deve colher, em uma operação síncrona, o media_id e o instante do
+mesmo relógio da tomada ativa, antes de qualquer await. Registrar evento único e
+posição da sequência atomicamente; anunciar sucesso só após transaction.complete.
+Falha retém o instante observado para retry, nunca captura outro tempo. STOP
+fecha a associação temporal; passagem concorrente posterior é recusada. Reload
+não prolonga um clipe anterior: nova tomada e lacuna explícita conforme contrato.

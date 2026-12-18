@@ -1,0 +1,7 @@
+import { parseCandidatePreview } from './candidate-preview';
+const DATABASE='sigabem-homologation-candidate-preview-v1';
+function database():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const r=indexedDB.open(DATABASE,1);r.onupgradeneeded=()=>r.result.createObjectStore('inspection');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+export async function loadCandidatePreviewRaw():Promise<string|null>{const db=await database();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('inspection','readonly'),request=tx.objectStore('inspection').get('current');tx.oncomplete=()=>resolve(typeof request.result==='string'?request.result:null);tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
+export async function saveCandidatePreviewRaw(raw:string){const db=await database();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('inspection','readwrite');tx.objectStore('inspection').put(raw,'current');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Gravação cancelada'))})}finally{db.close()}}
+let importing=false;
+export async function commitCandidatePreview(raw:string,save=saveCandidatePreviewRaw){if(importing)throw Error('Aguarde a importação em andamento.');importing=true;try{const parsed=await parseCandidatePreview(raw);await save(raw);return parsed}finally{importing=false}}

@@ -1,0 +1,10 @@
+const steps=[['base','01','Base do mapa','/missions?step=base'],['plan','02','Planejar missões','/missions?step=plan'],['receive','03','Receber coletas','/missions?step=receive'],['analyze','04','Analisar evidências','/workflow?step=analyze'],['network','05','Ajustar a rede','/workflow?step=network'],['review','06','Revisar e devolver','/missions?step=review'],['library','▤','Biblioteca','/workflow?step=library']];
+const q=new URLSearchParams(location.search),path=location.pathname;
+let active=q.get('step')||(path==='/analysis'||path==='/floor'||path==='/route'?'analyze':path==='/walking'?'plan':path==='/filming'?'receive':path==='/missions'?'plan':'home');
+if(q.has('execution'))active='review';
+document.body.classList.add('workflow-shell');
+const nav=document.createElement('nav');nav.className='workflow-nav';nav.setAttribute('aria-label','Ciclo da vistoria');
+nav.innerHTML='<a class="workflow-brand" href="/workflow">Vistoria de caminho tátil<small>Do mapa ao campo e de volta</small></a>'+steps.map(([key,n,title,url])=>`<a href="${url}" data-workflow-step="${key}" ${active===key?'aria-current="step"':''}><b>${n}</b> ${title}</a>`).join('')+'<p>Processamento local<br>Sem consumo de tokens</p><a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">Abrir Editor do Mapa ↗</a>';
+document.body.prepend(nav);
+const walking=document.createElement('a');walking.href='/walking';walking.textContent='Missões de Caminhada';if(path==='/walking')walking.setAttribute('aria-current','page');nav.insertBefore(walking,nav.querySelector('p'));
+window.addEventListener('workflow-step',e=>{for(const a of nav.querySelectorAll('[data-workflow-step]')){if(a.dataset.workflowStep===e.detail)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');}});

@@ -1,0 +1,50 @@
+Distribuição MP3 e mapa único em partes
+
+MP3 é o formato preferencial na aba Revisão e pacote. WAV continua disponível
+para compatibilidade anterior. A conversão não gera voz novamente, não altera
+roteiros ou aprovações e mantém os WAVs originais. O cache identifica a origem
+por SHA-256 e o perfil do encoder; gravações repetidas compartilham um MP3.
+Perfil aprovado: Ana/F3, ritmo original 1.15, mono 44100 Hz, MPEG Layer III,
+libsndfile 1.2.2, CONSTANT/compression_level 0.9 (cerca de 56 kbps).
+Entradas MP3 usam ZIP_STORED, pois já estão compactadas; metadados usam DEFLATE.
+Isso reduz trabalho de importação sem modificar um byte do áudio.
+
+O conteúdo é um único ZIP e um único mapa com todas as rotas. Quando ultrapassa
+50 MiB, o empacotador gera ao lado do ZIP uma pasta .zip.parts contendo
+distribution.json e partes de até 40 MiB. Não são mapas independentes.
+Índice sigabem-multipart/schema_version 1: identidade e versão do pacote;
+bundle.filename/bytes/sha256; part_size; parts com index zero-based, path
+part-00000.bin, offset contíguo, bytes e sha256. Limite do índice: 1 MiB.
+A remontagem deve conservar os bytes exatos do ZIP e conferir todos os hashes.
+
+Contrato alinhado com o chat do SigaBem: app mínimo 0.10.0; capacidade obrigatória
+mp3-audio-v1. large-package-v1 quando ZIP >50 MiB, expandido >200 MiB ou >2000
+entradas. Novos limites: ZIP 256 MiB, expandido 512 MiB, 5000 entradas.
+O importador real continua sendo obrigatório para a exportação definitiva.
+
+Envio: o protocolo ZIP/RPC v1 existente permanece preservado. ZIP acima de50MiB
+usa o cliente publisher-multipart.js conforme EMPACOTADOR-UPLOAD-v2.md, no mesmo
+backend privado. A inspeção local valida o ZIP inteiro e a relação índice/partes,
+sem transmitir o ZIP inteiro em base64 ao navegador. O índice original é fixado
+em memória; cada parte é lida, conferida por hash e enviada sequencialmente.
+Reserva/retry pula objetos recebidos. Falha de upload consulta status e preserva
+reserva para retomada. Cancelamento antes de finalize abandona a reserva; depois
+de finalize iniciar não se oferece cancelamento. Falha de rede/5xx na finalização
+é resultado incerto: não abandona e não afirma que nada foi publicado.
+Credenciais permanecem somente na memória; recibos usam lista explícita de campos.
+
+Testes locais: test_distribution.py verifica encoder/cache/original preservado,
+remontagem exata e rejeição de hash/caminho inválido. Fixtures em
+verification/mp3-multipart são exclusivamente para integração, nunca publicação.
+fixture-mp3.zip contém uma rota real; transport-only-test.zip é somente teste de
+transporte com duas partes, explicitamente não é pacote importável do SigaBem.
+O arquivo fixture-report.json registra resultados. Testes locais não equivalem
+a download real no app nem a publicação real, reprodução no aparelho ou campo.
+
+Verificação07/11:1050MP3 convertidos,105692996bytes, originais preservados.
+Candidato completo otimizado:121832310bytes ZIP (116.2MiB),186716341expandidos,
+1666arquivos,610rotas,610esquemas,3partes40/40/36.2MiB.
+Importador real0.10.0 validou1050áudios e610esquemas. Após ajuste de pausas do
+consumidor:14.06s, pico aproximado570MiB no processo Node deste computador.
+Não extrapolar desempenho/memória para celular. Nenhuma publicação real realizada.
+47testesPython locais passaram;7testes simuladosv2 e13legados do publicador passaram.

@@ -1,0 +1,43 @@
+import {createServer} from 'node:http';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+import {chromium} from '../../../homologador/runtime/node_modules/playwright/index.mjs';
+const require=createRequire(import.meta.url),ts=require('typescript'),{unzipSync}=require('fflate');
+const plan=JSON.parse(await readFile('qa/playlist-browser-plan.json','utf8'));
+const zip=await readFile(plan.originalZip);
+const hash=b=>createHash('sha256').update(b).digest('hex');
+assert.equal(hash(zip),plan.originalSha256);
+const files=unzipSync(zip),clips=plan.physicalClips.map(c=>{const b=files[c.path];assert.equal(hash(b),c.sha256);return b;});
+const source=await readFile('qa/local-playlist-player/imported-audio.ts','utf8');
+const js=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const html=`<!doctype html><meta charset="utf-8"><title>Local technical player QA</title><button id="short">Short</button><button id="long">Long</button><button id="stop">Stop</button><script type="module">
+import {createLogicalAudioPlayer,canPauseRecording} from '/player.js';
+const blobs=await Promise.all([0,1].map(async i=>await(await fetch('/clip/'+i)).blob()));
+window.result={ready:true,plays:[],ends:0,started:0,durations:[],errors:0,physicalEnds:0};
+const original=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){result.plays.push(this.src);this.addEventListener('ended',()=>result.physicalEnds++,{once:true});return original.call(this)};
+const player=createLogicalAudioPlayer();
+const play=parts=>player.play(parts.map(i=>({id:String(i),blob:blobs[i]})),()=>result.errors++,{onStarted:()=>result.started++,onEnded:()=>result.ends++,onDuration:d=>{result.durations.push(d);result.canPause=canPauseRecording(d)}});
+document.querySelector('#short').onclick=()=>play([0,1,0]);
+document.querySelector('#long').onclick=()=>play(Array(40).fill(0));
+document.querySelector('#stop').onclick=()=>player.stop();
+</script>`;
+const report={technicalOnly:true,scope:'Exact logical player on loopback; not full hosted app UI',sourceCommit:'773e4c9ee3d9b500b4c51ef89266ede8784b59d4',playerSourceSha256:hash(source),fixtureSha256:hash(zip),externalRequests:[],nonGetRequests:[],pageErrors:[]};
+const server=createServer((req,res)=>{res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; style-src 'self'");if(req.url==='/'){res.setHeader('Content-Type','text/html');res.end(html)}else if(req.url==='/player.js'){res.setHeader('Content-Type','text/javascript');res.end(js)}else if(/^\/clip\/[01]$/.test(req.url)){res.setHeader('Content-Type','audio/mpeg');res.end(clips[Number(req.url.slice(-1))])}else{res.statusCode=404;res.end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin='http://127.0.0.1:'+server.address().port;
+let browser;
+try{
+browser=await chromium.launch({channel:'msedge',headless:true});const context=await browser.newContext();
+await context.route('**/*',async route=>{const r=route.request();if(!r.url().startsWith(origin+'/')){report.externalRequests.push(r.url());return route.abort()}if(!['GET','HEAD'].includes(r.method()))report.nonGetRequests.push(r.method());return route.continue()});
+const page=await context.newPage();page.on('pageerror',e=>report.pageErrors.push(e.message));await page.goto(origin);await page.waitForFunction(()=>window.result?.ready);
+await page.click('#short');await page.waitForFunction(()=>result.ends===1,{},{timeout:15000});
+report.short=await page.evaluate(()=>structuredClone(result));assert.equal(report.short.plays.length,3);assert.equal(report.short.physicalEnds,3);assert.equal(report.short.started,1);assert.equal(report.short.errors,0);assert(report.short.durations.some(d=>d>4&&d<6));
+await page.click('#long');await page.waitForFunction(()=>result.canPause===true);await page.waitForFunction(()=>result.physicalEnds>=4);
+report.long=await page.evaluate(()=>structuredClone(result));assert(report.long.canPause);assert(report.long.durations.some(d=>d>60));
+await page.click('#stop');const stopped=await page.evaluate(()=>result.plays.length);await page.waitForTimeout(2200);assert.equal(await page.evaluate(()=>result.plays.length),stopped);assert.equal(await page.evaluate(()=>result.ends),1);report.stopCancelsQueue=true;
+await context.setOffline(true);await page.click('#short');await page.waitForFunction(()=>result.ends===2,{},{timeout:15000});report.offlineInMemory=await page.evaluate(()=>structuredClone(result));assert.equal(report.offlineInMemory.errors,0);
+assert.equal(report.externalRequests.length,0);assert.equal(report.nonGetRequests.length,0);assert.equal(report.pageErrors.length,0);report.ok=true;
+}catch(e){report.ok=false;report.error=String(e);process.exitCode=1}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));await writeFile('qa/playlists-local-player.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2))}

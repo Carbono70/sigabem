@@ -1,0 +1,97 @@
+HOMOLOGADOR — ensaios locais, sem corrigir os aplicativos
+
+DOCUMENTAÇÃO TÉCNICA CONSOLIDADA — 28/11/2026
+Abra dados/documentacao/sistema/11-ferramentas-complementares.html a partir da raiz instalada.
+O índice geral está em dados/documentacao/sistema/index.html e inclui
+explicações da implementação e referência integral do código com linhas.
+As instruções e entregas históricas abaixo permanecem preservadas.
+
+
+USO
+Abra Iniciar-HOMOLOGADOR.cmd na pasta principal do projeto. O comando executa os
+testes e abre o relatório HTML ao terminar. Cada execução possui uma pasta própria
+em homologador/runs. latest.json indica o relatório mais recente.
+
+Linha de comando:
+  homologador\.venv\Scripts\python.exe homologador\run.py
+Somente suítes unitárias:
+  homologador\.venv\Scripts\python.exe homologador\run.py --unit-only
+Diretório alternativo para os ensaios e relatórios:
+  homologador\.venv\Scripts\python.exe homologador\run.py --runs "D:\Sigabem\dados\homologador"
+Nesse caso, latest.json fica no diretório indicado.
+
+FONTES LOCAIS
+sources/sigabem contém o Sigabem. sources/campo contém o Assistente de Campo
+com interface, módulos, testes e recursos públicos. sources/empacotador contém
+o empacotador e referências copiadas necessárias aos testes antigos.
+sources/provenance.json registra commits e exceções de proveniência.
+
+O executor copia as fontes para runs/<execução>/sandbox. Só essa área recebe
+builds, cache do aplicativo, pacotes e operações de ensaio. As dependências
+compartilhadas ficam exclusivamente dentro do HOMOLOGADOR. Um hash por arquivo
+antes e depois detecta alterações nas fontes de referência.
+
+Os originais campus_app, field_assistant, data e os aplicativos remotos não são
+destinos de escrita. Nenhuma migração, publicação ou envio de anotações é executado.
+“Sem alterar nada” significa preservar aplicativos e dados originais: é necessário
+gravar pacotes, IndexedDB e relatórios descartáveis para simular o ciclo de uso.
+
+CENÁRIOS IMPLEMENTADOS
+1. Autotestes das barreiras de rede, remoção de credenciais e cópias isoladas.
+2. Suítes Python do empacotador e pipeline; suítes Vitest dos dois aplicativos.
+3. Gerar/exportar bundle pelo core real; validar com o importador real, conferir
+   hashes e impedir sobrescrita da mesma versão. Áudios sintéticos de fixture.
+4. Sigabem no Edge: importar, conferir integridade, rejeitar arquivo inválido,
+   autenticação e catálogo simulados, modo anotado, selecionar origem/destino,
+   iniciar ensaio, anotar, concluir trajeto e exportar as anotações.
+5. Conferir conteúdo, identidade do mapa, ausência do ID da conta e hashes do ZIP
+   de anotações. Reabrir dados e testar largura de 320 pixels.
+6. Sigabem: importar com service worker, desligar rede, reabrir mapa e ajuda.
+7. Assistente: gerar missão fictícia pelo contrato real, importar, reimportar sem
+   duplicar, rejeitar pacote inválido, coletar resposta parcial, corrigir preservando
+   o original, exportar e validar resultados com o parser real; reabrir dados.
+8. Conferir se o service worker do Assistente existe no diretório efetivamente servido.
+
+RELATÓRIOS
+report.html: visão geral com links para logs e imagens de falha.
+report.json: estados e detalhes estruturados, versões, limites e resultados.
+*-vitest.json: casos individuais, inclusive ignorados.
+browser.json: cenários do navegador, erros, pedidos bloqueados e respostas simuladas.
+*-trace.zip: rastros Playwright para investigar os fluxos.
+artifacts/: bundle gerado e arquivos exportados, nunca enviados automaticamente.
+source-hashes.json: identificação exata das fontes locais.
+
+APROVADO exige a expectativa observada. FALHOU registra divergência.
+BLOQUEADO significa que faltou uma condição para executar. NÃO EXECUTADO
+identifica exclusões/skip. Saída 0 somente quando todos os cenários incluídos passam;
+saída 1 para falhas ou cobertura incompleta. Um teste ignorado não é aprovação.
+
+ISOLAMENTO
+Servidores HTTP vinculados a 127.0.0.1, portas efêmeras, perfis novos do Edge,
+proxy que recusa tráfego externo, interceptação de requisições e CSP local.
+Node e Python recebem barreiras de conexão e ambiente sem credenciais de nuvem.
+Autorização do Sigabem usa somente homologador.invalid e uma identidade fictícia.
+As barreiras são proteção de teste, não um sandbox de sistema operacional para
+executar código hostil. Somente as suítes revisadas deste projeto são executadas.
+
+PREPARAÇÃO E ATUALIZAÇÃO
+Preparar-HOMOLOGADOR.ps1 instala dependências fixadas e cria o ambiente Python.
+Essa etapa exige rede quando o cache não contém os pacotes. A execução normal
+não baixa dependências nem consulta versões remotas. Requer Python, Node, pnpm
+e Microsoft Edge; a preparação atual já está instalada neste computador.
+
+Para testar uma nova versão, faça uma nova captura de fontes, registre o commit
+e os hashes e execute novamente. Nunca substitua uma versão de referência durante
+uma execução. O HOMOLOGADOR não acompanha mudanças remotas automaticamente.
+
+O contrato de atuação do agente está em AGENTS.md. Para adicionar cenários,
+modifique apenas o HOMOLOGADOR. Falhas descobertas devem ser reportadas; corrigi-las
+nos aplicativos exige outro trabalho autorizado.
+
+LIMITES
+Não valida caminhada real, acessibilidade física, qualidade/escuta dos áudios,
+GPS/bússola/câmera reais, instalação iOS/Android nem autorização real do repositório.
+Os testes de repositório usam respostas simuladas. O teste do empacotador usa
+seu núcleo/exportador real; não automatiza todos os cliques da sua interface.
+Novos cenários possíveis: fotos e vídeos reais em aparelhos, interrupção de gravação,
+quota cheia, recuperação após encerramento abrupto e todas as combinações de rotas.

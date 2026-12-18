@@ -1,0 +1,420 @@
+NOVO EMPACOTADOR — NÚCLEO DE TRAJETOS, versão 0.33.0
+
+Novidade 0.30.0: migração revisável do TOML de trajetos esquema 1 para 2,
+com arquivo original/comentários arquivados, relatório de valores introduzidos,
+conflitos e importação explícita. 477 testes Python e 51 verificações web
+passaram. Ver MIGRACAO-CONFIGURACAO-v1.txt. Não extrai componentes do legado
+nem implementa a operação de áudio bloqueada.
+
+Novidade 0.29.0: decisões editoriais sobre conteúdo exato, com evidências,
+histórico imutável, paginação e revisão fixada na preparação. Diagnóstico
+das etapas realmente pendentes por versão. 461 testes Python, 62 verificações
+web e 34 testes dos contratos no app passaram (um já desabilitado).
+Ver FECHAMENTO-EDITORIAL-E-CONCLUSAO-v1.txt. Não conclui o fluxo operacional
+nem repete a operação de áudio bloqueada pela plataforma.
+
+Novidade 0.28.0: início explícito das instruções de movimento, incluindo
+instruções que abrangem vários segmentos. Vínculos de transição resolvidos
+sem dividir frases, alterar trechos ou criar confirmações. Histórico preservado
+por adaptation/4 e guidance-projection/2. 430 testes Python, 51 verificações
+web e 31 testes dos contratos do app passaram (um já desabilitado).
+Ver INICIO-INSTRUCOES-TRANSICOES-v1.txt. Nenhuma operação de áudio foi repetida.
+
+Novidade 0.27.0: conferência e vínculo versionado às evidências de passagem
+física já aprovadas no Editor; fatos somente leitura, validação das duas
+âncoras, histórico/conflitos e referência à revisão exata na preparação.
+420 testes Python, 52 verificações web e 28 testes dos contratos do app
+passaram (um teste já desabilitado). Ver REVISAO-VINCULOS-TRANSICOES-v1.txt.
+Não ativa eventos operacionais nem gera ZIP final ou gravações.
+
+Novidade 0.26.0: procedência canônica e revisões nativas dos segmentos;
+identificação orientada de saída/retomada do piso tátil e zonas de veículos,
+com vínculos e pendências explícitos na bancada. Novo método adaptation/3,
+preservando os métodos históricos. 404 testes Python, 46 verificações web
+e 26 testes de transição do app passaram (um teste já desabilitado).
+Ver TRANSICOES-PROCEDENCIA-v1.txt. Rascunhos continuam inativos e sem ZIP final.
+
+Novidade 0.25.0: cópia e conferência da capa indicada pelo snapshot do mapa,
+ativos imutáveis por SHA-256, prévia e relatório na bancada e vínculo a uma
+nova preparação. Bytes originais preservados; formatos incompatíveis ficam
+pendentes. 392 testes Python, 52 verificações web e 6 testes de mídia do app
+passaram. Ver ATIVOS-CONGELADOS-v1.txt. Ainda não gera o ZIP operacional.
+
+Novidade 0.24.0: identidade/versão locais vinculadas a uma preparação congelada,
+finalidade pretendida, histórico, rascunho do manifesto e inventário das
+referências de capa. Idempotência e conflito entre versões/fontes protegidos.
+Na narrativa, prepare a adaptação e use Registrar esta preparação. Passaram
+379 testes Python e 38 verificações web. Ver IDENTIDADE-MANIFESTO-v1.txt.
+Os bytes dos ativos ainda não foram copiados/verificados; não gera ZIP final.
+
+Novidade 0.23.0: conversão de localidades/unidades/acessos para o contrato
+locality_navigation v2 do aplicativo, com lista compartilhada, serviços
+nativos, ancestrais de suporte e seleção explícita sem expansão de unidades.
+Novo método adaptation/2; adaptações adaptation/1 continuam reproduzíveis.
+365 testes Python, 35 verificações web e 30 testes dos contratos do app
+passaram. Ver PROJECAO-LOCALIDADES-v1.txt. Nenhum pacote final foi publicado.
+
+Novidade 0.22.0: adaptação versionada das entidades e textos da narrativa,
+com partição integral das instruções, confirmações por trecho, fontes por
+evento, composição de fases e bloqueios de exportação operacional. Na bancada,
+componha a narrativa e use Preparar adaptação desta narrativa. Download JSON,
+paginação e contexto no mapa. 344 testes Python e 40 verificações web passaram.
+Ver ADAPTACAO-ENTIDADES-v1.txt. Ainda não produz o ZIP operacional final.
+
+Novidade 0.21.0: plano técnico de integração derivado do candidato, com ordem
+do produtor, custos equivalentes e chegada após confirmação final. Download
+nos detalhes técnicos da inspeção. Consumidor de homologação LOCAL atualizado
+para 0.20.0, com contratos versionados e compatibilidade com pacotes anteriores.
+329 testes Python, 620 testes do app e 14 verificações web passaram; cinco
+testes do app foram ignorados pela suíte. A inspeção de dossiê no consumidor
+novo passou em 17 verificações, cobrindo dois trajetos e quatro trechos.
+Ver CONTRATOS-OPERACIONAIS-021.txt. O construtor do pacote final segue pendente.
+
+Novidade 0.20.0: editor web de pares explícitos de localidades/unidades,
+com revisões e comentários TOML; listas preservadas quando inativas.
+Corrigida a política de omissão do sentido de rampa no método inspection/2,
+sem alterar relatórios/dossiês antigos do método inspection/1. Passaram
+324 testes Python, 52 verificações web e 64 testes do contrato atual do app.
+Contrato de adaptação operacional e lacunas documentados em
+CONTRATO-ADAPTACAO-OPERACIONAL-v1.txt; ainda não é o construtor do pacote final.
+
+Novidade 0.19.0: prévia e geração em lote dos pares configurados, com acessos
+nativos, sentidos distintos, paginação/exportação, validação de cobertura e
+bloqueio de seleções inválidas ou acima do limite de 2000 pares. O cálculo
+avulso foi mantido. Ver GERACAO-LOTE-v1.txt na documentação. Passaram 310
+testes Python e 26 verificações web desta entrega, incluindo regressão de
+dossiês. O plano restante está em ESTADO-E-CONCLUSAO-20261121.txt.
+
+Novidade 0.18.0: testes automatizados do dossiê no SigaBem de homologação
+local, com navegador descartável, cobertura dos trajetos/trechos distribuídos,
+verificação offline, histórico imutável, capturas e vínculos à bancada.
+Depois de preparar o dossiê, use "Verificar ambiente local" e "Executar testes
+do dossiê escolhido". Requer homologação local em 127.0.0.1:8786, Node,
+Playwright e Edge disponíveis. Não instala dependências nem publica conteúdo.
+Não testa áudios nem navegação operacional e não aprova o pacote.
+Ver TESTES-CONSUMIDOR-LOCAL-v1.txt na documentação. 296 testes Python e
+73 verificações da interface passaram com dados sintéticos.
+
+Novidade 0.17.0: dossiê ZIP de homologação, com fontes e versões escolhidas,
+configuração original, manifesto de integridade e conferência local sem
+extração de arquivos. Não é pacote operacional. Ver DOSSIE-HOMOLOGACAO-v1.txt.
+
+Novidade 0.16.0: comparação entre relatórios congelados do mesmo projeto,
+perfil e finalidade. Mostra evidência igual, alterada, ocorrência nova,
+ausente no destino ou correspondência ambígua. Não constar no destino não
+comprova correção; avaliações não são transferidas. Ver a documentação
+BANCADA-COMPARACOES-v1.txt. 264 testes Python e 44 verificações web passaram.
+
+Novidade 0.15.0: avaliações manuais versionadas de cada ocorrência, com
+responsável, justificativa e referências de evidência. Histórico e download
+separados do relatório original. Nenhuma anotação aprova o pacote ou dispensa
+exigências de resolução. Ver BANCADA-AVALIACOES-v1.txt na documentação.
+252 testes Python e 30 verificações de navegador passaram com dados sintéticos.
+
+Novidade 0.14.0: relatório de pendências na bancada, vinculado à versão exata
+do roteiro, com filtros, evidências, localização no grafo e exportação JSON.
+Componha a prévia do roteiro e use "Reunir pendências da versão inspecionada".
+240 testes Python e 14 verificações de navegador passaram com dados sintéticos.
+Ver dados/documentacao/novo-empacotador/BANCADA-PENDENCIAS-v1.txt.
+
+Implementação isolada da decisão aprovada no chat APP SIGABEM. Não importa
+módulos do Empacotador antigo nem abre bancos/aplicativos de produção.
+Escopo concluído: configuração, cálculo de candidatos, composição, custos,
+contrato de metadados, relatório e plano de preparação. Não é ainda a nova
+interface web completa nem a integração do importador do app.
+
+ENTRADAS E SAÍDAS
+Python >=3.11, biblioteca padrão, sem instalação de dependências.
+API principal: pipeline.build_candidate(graph, config, requests).
+config.load_config(path) lê TOML, resolve ajuste relativo e verifica revisão;
+config.configure(dict, adjustments) atende chamadores sem arquivo.
+model.graph_from_snapshot(snapshot, config) recebe snapshot explicitamente
+fornecido, com segmentos/nós e links nativos; nunca faz consulta SQLite.
+Requests devem ser os pares/acessos já selecionados e resolvidos pelo chamador
+do projeto. Este módulo não substitui a biblioteca/editor de localidades.
+Request transporta IDs dos acessos, nós, localidades e contexto.
+Target permitido: homologation; purpose: walking_guidance; profile: visual.
+
+Resultado contém package (sigabem.route-choice/1), report e preparation_plan.
+Não é ZIP importável pelo contrato legado de produção. O consumidor novo
+deve integrar/validar este contrato antes de apresentar as preferências.
+CONTRATO-TRAJETOS-v1.txt e contract/route-choice-v1.schema.json especificam
+o produtor. contract.validate_candidate executa a validação semântica própria.
+Não requer nem afirma execução de um validador JSON Schema externo.
+
+CONFIGURAÇÃO
+Exemplo completo em dados/documentacao/novo-empacotador/
+Exemplo-configuracao-apoio-visual-v3.toml, schema_version=2, revision=2.
+V2 preservada como referência; não é substituída no programa antigo.
+calculation: subgrafo/sentidos; alternative_search: objetivos e orçamento;
+distribution: até quatro e diversidade; recommendation: TODOS os pesos antigos;
+preparation: opções de orientação aplicadas depois de selecionar.
+As demais seções existentes, inclusive áudio, foram preservadas.
+Campos novos têm comentários com valores válidos, significado e consequências.
+Comentários de transporte antes em distribution foram mantidos nessa seção.
+Não existe flag para sintetizar candidatos descartados: a ordem é invariante.
+
+MIGRAÇÃO
+schema_version=1 ->2 por cópia, sem modificar arquivo original. Tabela de
+penalidades mantida literalmente; aliases antigos movidos para a finalidade.
+Documento original inteiro fica em migration.legacy_document, com hash.
+alternatives_per_pair antigo passa ao teto de distribuição; >4 exige revisão,
+sem truncamento silencioso. Busca tem orçamento independente configurável.
+Valores desconhecidos/ações não suportadas geram erro, nunca suposta aplicação.
+Configuração/matriz de conexões mutadas após resolver hash são recusadas.
+Hash efetivo inclui documento normalizado e conteúdo dos ajustes, não só nome
+do arquivo. O conteúdo efetivo acompanha a saída, permitindo conferir o hash.
+
+BUSCA E COMPOSIÇÃO
+recommended é obrigatório e vem primeiro. A preferência tátil contínua e os
+ajustes específicos preservam seus grupos antes do custo equivalente.
+Os outros objetivos usam o subgrafo básico, sem se prender à recomendação.
+Condições obrigatórias/ajustes required valem para todos os objetivos.
+Busca exata por caminhos simples orientados, com heurística admissível,
+arredondamento ao metro e comparação de todo o intervalo de empate.
+Custos mantêm evento de gap contínuo mesmo em vários segmentos técnicos;
+escada/degrau somam ao gap; rampa não recebe agravante geral adicional.
+Bônus assinados somam por segmento antes de limitar custo final a zero.
+Multiplicador de distância tem suporte aos dois escopos discutidos; padrão
+preservado igual a 1 porque x3 foi experimento, não escolha definitiva.
+Veículos têm campos opcionais vehicle_crossing_m/shared_vehicle_m_per_m;
+valor ausente conserva zero legado com diagnóstico de calibração pendente.
+Não preencher +50/+100 por inferência dos testes anteriores.
+
+Objetivos: recommended, tactile_continuity, no_stairs_or_steps, no_ramps,
+lower_vehicle_exposure e shortest_distance. Busca alterna objetivos para
+não gastar o orçamento inteiro com as variantes do primeiro. Limites separados
+de candidatos únicos, resultados por objetivo, expansões e segundos por par.
+Limite de tempo pode interromper em fronteiras diferentes em máquinas distintas;
+relatório registra isso. Com mesma fronteira/entradas, seleção é reproduzível.
+Identificadores só organizam empates já equivalentes, sem qualidade preferencial.
+
+Até quatro distribuídos: recomendado, maior cobertura nova, prioridade
+tátil -> sem escada/degrau -> menor exposição a veículos -> sem rampa;
+depois ranking da recomendação. Diferenças irrelevantes não ocupam vagas.
+Limiar inicial de diversidade: 10 m reais, 10 m sem tátil, 5 m compartilhados;
+estado, tipo de escada ou número de travessias diferente já é relevante.
+Cobertura de veículos diferencia ausência verificada de menor exposição
+verificável ENTRE CANDIDATOS, sem afirmar melhor solução física global.
+Relatório cobre também as 15 combinações não vazias de restrições, sem prometer
+que quatro trajetos satisfaçam todas. Pode haver menos que quatro úteis.
+
+CONDIÇÕES E EVIDÊNCIAS
+present / absent / not_verifiable. absent significa somente ausência
+verificável nos atributos do mapa. Não é aprovação de campo ou segurança.
+Piso desconhecido não é ausência de descontinuidade. Escada de contagem 1
+é degrau único; contagem ausente não vira um degrau nem inferência de sentido.
+Veículos: vehicle_crossing descreve travessia; vehicle_shared_circulation
+descreve circulação compartilhada. Não converter other/parking_access em
+circulação compartilhada por inferência. Campo novo ausente continua unknown.
+vehicle_crossing_id opcional identifica uma ocorrência física dividida em
+segmentos consecutivos: custo/contagem uma vez. Sem ID, cada segmento é tratado
+como ocorrência completa, devendo ser revalidado ao dividir no editor.
+Todos os custos têm evidência por segmento, atributos consultados e parcelas.
+Aprendizados de conservação genérica não viram defeito tátil nem obstáculo.
+
+APP DE HOMOLOGAÇÃO
+preferences.py é consumidor de referência puro, sem escrever armazenamento.
+must_avoid exige estado absent; present e not_verifiable são incompatíveis.
+Depois ordena prefer_avoid, ou distância quando priorizada, e recomendação.
+Soft preference ordena absent antes de present e not_verifiable por último.
+Override temporário mescla cópia e não altera preferências persistentes.
+Sem compatível: NO_DISTRIBUTED_ROUTE_SATISFIES; não afirma inexistência local.
+Tela, armazenamento no aparelho e importador precisam integrar este contrato.
+Não foram alterados o consumidor, CLI antiga ou dados da produção 0.11.0.
+
+PREPARAÇÃO E ÁUDIO
+build_candidate não chama síntese. Plano contém exatamente os selecionados.
+prepare_selected(candidate, adapter) é ponto explícito de integração: chama
+o adaptador somente para os IDs distribuídos e recusa plano adulterado.
+Os testes usam adaptador sem síntese. Divisão/roteiro/áudio concretos existentes
+precisam de ligação posterior ao plano. Aprovações seguem not_evaluated.
+
+EXECUTAR DEMONSTRAÇÃO SINTÉTICA
+Da raiz do workspace, com Python >=3.11:
+python ferramentas/sigabem/novo_empacotador/demo.py --output output/demo-novo-empacotador
+Escolher diretório novo/vazio. Só lê a fixture em código, nunca mapas reais.
+Gera JSON de contrato, relatório, plano e exemplos de preferência; nenhum áudio.
+
+TESTAR
+python -m unittest discover -s ferramentas/sigabem/novo_empacotador/tests -v
+40 testes passaram. Incluem 35 grafos sintéticos, 210 combinações de
+objetivo/escopo comparadas com TODOS os caminhos simples, primeira e segunda
+posições; custos conferidos por agregação independente. Testes não usam dados
+de produção. Validação de negócio do contrato executada; validador externo
+JSON Schema não executado (dependência não instalada e desnecessária ao núcleo).
+
+PENDÊNCIAS REAIS
+Integrar consumidor/app de homologação e persistência local, após revisão do
+contrato; interface web do novo Empacotador; adaptador real de preparação/áudio;
+orçamento de tamanho depois dessa ligação; benchmark em fixture de homologação
+representativa, explicitamente separada de produção; qualificação dos campos
+de circulação compartilhada no mapa. Não há executor de publicação neste núcleo.
+Valores definitivos de veículos e multiplicador x3 continuam por decisão humana.
+
+ATUALIZAÇÃO — PRIMEIRA INTERFACE LOCAL
+server.py e workspace.py integram o núcleo à biblioteca própria e à bancada
+web em web/. Iniciar.ps1 usa porta 8785 e dados/novo-empacotador, sem mudar
+Hub ou aplicativos antigos. Formulário dos parâmetros de trajetos preserva
+comentários TOML e versões anteriores. Roteiros/áudios ainda não ligados.
+56 testes Python passaram; fluxo no navegador verificado com dados sintéticos.
+Ver dados/documentacao/novo-empacotador/INTERFACE-LOCAL-v1.txt para formato de
+snapshot, limites de integração e evidências. O núcleo continua sem depender
+dos servidores antigos; o novo serviço é uma camada separada sobre sua API.
+
+ATUALIZAÇÃO — BIBLIOTECA NATIVA DO EDITOR
+editor_library.py lê revisões atuais e históricas em SQLite somente leitura,
+sem Store, migrações ou backup automático. Preserva registros originais,
+textos e referências de mídia. Binários de mídia ainda não são coletados.
+Interface seleciona localidades/unidades explicitamente e transporta o contexto
+de cada acesso. Grupos exigem escolha explícita; novas unidades não entram
+automaticamente. GET /api/map-view entrega projeção só para a interface;
+o snapshot completo permanece na biblioteca e é usado no cálculo do servidor.
+71 testes Python e 11 verificações no navegador passaram com dados sintéticos.
+Ver INTEGRACAO-BIBLIOTECA-EDITOR-v1.txt para evidências e limites atualizados.
+As pendências históricas acima de interface e biblioteca foram atendidas
+parcialmente por estas duas etapas; formulários completos, preparação de áudio,
+importador do app e publicação permanecem pendentes.
+
+ATUALIZAÇÃO — PRIMEIRA PREPARAÇÃO EM TRECHOS
+sectioning.py gera propostas para os trajetos distribuídos, usando somente
+o snapshot integral e a configuração congelados no candidato. Cortes estruturais
+precedem a otimização das metas; segmentos nativos permanecem indivisíveis.
+Formulário sections/boundaries na web e inspeção dos trechos em laranja,
+com ordem e sentidos dos segmentos. Artefato separado e imutável em preparations/.
+Nenhuma referência de confirmação é presumida validada: todos os cortes ainda
+exigem revisão. Roteiros, áudio e ajustes manuais continuam pendentes.
+83 testes Python e 14 verificações de navegador passaram com dados sintéticos.
+Ver dados/documentacao/novo-empacotador/PREPARACAO-TRECHOS-v1.txt para método,
+contrato, evidências e limites. Esta entrega não produz pacote navegável.
+
+ATUALIZAÇÃO — TEXTOS NATIVOS E RASCUNHO EDITORIAL
+scripting.py seleciona prosa nativa com perfil/acesso/condições/revisões
+explícitos e compõe avisos por trecho pelo catálogo configurado. Composer
+implementa expressões/variantes determinísticas; comandos de navegação ainda
+dependem do plano orientado de ações. Referências nativas são conferidas como
+candidatas, sem promover checkpoints ou aprovação física automaticamente.
+Na bancada: políticas/variantes editáveis, textos/avisos/evidências consultáveis
+e exportação do rascunho incompleto separado em editorials/. Nenhuma síntese.
+103 testes Python e 16 verificações no navegador passaram com dados sintéticos.
+Ver COMPOSITOR-EDITORIAL-v1.txt para os limites e as pendências reais: plano de
+ações, referências/seleções manuais, revisão, áudio e integração com o app.
+
+ATUALIZAÇÃO — PLANO ORIENTADO DE AÇÕES
+actions.py gera movimentos e manobras geométricas com sentidos/fontes explícitos,
+aplica merge_forward e close_decisions_m sem cruzar trechos/avisos/referências,
+e compõe expressões do catálogo nos contextos disponíveis. Plano separado em
+action_plans/, com validação semântica de cobertura integral e exportação.
+Na web, controles dessas regras e inspeção das ações no grafo.
+119 testes Python e 16 verificações de navegador passaram com dados sintéticos.
+Geometria é sugestão para revisão: orientação inicial, referências, checkpoints,
+narrativa métrica e ordem final de prosa/avisos ainda pendentes. Nenhuma síntese
+ou aprovação. Ver PLANO-ACOES-v1.txt para método, contrato, limites e evidências.
+
+ATUALIZAÇÃO — REVISÃO MANUAL VERSIONADA
+reviewing.py permite comandos/classificações locais, escolha de referências
+e resolução de alternativas textuais elegíveis, em revisões imutáveis separadas.
+Autoria/motivo, conflito por expected_revision, histórico, restauração e exportação
+do plano efetivo na web. Frases compostas incompatíveis são retiradas, com ações
+restantes marcadas para recomposição. Plano original e fatos do mapa preservados.
+131 testes Python e 19 verificações de navegador passaram com dados sintéticos.
+Ainda sem aprovação, áudio, edição de cortes ou reaplicação entre candidatos.
+Ver REVISAO-MANUAL-v1.txt para API, integridade, evidências e limites.
+
+ATUALIZAÇÃO — REAPLICAÇÃO CONTROLADA ENTRE CANDIDATOS
+reapplication.py compara ajustes versionados com planos de outros candidatos:
+compatíveis, idênticos já presentes e conflitos. Dependências locais e fontes
+textuais/nativas verificadas; sem retargeting por proximidade ou nomes.
+Na web: fonte explícita, prévia/exportação, inspeção do alvo e aplicação seletiva
+em nova revisão, com revalidação e proveniência de origem/aplicador.
+149 testes Python e 21 verificações no navegador passaram com dados sintéticos.
+Não inclui automaticamente ajustes pela configuração, não edita cortes e não
+aprova/sintetiza/publica. Ver REAPLICACAO-AJUSTES-v1.txt para método e limites.
+
+ATUALIZAÇÃO — FONTES PERSISTENTES NA CONFIGURAÇÃO E GERAÇÃO
+persistent.py adiciona manual_review_source ao include versionado existente,
+com revisão/hash fixados, atualização explícita e ativação versionada.
+A geração reaplica os compatíveis numa revisão automática, preserva conflitos
+e bloqueia sobreposição entre fontes sem escolher pela ordem. Manifesto separado
+generations/ registra resultado/erros/proveniência; originais não são reescritos.
+164 testes Python e 18 verificações no navegador passaram com dados sintéticos.
+Não produz ainda o ZIP final, áudio ou aprovação. Ver VINCULOS-PERSISTENTES-v1.txt.
+
+ATUALIZAÇÃO 0.9.0 — EDIÇÃO DOS CORTES
+Na bancada, prepare/carregue trechos e selecione um nó pelo desenho ou lista.
+Inserção/retirada/restauração são revisões imutáveis com autor e justificativa.
+Limites obrigatórios protegidos; editorial e ações recompostos em planos
+separados. Revisões manuais anteriores exigem comparação e reaplicação explícita.
+Veja dados/documentacao/novo-empacotador/EDICAO-CORTES-v1.txt.
+175 testes Python e 13 verificações web com dados sintéticos. Sem áudio,
+homologação final, pacote importável ou publicação nesta etapa.
+
+ATUALIZAÇÃO 0.10.0 — PRÉVIA SEQUENCIAL DA NARRATIVA
+Componha a prévia do plano/revisão manual inspecionada. Prosa do Mapa preservada,
+frase métrica configurável, avisos antes das ações e chegada condicionada à
+confirmação final. Orientação inicial e ações sem contexto permanecem pendentes.
+Modelo metric_distance documentado no exemplo v4; configurações antigas seguem
+válidas, sem frase métrica oculta. Não modifica candidatos nem revisões anteriores.
+Veja dados/documentacao/novo-empacotador/NARRATIVA-SEQUENCIAL-v1.txt.
+187 testes Python e 14 verificações web com dados sintéticos. Sem áudio,
+homologação final, pacote operacional ou publicação nesta etapa.
+
+ATUALIZAÇÃO 0.11.0 — ORIENTAÇÃO INICIAL
+Na bancada, defina a instrução de posicionamento e sua base. O vínculo exato
+de partida, autor e motivo são preservados na revisão manual; a narrativa usa
+a instrução sem transformar sua base em fala ou conceder aprovação física.
+Reaplicação compara contexto e textos de partida, incluindo variantes manuais.
+Também participa do vínculo persistente da configuração. Não altera o Mapa.
+Veja dados/documentacao/novo-empacotador/ORIENTACAO-INICIAL-v1.txt.
+199 testes Python e 16 verificações web com dados sintéticos. Sem áudio,
+homologação final, pacote operacional ou publicação nesta etapa.
+
+ATUALIZAÇÃO 0.12.0 — FECHAMENTO DOS TRECHOS
+Na bancada, vincule à referência selecionada as formas de aproximação e nome
+falado. Referência e formas são um ajuste único, com histórico e reaplicação.
+A prévia aproxima pelo piso tátil quando a ação ainda não foi narrada, preserva
+medidas/comandos manuais e apresenta a referência antes do lembrete existente.
+Destino final é vínculo ao grafo, com referência física ainda a verificar.
+Modelo opcional checkpoint_reference no exemplo v5. Configurações anteriores
+preservadas. Veja dados/documentacao/novo-empacotador/FECHAMENTO-TRECHOS-v1.txt.
+209 testes Python e 14 verificações web com dados sintéticos. Sem áudio,
+homologação final, pacote operacional ou publicação nesta etapa.
+
+ATUALIZAÇÃO 0.13.0 — INTEGRAÇÃO DE INSPEÇÃO COM EDITOR E SIGABEM
+Na narrativa, exporte a prévia para homologação. Consumidor local em
+http://127.0.0.1:8786/homologacao/candidatos, aplicativo 0.19.0, com armazenamento
+separado e validação dos bytes originais. Não cria mapa operacional ou sessão.
+Editor recebeu campos e diagnóstico de pendências. Atualização online bloqueada
+por revisão automática; detalhes em INTEGRACAO-EDITOR-APP-v1.txt na documentação.
+213 testes Python do produtor, 23 do Editor, 205 TypeScript do aplicativo e
+22 verificações web sintéticos passaram; tipos e build PWA verificados.
+
+CORREÇÃO 0.13.1 — PROJEÇÃO SEM LOCALIDADES
+Exportações novas incluem localities:[] quando o snapshot não materializa essa
+lista. Compatibilidade com prévias anteriores corrigida também no consumidor
+Lovable 0.19.0, commit 2490ccd. Publicação depende da autorização posterior
+exigida pela revisão automática. Ver HOMOLOGACAO-ONLINE-019.txt.
+
+HOMOLOGAÇÃO ONLINE 0.19.0 PUBLICADA
+Inspeção em https://sigabem-homologacao.lovable.app/homologacao/candidatos.
+Publicação autorizada e verificada com 13 casos de navegador sintéticos,
+incluindo importação/reabertura offline. Produção preservada em 0.11.0.
+A pendência anterior de publicação desta integração está encerrada.
+
+ATUALIZAÇÃO 0.31.0 — APRESENTAÇÃO DO TRAJETO
+Resumo com distância real estimada e contagem dos trechos efetivos configurável.
+Edição web em Apresentação do trajeto, incluindo ativação explícita quando a
+seção não existe; salvar nova revisão antes de gerar. Históricos preservados.
+Ver dados/documentacao/novo-empacotador/APRESENTACAO-TRAJETOS-v1.txt.
+
+ATUALIZAÇÃO 0.32.0 — ADEQUAÇÃO DOS ACESSOS
+Conferir adequação dos acessos usa o snapshot do candidato, com política
+versionada para dados desconhecidos. Avaliação, nota e data mantidas no Editor,
+em Localidades > Acessos > Editar atendimento e acesso. Sem preenchimento
+automático na base real. Ver ADEQUACAO-ACESSOS-v1.txt na documentação.
+
+ATUALIZAÇÃO 0.33.0 — ESCOLHA ENTRE ACESSOS
+Na configuração, escolha oferecer alternativas ou selecionar os acessos do
+melhor trajeto. No candidato, Comparar acessos do candidato mostra o resultado
+por par dirigido de localidades, com custos e lacunas. Aplicação na bancada;
+fluxo operacional no aplicativo ainda pendente. Ver ESCOLHA-ACESSOS-v1.txt.

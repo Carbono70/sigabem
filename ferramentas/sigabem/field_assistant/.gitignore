@@ -1,0 +1,7 @@
+interop/node_modules/
+app-20261106/node_modules/
+app-20261106/dist/
+app-20261106/.tanstack/
+app-20261106/.output/
+app-20261106/.wrangler/
+__pycache__/

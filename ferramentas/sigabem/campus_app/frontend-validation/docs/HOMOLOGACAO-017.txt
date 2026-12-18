@@ -1,0 +1,20 @@
+SigaBem — homologação separada — 2026-11-15
+
+Produção preservada: https://sigabem-gragoata.lovable.app
+Versão pública confirmada após publicação da homologação: 0.11.0, HTTP200, sem erros de página.
+Projeto original: d007bb20-22fd-4c22-87d2-84cbacac45c9
+Commit da fonte original inalterado: a00af08a63be863e2da2acd333b8604df95f6928
+
+Homologação: https://sigabem-homologacao.lovable.app
+Editor: https://lovable.dev/projects/93aa528a-84cf-4339-b361-1bda95fdab68
+Projeto separado: 93aa528a-84cf-4339-b361-1bda95fdab68
+Versão: 0.17.0 (não encontrada versão0.27.0 nas fontes desta rodada).
+Commit: a6e227d2939a7fa535ee3c23ec4aa7f9559d0477
+Deployment: a8e76f71-f03b-4cff-a0fb-e9bfc561ef4d
+
+Isolamento: somente mapas importados no aparelho. Auth inerte sem sessão/refresh; login, catálogo, publicação de mapas e envio remoto de revisões desativados. Configuração ativa sem URL/chave de produção. CSP connect-src self + bloqueio em fetch/XHR/WebSocket/EventSource/beacon. Endereço distinto separa armazenamento local e service worker. Nenhum teste de escrita em banco, contas ou armazenamento de produção. Backend copiado pelo remix não foi conectado ao app nem configurado para uso.
+
+Lovable:468 testes passaram,3 opt-in ignorados,tipos e build passaram,65 entradas PWA. Ensaio Chromium do agente informou zero pedidos externos.
+QA independente Edge no endereço publicado: versão/banner/CSP, ZIP real r2461 importado apenas no navegador de teste, integridade e2áudios, seleção IACS+Colmeia, sem sessão iniciada, URLs diretas repositório/publicação desativadas, recarga offline, zero Supabase/produção, zero erros de página. Evidência qa/homologation-live.json e PNG. Primeira tentativa após deploy teve timeout de importação; segunda execução em contexto limpo passou sem mudança de código. Não equivale a teste em aparelho físico/leitor de tela.
+
+Continuidade: desenvolvimento remoto deve apontar para o projeto de homologação acima. Projeto/endereço de produção não devem receber Publish changes durante desenvolvimento. Novas funcionalidades remotas exigem backend exclusivo e validação própria; não reintroduzir fallback de produção.

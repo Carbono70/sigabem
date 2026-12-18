@@ -1,0 +1,72 @@
+ALINHAMENTO COM EXPORTADOR DO APP SIGABEM — 06/11/2026
+Somente diagnóstico. Nenhum código ou acervo alterado nesta rodada.
+
+Fontes consultadas:
+campus_app/frontend-validation/docs/REVIEW-CONTRACT-v1.md
+campus_app/frontend-validation/src/lib/review/export.ts
+revisor/core.py e CONTRATO-IMPORTACAO-v1.txt
+
+O exportador foi implementado depois do perfil inicial do Revisor. Ambos usam
+sigabem-field-review v1, mas ainda NÃO são interoperáveis. O documento do APP
+passa a ser a referência concreta para a próxima adaptação do importador;
+não alterar o arquivo exportado para satisfazer o perfil preliminar local.
+
+PROVA NÃO MUTANTE
+Validado em memória tmp/review-browser-export.zip (6 arquivos, 1 anotação).
+SHA-256 observado: d081fa51bf75016852dc411f06a5e8f528728ef0ae20523a1cf4b0682a8bb2ee
+Rejeitado pelo validador atual: índice de integridade deve cobrir todos os
+arquivos de conteúdo. O APP usa {schema_version:1,files:[...]}; o Revisor
+preliminar exige dicionário caminho→hash. Não houve importação no acervo.
+Artefato sintético em atualização: esse hash identifica apenas os bytes lidos,
+não a versão final que será regenerada pelo APP.
+
+DIVERGÊNCIAS PARA A PRÓXIMA ADAPTAÇÃO
+1. Integridade: consumir schema_version/files do APP, verificar unicidade de
+   paths, cobertura exata, bytes, MIME e hash; manter originais intactos.
+2. Legado: session_id, campus_id, source_revision e sha256 podem ser null.
+   Aceitar desconhecido explicitamente, sem inventar sessão, identidade ou
+   hash. A comparação não pode declarar equivalência sem evidência suficiente.
+   Deduplicação deve usar o contexto de cada anotação, não apenas campus_id.
+3. Fotos: APP exporta id/path/mime/bytes/sha256/name, sem availability.
+   Todos os anexos referenciados são incluídos; sua ausência deve falhar.
+   APP também permite GIF; Revisor atual permite apenas PNG/JPEG/WebP.
+4. Áudio: APP usa resources.audio com audio_id/status:not_included e hashes
+   opcionais. Revisor atual espera audio_refs por anotação com text/text_hash.
+   Relacionar por context.section/instructions e identidade capturada; não
+   atribuir hash de outro registro ao mesmo audio_id. Exibir ausência explícita.
+5. Esquemas: consumir resources.schemes e review/index.json, validando suas
+   referências. Podem coexistir mesmo id/versão com hashes diferentes;
+   o Revisor atual recusa pares id/versão duplicados. Resolver pelo hash exato.
+6. Grade: APP suporta 1..26 colunas/1..100 linhas; Revisor permite 100 colunas.
+   Comparar propriedades semânticas, não igualdade literal de objetos: APP
+   exporta grid apenas columns/rows/fixed, enquanto snapshots podem conservar
+   column_labels/row_labels. Isso pode causar recusa indevida atualmente.
+7. Contexto: esquema pode existir sem marcação (context.scheme). Deve ser
+   consultável nesses casos; a tela atual só o desenha quando há location.
+   Preservar ramos contextuais, orientação e descrição sem inferir conexões.
+8. Deduplicação: photos/<uuid> muda a cada exportação, mesmo com foto idêntica.
+   O digest atual inclui path e causaria conflito falso. Digest semântico deve
+   excluir caminhos de transporte e usar IDs/hashes/conteúdo/contexto original.
+   Alteração real do relato continua gerando variante, nunca sobrescrita.
+   source_bundle agregado pode mudar ao combinar contextos legados/conhecidos;
+   não deve sozinho transformar uma anotação idêntica em conflito falso.
+9. Exibir limitations e autoria não verificada, preservando contexto com null.
+   Não reinterpretar categoria genérica como bueiro, falha ou outro detalhe.
+
+COMPATIBILIDADES JÁ ALINHADAS
+Categorias poi_condition/map_error/script/audio/observation já aceitas.
+description, persistence, IDs estáveis, completed:false e exportação parcial
+de percurso. Célula como área, ponto aproximado, nenhuma conversão para GPS.
+review_id novo por exportação, sem multipart. Originais e decisões separados.
+
+CRITÉRIOS PARA DECLARAR INTEGRAÇÃO
+Usar exportação final real do código do APP, em banco de teste isolado;
+importar com foto e esquema C4, consultar contexto textual e ausência de áudio;
+reexportar a mesma anotação com novos paths de fotos e manter um único relato;
+editar relato e preservar variantes; testar nulls legados e seleção de sessões;
+validar dois hashes de esquema do mesmo id/versão, grid com metadados extras,
+GIF, arquivos ausentes/hashes incorretos e links de índices divergentes.
+Somente então atualizar o status de integração no LEIA-ME e interface.
+
+Esta atualização não autoriza editar APP/Empacotador/Editor. Não foi enviada
+mensagem a outro chat; as pendências ficam neste arquivo compartilhado.

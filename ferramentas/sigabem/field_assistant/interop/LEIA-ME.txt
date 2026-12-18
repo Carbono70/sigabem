@@ -1,0 +1,34 @@
+ENSAIO DE INTEROPERABILIDADE DO CÓDIGO REAL DO ASSISTENTE
+
+src/lib/ contém cópia do núcleo TypeScript obtido do projeto Lovable, sem
+reimplementação do parser, armazenamento ou exportador. IndexedDB e Worker são
+simulados em Node; a geração ZIP e validação usam o código da aplicação.
+Snapshot final:033b590f21c5cc98f5fba7a752ce7eb0cec27809. Ver ../ENTREGA.txt.
+
+Dependências do ensaio:
+  pnpm install --ignore-scripts
+  node --import tsx cross-roundtrip.ts
+  node --import tsx transport-check.ts
+
+Na raiz do workspace, receber os retornos com o módulo Python real:
+  & './video_tatil/.venv/Scripts/python.exe' field_assistant/receive_assistant_results.py
+
+O ensaio usa fixtures-local-v2/ e grava results-from-assistant/.
+Cada execução do teste produz NOVOS IDs; no próprio teste o reenvio da mesma
+execução usa bytes/IDs iguais. Nenhuma operação usa bancos reais do coordenador.
+make_test_video.py gera o vídeo sintético de dois segundos, sem imagem de campo.
+
+O ensaio de transporte usa download simulado com bytes reais do pacote e verifica
+assinatura/origem/tamanho/hash, conta não confirmada e repositório desativado.
+Também gera em memória um ZIP de 104.858.203 bytes (payload sintético100MiB),
+confere preservação do hash e não o envia a nenhum destino.
+Isso NÃO testa compartilhamento no iPhone/Android nem infraestrutura remota.
+
+As migrações em migrations/ são entrega para revisão/instalação futura.
+Não foram executadas. Configuração de repositório permanece desativada.
+Em cada projeto a conta publicadora deve ter exatamente UMA equipe ativa:
+o protocolo atual não recebe team_id; múltiplas equipes publicadoras são negadas.
+
+A interface completa e o build PWA permanecem no projeto Lovable:
+https://lovable.dev/projects/1f9621f7-48b5-4959-b71d-931129c38687
+Esta pasta é núcleo/testes de intercâmbio, não substitui o projeto completo.

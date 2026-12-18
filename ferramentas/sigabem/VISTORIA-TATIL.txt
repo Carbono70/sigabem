@@ -1,0 +1,93 @@
+VISTORIA TÁTIL — módulo local de missões
+Atualizado: 07/11/2026 — missões individuais, retornos de campo e leitura da pasta padrão.
+
+ABRIR
+Execute Iniciar-vistoria-tatil.cmd ou acesse http://127.0.0.1:8766/ com o serviço ativo.
+Se a aba mostrar a tela antiga, atualize a página. Análise avulsa de vídeos: /analysis.
+
+PREPARAR
+1. Abra o Mapa de Acessibilidade e clique em Carregar do Mapa local.
+   Alternativamente, importe um GeoJSON exportado pelo Mapa.
+2. Selecione os segmentos por número ou use Selecionar todos com piso tátil.
+   Esse botão inclui também segmentos fora da busca e dos primeiros 200 exibidos.
+   Só é possível selecionar segmentos com piso tátil confirmado no Mapa.
+   Segmentos sem piso tátil ficam ocultos tanto no mapa seletor quanto na lista.
+   Amplie com +/− ou com a roda do mouse; o zoom acompanha a posição do cursor.
+   Em Mover / clicar, arraste para navegar ou clique num segmento para selecioná-lo.
+   Em Selecionar área, arraste um retângulo: todos os segmentos que tocarem a área são
+   adicionados à seleção, mesmo se suas duas pontas estiverem fora do retângulo.
+   Retirar área faz a operação inversa, preservando os demais segmentos selecionados.
+   Ver todos e Ver seleção reenquadram o mapa. A seleção não modifica o zoom atual.
+   Com o mapa em foco, setas movem, +/− ampliam/reduzem, Home mostra todos e Esc cancela a área.
+3. Preencha título, agente, verificações, dimensão conhecida e marcos A/B.
+   Grupo de missões é um rótulo opcional, por exemplo Bloco A / novembro.
+   No quadro de evidências marque fotos, vídeo, umidade e sensores desejados.
+   Altitude e passos também são opcionais; nenhuma ausência de sensor bloqueia a coleta.
+   O e-mail para retorno começa em contact@example.invalid e pode ser alterado.
+4. Salve: será criada UMA missão para CADA segmento, em uma única operação.
+   Em Missões emitidas selecione rascunhos, dê nome ao pacote e clique Emitir e baixar pacote.
+   Um pacote reúne missões do mesmo agente e da mesma base/revisão do Mapa.
+   Cada missão inclui mapa geral e detalhe do segmento, com A/B e sentido da caminhada.
+   A emissão congela a missão; use Duplicar para criar outra versão ou repetir a coleta.
+
+RECEBER E REVISAR
+Pasta padrão: medidas-campo, na raiz deste projeto. O quadro Arquivos de campo aparece
+tanto na análise de vídeos quanto em Receber e revisar. A lista é carregada ao abrir;
+use Atualizar pasta após acrescentar arquivos. Confira selecionados, receba os válidos
+e use Abrir coleta e analisar vídeo. ZIPs de outras pastas continuam aceitos.
+Possíveis cópias ficam desmarcadas inicialmente; a importação confere a identidade e
+não duplica execuções. Os originais não são movidos nem alterados.
+WebM gravado no Assistente pode não ter duração no cabeçalho. A ferramenta lê os
+timestamps dos pacotes sem transcodificar o original antes de extrair os quadros.
+Uma correção pode ser recebida antes da execução anterior: a referência é preservada,
+o histórico incompleto é avisado ao coordenador e reconciliado quando a anterior chegar.
+
+1. Em Receber e revisar, escolha um ou vários ZIPs retornados, confira as prévias e receba
+   os arquivos válidos. Uma falha em um ZIP não desfaz os demais recebimentos.
+   Cada ZIP novo contém uma execução de um segmento. O agente pode devolver só parte das
+   missões de um pacote. Reenvio idêntico não duplica a execução.
+2. Abra uma execução. Confira fotos, vídeo, respostas, medidas e ocorrências.
+   Informações de campo incluem cor, limpeza, juntas, continuidade e origem da dimensão,
+   quando fornecidas. Dimensões divergentes são apresentadas sem substituir o valor da missão.
+   Em uma ocorrência, Ver no vídeo posiciona o clipe no instante indicado; use Reproduzir
+   para conferir. Fotos relacionadas podem ser abertas pelos links da ocorrência.
+3. Se desejar, confirme a dimensão da placa e processe o vídeo localmente.
+   Em Conferir trechos, revise a contagem; depois use Atualizar revisão salva e Usar no parecer.
+   Vídeos sobrepostos não são somados automaticamente.
+4. Confira contagens, conclusões e atributos propostos para o Mapa. Identifique o coordenador,
+   justifique e escolha Aprovar, Rejeitar ou Solicitar nova coleta.
+5. Após aprovar, use Conferir integração e, somente após verificar a prévia, Integre ao Mapa.
+   O Mapa precisa estar aberto. Uma mudança no segmento desde a emissão impede a aplicação.
+   A operação fica no histórico do Mapa, com backup e evidências preservadas.
+
+STATUS DESTA ENTREGA
+O módulo local prepara, exporta, recebe, processa vídeos, registra pareceres e integra pela API do Mapa.
+A adaptação do Assistente de Campo ao novo contrato v2 será feita no chat dele, conforme combinado.
+Não enviar estes ZIPs ao importador antigo de fotos/validação esperando compatibilidade automática.
+As seis verificações iniciais têm escopos limitados; a ferramenta não certifica toda a instalação pela ABNT.
+
+DOCUMENTAÇÃO PARA O CHAT DO ASSISTENTE DE CAMPO
+video_tatil/CONTRATO-MISSOES-v2.txt — referência do perfil anterior.
+video_tatil/CONTRATO-TATIL-MODULO-2.txt — contrato atual implementado, por segmento.
+video_tatil/REPOSITORIO-MISSOES-v1.txt — protocolo de distribuição privada de missões.
+output/contrato-missoes-v2-modulo2/ — pacote com duas missões, retorno de uma e parecer sintéticos.
+output/proposta-missoes-20261105/PROMPT-ASSISTENTE-DE-CAMPO.txt — prompt atualizado para o outro chat.
+Os exemplos pertencem a um projeto sintético e não devem ser inseridos no acervo de produção.
+
+REPOSITÓRIO E ARQUIVOS LOCAIS
+Carregar pacote local funciona offline, sem login: confira a prévia e importe as missões.
+O cliente de repositório já permite autenticar, consultar, baixar e publicar pacotes pelo protocolo
+documentado. A infraestrutura de missões precisa ser implantada no chat do Assistente de Campo.
+Até lá, deixe a configuração vazia e use arquivos ZIP. O catálogo de navegação SigaBem é separado.
+Depois da implantação, informe URL Cloud/chave publicável, entre com uma conta autorizada e use
+Enviar ao repositório no pacote emitido. Senha/token não são gravados; reentrar após expiração.
+Limite do repositório de missões: 50 MiB. Limite do retorno por segmento: 200 MiB.
+WhatsApp/e-mail serão acionados pelo Assistente de Campo; o módulo local prepara o contato e
+recebe os arquivos que o coordenador baixar. Nenhuma mensagem é enviada automaticamente daqui.
+
+DADOS E OPERAÇÃO
+Sem serviços de IA ou tokens durante o uso; processamento local, um vídeo por vez.
+Análises e catálogo existentes foram preservados. Os atalhos anteriores continuam utilizáveis.
+Missões e evidências ficam em data/video-tatil/missions. Preserve a pasta completa em seus backups.
+No Mapa aparecem os atributos aprovados existentes; a leitura detalhada da vistoria fica neste módulo.
+Se o navegador não reproduzir um codec, baixe o vídeo original; o processamento local usa outro decodificador.

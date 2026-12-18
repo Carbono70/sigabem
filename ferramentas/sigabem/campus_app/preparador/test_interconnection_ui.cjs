@@ -1,0 +1,20 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(__dirname+'/dist/app.js','utf8');
+const code=source.slice(source.indexOf('let connectionReport=null;'),source.indexOf('function bind(){'));
+assert.ok(source.includes("on('test-interconnection','click',startInterconnection)"));
+assert.ok(source.includes('${interconnectionView()}'));
+const report={project_revision:4,source_revision:2371,destination_count:2,pair_count:2,connected:1,unavailable:1,all_pairs_have_route:false,pairs:[{origin_name:'A<script>',destination_name:'B',status:'disconnected',reason:'Sem ligação.'}],issues:[],limitations:['Não certifica acessibilidade.']};
+const ctx={p:{id:'p',revision:4},busy:false,rendered:0,messages:[],esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),lockControls:()=>{},message:s=>ctx.messages.push(s),render:()=>ctx.rendered++,command:async action=>{assert.equal(action,'interconnection');return {id:'j'};},api:async()=>({state:'done',project_revision:4,report}),setTimeout:()=>{throw Error('Não deveria precisar de polling adicional neste ensaio.');}};
+vm.createContext(ctx);vm.runInContext(code,ctx);
+(async()=>{
+ await vm.runInContext('startInterconnection()',ctx);
+ assert.equal(ctx.busy,false);assert.equal(ctx.rendered,1);
+ const html=vm.runInContext('interconnectionView()',ctx);
+ assert.ok(html.includes('A&lt;script&gt;'));assert.ok(!html.includes('A<script>'));
+ assert.ok(html.includes('2 pares direcionados'));assert.ok(html.includes('1 pendentes'));
+ ctx.p.revision=5;
+ assert.ok(!vm.runInContext('interconnectionView()',ctx).includes('2 pares direcionados'));
+ await vm.runInContext('startInterconnection()',ctx);
+ assert.equal(ctx.rendered,1);assert.ok(ctx.messages.at(-1).includes('projeto mudou'));
+ console.log('Interface de interconexão: acionamento, pares pendentes, escape e invalidação por revisão OK.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

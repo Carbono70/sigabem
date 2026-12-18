@@ -1,0 +1,59 @@
+ASSISTENTE DE CAMPO — MELHORIAS APÓS TESTE DO USUÁRIO
+Adendo — regressão de círculos no Localizar corrigida:
+Commit e9c2f0bffd3daa4b60adb09dcc62d482e19ec084. Pontos importados agora
+fornecem somente texto quando solicitado, sem símbolos; A/B, seta e GPS
+continuam em camadas próprias. Dados originais do pacote não são alterados.
+Lovable reportou 139 testes, build OK e ensaio visual com 120 pontos.
+Correção somente na prévia, sem nova publicação.
+
+07/11/2026 — America/Sao_Paulo
+
+Projeto: https://lovable.dev/projects/1f9621f7-48b5-4959-b71d-931129c38687
+Prévia: https://id-preview--1f9621f7-48b5-4959-b71d-931129c38687.lovable.app
+O usuário publicou a versão anterior. Esta rodada altera somente a prévia;
+não foi feita nova publicação nem instalação de backend/SQL.
+Commit final conferido: 92691cc0f0638280e99b5ed16c5fbf1578f1f788.
+
+MUDANÇAS
+- Textos do mapa funcionam no enquadramento inicial, com nomes do pacote e
+  aviso se não houver nomes. Centralizar explícito; edificações preenchidas.
+- Início/fim com as perguntas e opções solicitadas, ícones de blocos/caminho,
+  ativar câmera/fotografar, um check após salvar e dois após aceitar a foto.
+- Tirar outra foto preserva original. Para novas coletas, avanço exige foto
+  do caminho aceita e, quando presentes, foto dos blocos aceita. As abas
+  também verificam os requisitos. Rascunho pode ser salvo incompleto.
+- Prévia da câmera separada do comando de gravar. Parar permanece na etapa
+  para conferir/aceitar o vídeo. Gravar novamente mantém os clipes anteriores.
+- Ocorrência no topo, com tentativa de foto simultânea quando suportada.
+  Falha/ausência de suporte mantém a marca temporal e informa que não houve
+  foto. Espera limitada, sem impedir parar o vídeo. Anexo posterior disponível.
+- Calibração retirada do fluxo principal. Estados e escolhas são locais,
+  sem novos campos no contrato de retorno. Coletas legadas/finalizadas não
+  recebem novos bloqueios nem são reescritas.
+
+VERIFICAÇÃO LOCAL
+136 testes passaram em 15 arquivos na primeira revisão.
+Após os dois ajustes finais, os 25 testes afetados passaram novamente.
+Build Windows/pnpm final concluído com código 0; service worker com 45 entradas
+de precache (1269,18 KiB). Log: app-20261106/build-ux-20261107.log.
+Isso confirma empacotamento; não substitui reabertura offline em PWA instalada.
+Foto de ocorrência usa endpoint null, sem fingir posição em A/B; instante e
+clipe continuam vinculados. Rodapé diz Continuar, sem antecipar aceitação.
+Interoperação real com dados sintéticos: 20 missões importadas, 5 devoluções,
+15 pendentes preservadas, 5 recebidas pelo Python e 5 reimportações deduplicadas.
+Fixture do PISO TÁTIL: 2 missões/1 retorno aceitos pelo leitor TS.
+Rejeição de vínculos inválidos de foto passou no receptor Python.
+Fontes atualizados em app-20261106; núcleo sincronizado em interop.
+Resultados sintéticos em results-20261106, gerados novamente neste ensaio.
+
+VERIFICAÇÃO REMOTA / LIMITES
+Lovable relatou ensaio Chromium com mídia sintética cobrindo mapa on/off,
+checks/retake/gates, prévia sem gravação, aceitar/refazer vídeo, sucesso e
+falhas de foto simultânea, concorrência foto/parada, ZIP idempotente e frozen.
+Relatório detalhado: app-20261106/docs/ENTREGA-UX-20261107.txt.
+Não executar tests/browser/tactile-ux.py em acervo de produção.
+As capturas remotas estão no projeto Lovable; a cópia local textual não
+inclui os PNGs. A ferramenta de leitura não preserva bytes binários de PNG.
+Testes simulados não comprovam suporte físico universal à foto durante vídeo.
+Repetir em iPhone/Safari/PWA e Android, incluindo permissões, interrupções,
+armazenamento e reabertura offline. Roteiro: ENSAIO-UX-20261107.txt.

@@ -1,0 +1,18 @@
+Somente prévia — foto selecionada visível antes de aceitar em módulo3.
+
+CameraStep recebe URL verificada/recuperada já produzida por Execution3Panel,
+mostra imagem Foto guardada com início/final e endpoint legível, separada do
+vídeo Enquadramento. Aceitar só habilita após carregamento da imagem quando
+esse modo de conferência está ativo; indisponibilidade informa aguardar
+verificação/diagnóstico. Aceita/refazer/check duplo e abertura automática
+permanecem; chamadas legadas sem esse modo continuam inalteradas.
+
+Ensaio: tests/browser/tactile-contract3.py, Chromium móvel 390x844,
+fluxo real full-sequence, foto PNG sintética anexada nos dois extremos dos
+três segmentos. naturalWidth > 0 e bytes da URL idênticos ao original antes
+de clicar Aceitar. Segmento B-A mostra início B/final A. Imagem permanece
+após aceitar. Fluxo segue até ZIP e consulta, sem erros de navegador.
+Screenshots em docs/testes/revisao3-20261107/photo-B-A-start.png e
+photo-B-A-end.png. 39 arquivos/271 testes passaram; build automático OK.
+
+Sem contrato, backend, SQL, publicação ou mídia real. Safari físico pendente.

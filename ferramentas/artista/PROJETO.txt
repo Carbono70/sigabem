@@ -1,0 +1,255 @@
+PROPOSTA — ATELIÊ DO MAPA DO GRAGOATÁ
+29 de outubro de 2026 | Versão 0.1 para apreciação
+
+OBJETIVO
+
+Criar um aplicativo independente de desenho cartográfico em camadas, alimentado
+pelas imagens do campus, para produzir uma ilustração arquitetônica profissional
+que possa ser usada como fundo no Mapa de acessibilidade.
+
+O produto principal é um desenho editável e georreferenciado. A imagem exportada
+é uma apresentação desse desenho. Cada prédio, superfície e elemento vegetal
+deve continuar disponível para correção, mudança de cor e composição.
+
+Esta entrega é o projeto da ferramenta, precedido de inspeção dos arquivos e
+das imagens existentes. O aplicativo e o desenho inicial ainda não foram
+construídos. O processamento produtivo das imagens será a primeira etapa de
+execução, antes da implementação do editor completo.
+
+BASE EXISTENTE CONFERIDA
+
+- Aplicativo local: Python, SQLite, OpenLayers e proj4.
+- Ortofoto municipal de 2019: PNG original e imagens locais da grade municipal
+  nos níveis 18 a 21. O projeto possui 2.490 arquivos dessa grade.
+- Fotomosaico: arquivo RGBA WebP de 3.728 x 2.608 pixels, já associado a limites
+  geográficos. O nome contém 2026, mas seus metadados informam que a data de
+  aquisição é desconhecida: 2026 aparece como ano de copyright nas capturas.
+- O mosaico possui transparência fora da cobertura; esses pixels devem ser
+  excluídos da análise, inclusive quando contêm valores RGB residuais.
+- Há 30 polígonos na camada de contornos de edificações, aproveitáveis como
+  ponto de partida sujeito a revisão visual.
+- Há eixos de ruas propostos por IA. Eles ajudam a localizar a circulação,
+  mas não definem os limites e as larguras das superfícies a desenhar.
+- A pista de atletismo é identificável nas duas imagens. Seu acabamento
+  difere entre as fontes; a seleção de detalhes exige comparação localizada.
+- Já existem camadas hierárquicas, opacidade, edição geométrica, histórico,
+  lixeira, backups e exportação de dados no aplicativo atual.
+
+RECOMENDAÇÃO DE MÉTODO
+
+Adotar uma planta ilustrada vista de cima, mantendo as posições geográficas.
+Representar volumes por desenho de cobertura e sombras discretas, com o
+mesmo sentido de luz. Isso permite que as rotas do Mapa de acessibilidade
+continuem encaixadas nos caminhos e entradas.
+
+Separar três coisas: referências fotográficas, geometria e aparência. Uma
+troca de paleta, textura ou sombra não pode deslocar o contorno de um prédio.
+Uma nova interpretação por IA não pode substituir silenciosamente uma edição
+manual. A proposta de alteração deve ser comparável e aceita por objeto/lote.
+
+Usar processamento assistido e revisão visual para criar o desenho inicial.
+Não pressupor segmentação automática perfeita nem medidas de precisão superior
+às referências disponíveis. Contornos sob árvores, sombras ou veículos serão
+marcados como estimados quando não houver evidência suficiente.
+
+PRIMEIRA ETAPA: PROCESSAR AS IMAGENS E PROPOR O DESENHO
+
+1. Preparar as referências
+   Preservar os originais. Conferir recorte, transparência, alinhamento e
+   resolução útil. Comparar pontos estáveis no solo entre as fontes; telhados
+   podem apresentar deslocamentos de perspectiva. Usar a ortofoto como
+   referência geométrica inicial e consultar o mosaico por região, registrando
+   divergências e a fonte escolhida.
+
+2. Retirar os carros da representação
+   Identificar veículos e suas sombras em cópias de trabalho. Produzir uma
+   referência limpa, preenchendo localmente o pavimento ou vegetação aparente
+   ao redor, sem tomar esse preenchimento como evidência geométrica.
+   No desenho vetorial, representar as superfícies contínuas de circulação e
+   estacionamento, sem veículos. Onde o carro oculta uma borda, registrar a
+   inferência e permitir revisão. As fotos originais continuam consultáveis.
+
+3. Delimitar as superfícies
+   Revisar os 30 contornos existentes, completar o que faltar e criar áreas
+   fechadas para ruas, caminhos, estacionamento e grama. Usar as bordas
+   observáveis, com larguras variáveis. Eixos existentes servem como apoio.
+   Copas serão objetos individuais quando distinguíveis; copas fundidas podem
+   começar como massas vegetais editáveis, com posterior divisão.
+
+4. Desenhar a pista de atletismo
+   Criar um objeto composto na camada Prédios, com subtipo Pista de atletismo:
+   contorno externo, contorno interno e superfície anular. Tratar seus limites
+   com o mesmo controle de edição de uma edificação. O gramado interno fica
+   em Vegetação > Grama e mantém vínculo com a pista. Raias são detalhes
+   gráficos opcionais. A pista não recebe sombra de prédio por padrão.
+
+5. Regularizar e estilizar
+   Ajustar encontros, curvas e quinas; eliminar pequenos fragmentos sem valor
+   visual. Preservar contornos originais para comparação. Aplicar paleta,
+   espessuras, coberturas e vegetação consistentes. A simplificação não deve
+   apagar passagens estreitas ou unir áreas separadas.
+
+6. Entregar para revisão
+   Produzir uma amostra da região da pista, estacionamento e blocos vizinhos,
+   que reúne todas as categorias solicitadas. Entregar comparação com a foto,
+   desenho vetorial por camadas, prévia artística e marcação das incertezas.
+   Após a avaliação desse resultado, ampliar a interpretação ao campus inteiro.
+   Essa amostra verifica a qualidade do método antes do investimento no editor.
+
+CAMADAS DO APLICATIVO
+
+Fundo
+  - Ortofoto original: visibilidade e opacidade independentes, 0 a 100%.
+  - Fotomosaico original: visibilidade e opacidade independentes, 0 a 100%.
+  - Referência limpa: derivada das imagens, sem carros, com opacidade própria.
+  - Base artística: cor de fundo, terreno e representação simplificada da água
+    dentro do enquadramento escolhido; recorte pelo limite do campus opcional.
+
+Ruas
+  - Áreas de circulação veicular, com contorno, preenchimento e bordas.
+
+Caminhos
+  - Áreas de circulação de pedestres, passeios, acessos e pequenas praças.
+
+Estacionamento
+  - Áreas de estacionamento sem carros. Vagas podem ser detalhes separados
+    dentro da mesma camada, editáveis e ocultáveis.
+
+Prédios
+  - Contornos, detalhes de cobertura e sombras vinculados a cada objeto.
+  - Pista de atletismo como objeto composto, conforme descrito acima.
+
+Vegetação
+  - Árvores: copas individuais ou conjuntos, com tamanho e aparência editáveis.
+  - Grama: polígonos de gramados e canteiros, incluindo o interior da pista.
+
+A árvore organiza o conteúdo, mas a ordem visual precisa respeitar a cena:
+base, grama, superfícies pavimentadas, prédios e copas. O grupo Vegetação pode
+ter grama abaixo dos prédios e árvores acima deles. Cada camada terá ordem,
+visibilidade, bloqueio, opacidade e estilo padrão; objetos poderão sobrescrever
+esse estilo individualmente. As referências fotográficas ficam fora da
+exportação artística por padrão, com escolha explícita para incluí-las.
+
+FERRAMENTAS DE EDIÇÃO
+
+- Criar polígonos, retângulos orientados, círculos, elipses, linhas e curvas.
+- Selecionar um ou vários objetos; mover, duplicar, girar, redimensionar,
+  remover e trocar de camada.
+- Adicionar, mover e excluir vértices; editar curvas e manter cantos retos.
+- Encaixar pontos e bordas; traçar um limite usando o contorno de outro objeto.
+- Dividir e unir áreas; recortar, criar vazios e remover sobreposições indevidas.
+- Detectar geometrias inválidas e mostrar prévia antes de operações coletivas.
+- Ajustar preenchimento, contorno, espessura, transparência, textura e sombra.
+- Aplicar cores e estilos a toda a camada ou somente à seleção.
+- Inserir árvores por clique; editar diâmetro de copa, forma e variação visual.
+- Ajustar largura de caminhos desenhados por eixo e converter para área editável.
+- Desfazer/refazer, restaurar da lixeira e comparar versões salvas.
+- Aprovar, corrigir ou rejeitar sugestões iniciais e novas propostas de IA.
+
+INTERFACE PROPOSTA
+
+À esquerda: árvore de camadas, olhos, bloqueios, opacidade e seleção do destino
+do desenho. No centro: mapa com zoom, deslocamento, escala e ferramentas de
+desenho. À direita: propriedades do objeto ou do conjunto selecionado.
+
+Modos de trabalho: Foto, Foto + desenho, Ilustração e Comparar. Uma divisória
+deslizante permite confrontar a fotografia e o resultado no mesmo enquadramento.
+O comando Prévia como fundo mostra o desenho com uma cópia de referência das
+rotas de acessibilidade, para avaliar contraste e alinhamento. Essas rotas são
+apenas referência de composição e não fazem parte do produto artístico exportado.
+
+DIREÇÃO ARTÍSTICA
+
+Proposta inicial: planta arquitetônica editorial, com fundo claro, pavimentos
+em tons minerais, prédios em marfim/cinza quente, vegetação em verdes pouco
+saturados, água em azul acinzentado e pista em terracota suave.
+
+Contornos finos e consistentes, quinas limpas, curvas contínuas, sombras leves
+e vegetação com variação controlada. Coberturas devem trazer apenas os detalhes
+necessários para reconhecer os blocos. Evitar ruído fotográfico, excesso de
+textura e contraste que prejudique a leitura das rotas sobrepostas.
+
+Oferecer primeiro um acabamento completo, com controles de paleta e intensidade
+das sombras. Variações posteriores podem reutilizar a mesma geometria. O estilo
+não deve depender de uma geração aleatória diferente a cada exportação.
+
+ARQUITETURA TÉCNICA PROPOSTA
+
+Aplicativo local independente, aberto no navegador, com pasta, identificador,
+porta e banco próprios. Reaproveitar componentes comprovados do editor atual:
+referência espacial, manipulação de imagens, edição, persistência e histórico.
+
+- OpenLayers e proj4 para navegação, imagens georreferenciadas e edição.
+- Python e SQLite para arquivos, transações, histórico e processamento em lotes.
+- Módulo de interpretação de imagens separado do editor: produz propostas
+  vetoriais, máscaras, evidências e status de revisão.
+- Renderizador artístico compartilhado por prévia e exportação. Representar
+  curvas, símbolos e sombras no modelo do projeto; SVG permite saída vetorial.
+- Geometrias geográficas compatíveis com o projeto existente; cálculos métricos
+  em SIRGAS 2000 / UTM 23S. Curvas paramétricas conservam seus controles e podem
+  ser densificadas na exportação GeoJSON.
+- Objetos com identificador estável, camada, geometria, aparência, fonte,
+  status de revisão e vínculos. Status sugeridos: proposto, revisado e estimado.
+- Mídias originais imutáveis; máscaras e imagens limpas como derivados.
+- Salvamento automático confirmado pelo banco, histórico, lixeira, checkpoints
+  e pacote portátil com imagens e checksums.
+
+O núcleo de edição, salvamento e exportação deve funcionar offline. Eventuais
+serviços de IA para preparar imagens serão uma etapa explícita, separada do uso
+diário do editor. O modelo de segmentação e o método de limpeza só serão fixados
+após a avaliação da amostra, sem prometer desempenho ainda não medido.
+
+SAÍDAS E INTEGRAÇÃO
+
+1. Projeto editável completo: camadas, objetos, estilos, referências e histórico.
+2. SVG vetorial por grupos/camadas para acabamento e intercâmbio gráfico.
+3. PNG ou WebP em resolução escolhida, com ou sem transparência.
+4. GeoJSON das geometrias, com metadados de camadas e aparência no pacote.
+5. Pacote de fundo para o Mapa de acessibilidade: imagem, projeção, limites,
+   dimensões, recorte, identificação e versão. A imagem deve ser renderizada
+   na projeção declarada; anexar limites WGS84 a uma imagem UTM não basta.
+6. GeoTIFF e PDF para intercâmbio e impressão podem integrar a etapa de
+   acabamento, após a saída principal estar validada.
+
+ORIENTAÇÃO POSTERIOR DO USUÁRIO: nenhuma alteração no Cartógrafo ou no Mapa
+de acessibilidade. A integração limita-se à geração de arquivos independentes.
+Nenhum importador será criado nos aplicativos de origem e nenhuma importação
+será executada por este aplicativo.
+
+ETAPAS E CRITÉRIOS DE ACEITAÇÃO
+
+A. Amostra de processamento e linguagem visual, antes do editor completo.
+   Aceite: todas as categorias representadas; carros ausentes; pista com anel
+   editável; correspondência visual com as referências e incertezas marcadas.
+
+B. Desenho inicial de todo o campus.
+   Aceite: camadas propostas preenchidas, áreas não interpretadas identificadas,
+   fontes registradas e geometrias sem defeitos que impeçam edição/exportação.
+
+C. Editor funcional carregando esse desenho.
+   Aceite: criar, apagar, editar e colorir objetos de todas as camadas; controlar
+   opacidade dos dois fundos; salvar, fechar, reabrir e recuperar o trabalho.
+
+D. Acabamento artístico, exportação e integração.
+   Aceite: consistência entre prévia e arquivo; edição vetorial preservada;
+   fundo reimportado alinhado aos pontos de referência e às rotas; legibilidade
+   em visão geral, ampliação e tamanho de impressão escolhido.
+
+A tolerância de alinhamento será definida a partir da resolução útil e dos
+desvios medidos nas imagens. A inspeção inicial não estabelece precisão de
+levantamento nem permite garantir contornos encobertos.
+
+FONTES CONSULTADAS
+
+Projeto local: ARQUITETURA.txt, LEIA-ME.txt, web/geometry.js,
+web/raster-reference.js, camadas e metadados de data/project.sqlite3 (leitura),
+audit/cartografo-reference-manifest.json e referências fotográficas locais.
+
+OpenLayers — desenho, edição, traçado e encaixe:
+https://openlayers.org/en/latest/examples/draw-modify-trace-snap.html
+
+GDAL — transformação entre pixels e coordenadas:
+https://gdal.org/en/stable/tutorials/geotransforms_tut.html
+
+GDAL — GeoTIFF:
+https://gdal.org/en/stable/drivers/raster/gtiff.html

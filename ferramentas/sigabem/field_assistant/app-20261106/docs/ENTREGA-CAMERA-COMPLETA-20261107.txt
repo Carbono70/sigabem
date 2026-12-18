@@ -1,0 +1,63 @@
+ENTREGA — 07/11/2026 — SOMENTE PRÉVIA
+
+1. CÂMERA
+Início/Fim abrem automaticamente apenas em rascunho ao entrar na etapa.
+Fechar câmera/Reabrir câmera têm nome acessível, CameraOff/Camera e aria-pressed.
+Fechar encerra tracks e cancela a revisão do pedido de permissão. Autosave,
+sensores e rerender não reabrem. Nova entrada ou gesto explícito reabre.
+Pedidos getUserMedia são serializados; stream tardio é encerrado sem anexar.
+Erro de permissão/playback oferece retentativa explícita sem loop. Consulta não
+pede câmera. Toggle/cleanup de prévia não para recorder ativo; gravar é explícito.
+
+2. DESENHOS
+Alerta/Direcional medidos em 56x56 CSS px no Chromium 390x844, botões >=96px.
+Dimensionamento efetivo vence a regra SVG do Button, inclusive sem depender
+da variante. ViewBox ampliado evita cortar a placa. Labels/checks preservados.
+Amostras de cor não foram alteradas.
+
+3. COBERTURA
+Execuções criadas a partir desta alteração recebem complete_flow local-only v1,
+com etapas concluídas explicitamente pelos botões de avanço. O marcador não
+entra em results.json. Apenas abrir Revisar não conclui etapas.
+Enquanto rascunho, coverage permanece unknown. Finalizar valida no armazenamento
+as evidências atuais aceitas/selecionadas, contexto confirmado, etapas 0..4 e
+dimensão válida. Apenas o commit bem-sucedido atribui full e congela.
+Falha de save/validação/commit não finaliza a versão parcial/inacabada.
+Pergunta e escolhas de cobertura removidas. Registros sem marcador mantêm
+literalmente a cobertura anterior; consulta mostra o histórico sem perguntar.
+Frozen/prepared partial/unknown e ZIP já preparado não são convertidos.
+Enums/schema de intercâmbio, UUIDs, hashes e bytes originais permanecem intactos.
+
+ARQUIVOS
+src/components/tactile/CameraStep.tsx, TactileIcons.tsx, ExecutionPanel.tsx
+src/lib/tactile/capture.ts, flow.ts, evidence-gates.ts, db.ts, AGENTS.md
+AGENTS.md, roadmap.md
+src/test/tactile-camera-lifecycle.test.ts, tactile-complete-flow.test.ts,
+tactile-flow-review.test.tsx
+Testes antigos tactile.test.ts/tactile-review.test.ts/tactile-integrity.test.ts
+identificam seus cenários sintéticos pré-existentes como históricos sem marcador.
+tests/browser/tactile-camera-complete.py
+docs/evidencias-camera-completa-20261107/*.png
+
+EVIDÊNCIAS
+Suíte completa final: 202 testes passaram em 27 arquivos, incluindo save rollback.
+Compilação automática: build OK (sem build manual).
+Chromium móvel 390x844 com câmera/PNG sintéticos: abertura início/fim, toggle,
+tracks ended, autosave sem reabrir, desenhos 56px, gravação explícita,
+STOP -> persistência -> player -> aceite -> seleção -> continuar,
+falha de save/STOP e retry, clipe original preservado, retomada após reload,
+ZIP com coverage full e 4 mídias, rascunho antes de finalizar unknown,
+complete_flow.completed [0,1,2,3,4], marcador ausente no results.json.
+Frozen percorreu seis etapas com zero escritas/solicitações de câmera.
+Zero pageerrors. Capturas início, câmera fechada, fim e revisão inspecionadas.
+Testes unitários: permissão tardia após fechar/dispose, serialização/reabertura,
+erro sem loop/playback, recorder protegido, frozen, histórico partial/unknown,
+mera revisão/forged full rejeitados, evidência/dimensão/falha commit/save.
+
+LIMITES
+Chromium sintético não comprova Safari físico, permissões reais ou câmera nativa.
+Diagnóstico dos hashes divergentes no iPhone continua pendente; nenhum hash
+histórico foi reparado/reescrito, nenhuma comparação de integridade removida.
+Sem publicação, backend/Cloud/SQL/subagentes ou exclusão de dados reais.
+Ensaios físicos, Windows/pnpm, precache remoto e distribuição remota permanecem
+pendentes pelos bloqueios já registrados no roadmap, fora destes três ajustes.

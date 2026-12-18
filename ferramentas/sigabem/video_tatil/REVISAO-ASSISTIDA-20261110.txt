@@ -1,0 +1,78 @@
+VISTORIA TÁTIL — REVISÃO ASSISTIDA (2026-11-10)
+
+COMO USAR
+1. Abra a missão: primeiro são mostrados o croqui proposto e o vídeo.
+2. Escolha “Aceitar proposta” ou “Revisar comigo”. Aceitar não modifica o mapa canônico nem confirma cada medida individualmente.
+3. Na revisão assistida: início/direção; alertas e ocorrências; revisão do trecho e contagem; quadro da junção; ajuste do ângulo. Repita até o fim.
+4. Confirme o instante da junção antes do ângulo. Arraste as linhas da foto ou os braços do desenho; também é possível digitar o ângulo. Zero = reto, positivo = esquerda, negativo = direita.
+5. As linhas da foto estão sujeitas à perspectiva. A confirmação do desenho é registrada como estimativa visual do revisor. A medição com placa quadrada continua disponível em “avançada”.
+6. Use “Marcar ocorrência no instante atual” para acrescentar algo omitido. Pode confirmar/corrigir/rejeitar candidatos. As marcações no mapa associam a ocorrência ao segmento, sem inventar posição métrica.
+7. Durante a reprodução assistida do trecho, o vídeo para nas indicações pendentes. A revisão de um trecho pode ficar explicitamente “não avaliada”.
+8. Fusões e divisões podem ser propostas na junção ou durante o trecho; permanecem no relatório para o coordenador.
+
+DETECÇÃO E APRENDIZADO LOCAL
+- Detector experimental com o modelo CLIP já instalado, sem rede nem APIs de IA. Amostragem de até 180 instantes, três regiões por quadro.
+- Procura tampas/bueiros, danos, falta de placas, água e obstruções. Similaridade não é probabilidade. Há falsos positivos e omissões; ausência de candidato não certifica integridade.
+- Novas contagens iniciam a busca de ocorrências automaticamente. A busca também pode ser repetida pelo botão da interface. Resultados completos da mesma versão são reaproveitados.
+- Revisões são preservadas no histórico original e em data/video-tatil/review-learning, com vídeo, instante, origem e correção. Última correção de cada exemplo prevalece como referência local.
+- Até 48 exemplos de ocorrências confirmadas/rejeitadas em OUTROS vídeos podem orientar a próxima busca por similaridade. O vídeo em análise é excluído das referências para evitar autovalidação.
+- Isto é memória e adaptação por referências, não treinamento automático de uma nova rede. Os exemplos geométricos são armazenados, mas ainda não treinam um detector de junções. Treinamento supervisionado e avaliação em conjunto independente dependem de uma coleção revisada maior.
+
+INTEGRIDADE
+- Revisões com versão desatualizada são recusadas. Alterar/rejeitar o quadro de junção invalida o ângulo correspondente e revisões de trechos afetados.
+- Escala e limites informados influenciam a contagem/extensão; medidas do mapa continuam separadas das observações do vídeo.
+- Ângulos confirmados são preservados durante o ajuste de fechamento. Se não houver graus de liberdade, o fechamento continua pendente, explicitamente.
+- Aceitação da proposta perde validade quando mudam revisões, análise ou busca de ocorrências.
+- Nenhum dado do mapa canônico foi modificado.
+
+VERIFICAÇÃO
+- Testes unitários de fluxo, validação, intervalos, rejeição, origem de medidas e preservação de ângulos.
+- Teste de navegador em serviço temporário: recarga/persistência, ângulo interativo, ocorrência manual, início/trecho, junção antes do ângulo, fusão, sensores e layout.
+- Circuito P: 152 instantes amostrados; candidato a dano próximo de 130,6 s compatível com desgaste observado visualmente. Candidatos a tampa em 40,3 s e 114,6 s parecem falsos positivos. Resultados NÃO foram registrados como confirmação humana.
+
+QUADRO AMPLIADO E BOTÕES
+- Ao abrir uma revisão, o quadro do instante correspondente aparece ampliado. O botão “Ampliar mais” abre a imagem em uma janela maior; as curvas usam uma foto maior junto ao desenho ajustável.
+- “Escolher este instante do vídeo” (antigo “Usar quadro atual”) copia o tempo do vídeo para o formulário e atualiza a imagem. Não salva.
+- “Confirmar e salvar” aceita os valores exibidos. Para corrigir, altere os campos e então confirme.
+- “Rejeitar candidato” registra a indicação como incorreta e preserva vídeo e histórico. Não significa que o restante do trecho foi considerado íntegro.
+- “Só visualizar instante atual” atualiza apenas a imagem, sem alterar o instante do formulário.
+
+CORREÇÃO DO ENCONTRO DOS BRAÇOS
+- Entrada amarela e saída azul agora compartilham um único vértice na foto e no esquema.
+- Na foto, o ponto branco move a junção inteira. As extremidades ajustam os braços individualmente.
+- Propostas de linhas separadas são conectadas preservando suas direções; para retas paralelas ou encontros fora da imagem, os braços são transladados para um vértice visível.
+- A apresentação não sobrescreve revisões anteriores; os ajustes só persistem ao confirmar.
+
+PRÉVIA DO ÂNGULO NO CIRCUITO
+- Arrastar braços/linhas ou digitar um ângulo atualiza imediatamente o croqui à esquerda, sem gravar a revisão.
+- A prévia gira a parte posterior do percurso em torno da junção, preservando comprimentos e conexões. Não força fechamento; confirmar pode produzir novo ajuste da proposta completa.
+- “Descartar prévia” restaura a geometria anterior. Trocar de avaliação também descarta a prévia não confirmada.
+- Segmentos mostram somente seus números. Selecionar um segmento exibe juntos M (comprimento do mapa) e V (estimativa do vídeo, ou “não medido”). São os valores de origem, não comprimentos artificialmente alterados pelo fechamento.
+- Selecionar uma junção exibe seu ângulo, identificado como validado, hipótese do mapa ou prévia não salva.
+- O botão de reenquadrar permite visualizar toda a geometria da prévia se ela sair do enquadramento atual.
+
+NAVEGAÇÃO DO PERCURSO
+- Seletor acima do vídeo: Segmentos e junções / Só segmentos / Só junções.
+- Anterior/próximo respeitam a ordem do percurso e param nos extremos da lista.
+- A seleção move o vídeo para o início do segmento ou instante da junção e destaca o item no croqui. Em revisão assistida abre a avaliação correspondente, inclusive quando já confirmada.
+- Circuitos incluem o fechamento no final do vídeo. Instantes de junção ainda não confirmados são identificados como propostas.
+- Navegar não confirma nem grava avaliações.
+
+ASSOCIAÇÃO DE JUNÇÕES E MARCAÇÃO POR ESPAÇO
+Diagnóstico do circuito P: a sequência antiga distribuía eventos de alerta globalmente pela ordem dos segmentos. Uma marca humana em 56,58 s não consumia o alerta visual de 57 s. Assim, 229 ficou com 0,42 s e 230 recebeu o trecho longo. Não houve reconhecimento visual de “outro segmento” naquele quadro: foi um erro de associação temporal.
+
+Novo método: alinhamento monotônico entre âncoras humanas, candidatos visuais únicos e proporções qualitativas do mapa. Contagens direcionais guiam o progresso quando disponíveis. Candidatos próximos às âncoras não são reutilizados. Lacunas recebem propostas explicitamente interpoladas, não falsas detecções. O mapa ajuda a identificar a sequência; não substitui a medida do vídeo. Marcas humanas nunca são silenciosamente corrigidas por plausibilidade.
+
+Correção recomendada: limites no centro das junções, pois as distâncias incluem as partes atravessadas dos alertas. O primeiro direcional é uma referência auxiliar. Revisão do trecho agora oferece Corrigir início / Corrigir fim / referência do primeiro direcional.
+
+Modo teclado: abra “Marcar junções com a barra de espaço”, inicie a reprodução e marque o centro de cada junção na ordem mostrada. Espaço não pausa o vídeo nesse modo. Repetição de tecla e digitação em formulários não criam marcas. Há pausa, desfazer, rascunho local recuperável e aplicação explícita. Pode aplicar uma sequência parcial; marcas humanas posteriores são preservadas, e conflitos de ordem precisam ser resolvidos. A última marca pode ser o fim/fechamento. Aplicar reabre ângulos e revisões afetadas, com histórico preservado.
+
+Aprendizado: as marcas humanas ancoram e melhoram a associação DESTE vídeo imediatamente. Exemplos são guardados. Agora há atualização automática dos exemplos do detector local entre vídeos (detalhes abaixo). A memória de referências de ocorrências é um mecanismo separado.
+
+58 s foi informado como início do 229, mas o usuário não tem certeza se é o centro da junção ou o primeiro direcional. Guardar apenas como referência a conferir, preservando o limite já registrado até nova confirmação.
+
+APRENDIZADO LOCAL DAS JUNÇÕES
+Confirmações, correções, rejeições e marcações por Espaço atualizam um classificador incremental de descritores de bordas HOG e vizinhos semelhantes. Não é retreinamento de rede neural. Nenhuma API remota, token ou download é necessário. Modelos e versões ficam em data/video-tatil/junction-learning. Rótulos vigentes substituem instantes antigos; correções desfeitas deixam de ser exemplos positivos.
+O vídeo inteiro em análise é excluído das referências. Uma nova detecção requer pelo menos três exemplos positivos e dois negativos de outros vídeos, similaridade >=0,90 e margem >=0,04. São limites experimentais, não probabilidades calibradas. As propostas nunca substituem confirmações humanas. Atualizar resultados mostra os exemplos e avaliação entre vídeos, quando possível. Mais exemplos não garantem maior precisão.
+A busca local de ocorrências passa a incluir candidatos de junção aprendidos para o alinhamento temporal. Atualizações do modelo invalidam caches anteriores. Propor ângulo consulta também exemplos semelhantes, identificando eventual ajuste experimental; não transforma perspectiva em medição métrica.
+Ao selecionar uma junção, o quadro salvo mostra seu ângulo e as linhas associadas. A ampliação mantém a sobreposição. Ao visualizar outro instante, as linhas salvas não são aplicadas ao quadro errado.

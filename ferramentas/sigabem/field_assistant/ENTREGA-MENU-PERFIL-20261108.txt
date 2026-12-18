@@ -1,0 +1,13 @@
+Menu e perfil do coletor — 08/11/2026
+
+Assistente concluído na prévia Lovable, revisão172a995b6e12037493025af9f0d7eb71387db111. Não publicado. 366 testes e compilação aprovados pelo Lovable; UI móvel com e sem missão legada importada passou.
+Minhas missões: tipos com ícones acima (Piso tátil/Caminhada); Importar ZIP/Baixar missões abaixo. Levantamento (legado) aparece somente havendo missões antigas baixadas; tactile1/2 permanecem no tipo tátil.
+Configurações: email obrigatório para novas coletas, nome opcional, perfil local offline. Versão/diagnóstico de versão somente nessa página; versão que criou cada captura preservada nos diagnósticos. Snapshot do perfil não muda ao editar Configurações e não é atribuído retroativamente.
+Selo Edit with Lovable desativado na configuração de publicação. Verificação read-only do site publicado com Chrome headless isolado: DOM carregou título Missões — Gragoatá Campo, sem Edit with/badge. Evidência em profile-proof/published-badge-dom.html. Não houve republicação nem mudança de plano.
+
+Contrato aditivo: video_tatil/CONTRATO-PERFIL-OPERADOR-v1.txt. Email identifica pessoa; operator_id técnico/identidade da missão preservados. EMP distingue destinatário, coletor e contato de devolução; documentos campus_app/preparador/PERFIL-DO-COLETOR.txt.
+Recepção independente real:27ZIPs do app (tátil3:12capturas/24projeções; walking:15), três variantes semperfil/email/email+nome. Originais/missões/operadores/relatórios preservados e reenvio idempotente. Prova output/contrato-perfil-operador-v1/prova-app/receiver-independent.json. ZIPs em field_assistant/profile-proof.
+Levantamento legado: export realapp com1observação e0fotos validado em base temporária, perfilpreservado/op1/missãoinalterada/duplicaçãoeconflito conferidos. Prova legacy-receiver-independent.json na mesma pasta. fieldwork.py valida perfil e web/fieldwork.js o apresenta. Fotoslegadas e tátil1/2 têm testes dirigidos, não prova de novosZIPs doapp; não confundir coberturas.
+Nenhum dado operacional foi importado/reescrito. Publicação da nova UI e teste físico Safari/iPhone/offline instalado continuam pendentes. Relatório do receptor: video_tatil/VERIFICACAO-PERFIL-OPERADOR-20261108.txt.
+
+Ativação local: serviço8766 já carrega perfil. Mapa8765 importa fieldwork estaticamente e requer reinício para nova validação schema1. Não foi interrompido porque não há garantia de ausência de edições/importações nas abas. Após concluir operações e conferir Salvo, fechar abasMapa, executar Parar.cmd e Iniciar.cmd. Receptor antigo já preserva perfil aditivo; reinício ativa nova validação. Nenhum restart forçado.

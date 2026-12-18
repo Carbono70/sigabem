@@ -1,0 +1,65 @@
+INTEGRAÇÃO ASSISTENTE DE CAMPO ↔ VISTORIA TÁTIL — 05/11/2026
+
+ESTADO DESTE REGISTRO
+O contrato foi alinhado ao código local. O núcleo Lovable no commit
+033b590f21c5cc98f5fba7a752ce7eb0cec27809 passou pelo teste cruzado TypeScript
+com recepção Python. Interface e tempos por clipe foram concluídos; ver ENTREGA.txt.
+Não interpretar testes simulados como aceite do aparelho físico.
+
+RESPONSABILIDADES
+PISO TÁTIL mantém video_tatil/, publicação de missões e recepção/revisão local.
+APP ASSISTENTE DE CAMPO mantém o projeto Lovable e field_assistant/.
+Nenhum dos testes aqui altera o Mapa, o SigaBem ou bancos reais do coordenador.
+Comunicação direta entre os chats autorizada pelo usuário em 05/11/2026.
+
+CONTRATO
+Ler CONTRATO-ALINHADO.txt e as fontes locais indicadas nele.
+CONTRATO-TACTILE-v2.txt e fixtures/ preservam o rascunho SUPERADO.
+Os exemplos vigentes são fixtures-local-v2/, gerados pelo emissor real.
+O perfil tátil 2 exige uma missão por segmento e preserva o leitor do perfil 1.
+Não exigir que package_id original da missão seja o pacote de reembalagem.
+Não georreferenciar a imagem guia usando bounds da linha.
+Não habilitar multipartes unilateralmente: coordenar versão e reconstituição.
+
+REPRODUZIR ENSAIO LOCAL
+Na raiz do workspace, PowerShell:
+  & './video_tatil/.venv/Scripts/python.exe' field_assistant/test_local_compatibility.py
+Resultado observado: cinco testes passaram. Inclui importação de vinte missões,
+cinco retornos separados/deduplicados, perfil legado multissegmento, sentido B-A,
+IDs contendo barra, rejeição de hash/versão/duplo segmento com acervo preservado.
+
+Para REGERAR os exemplos, opcionalmente:
+  & './video_tatil/.venv/Scripts/python.exe' field_assistant/make_local_fixtures.py
+Esse comando cria NOVOS IDs sintéticos. Não regenerar no meio de um ensaio
+cruzado que dependa dos IDs existentes. Armazena tudo em diretórios temporários
+e grava somente os arquivos sintéticos de fixtures-local-v2/.
+
+ENSAIO CRUZADO AUTOMATIZADO CONCLUÍDO; REPETIR NO APARELHO PARA ACEITE
+1. Importar o ZIP atual no Assistente, sem conta.
+2. Executar/exportar cinco missões, mantendo quinze pendentes.
+3. Receber cada ZIP em Vistoria Tátil com as respectivas missões emitidas.
+4. Conferir identidades/revisões, fotos/extremos, mídia original e telemetria.
+5. Reenviar bytes idênticos e verificar deduplicação; não aprovar automaticamente.
+6. Para corrigir uma execução congelada, emitir novo ID com supersedes_id.
+7. Não publicar estas fixtures no catálogo nem enviar mensagens de teste reais.
+
+REPOSITÓRIO
+O catálogo de missões é separado do catálogo/bucket de navegação do SigaBem.
+O cliente não substitui a autorização no servidor. Conta confirmada e escopo
+projeto/equipe precisam ser verificados em cada operação protegida.
+Infraestrutura/migrações precisam ser instaladas e verificadas em homologação
+antes de anunciar publicação/download como operacionais. Arquivo local é
+independente dessa instalação. Resultados e sensores não sobem automaticamente.
+
+As assinaturas de RPC e respostas SQL/cliente foram revisadas pelo chat PISO TÁTIL.
+Migrações entregues em interop/migrations/, NÃO aplicadas. Bucket exclusivo
+tactile-missions-private, limite50MiB de missões. Resultados locais mantêm200MiB.
+Allowlist distingue leitor/publicador por projeto/equipe. O publicador deve
+pertencer a exatamente uma equipe ativa por projeto; ambiguidade é rejeitada.
+URL assinada tem validade120s; revogação de acesso impede novas assinaturas,
+mas não invalida retroativamente um URL bearer emitido durante esse intervalo.
+
+ACEITE FÍSICO
+Ver ENSAIO-FISICO.txt. Safari/PWA no iPhone 13 Pro Max e Android ainda precisam
+de teste real, inclusive ZIP próximo de 100 MB e cancelamento da folha nativa.
+Emulação e mocks não comprovam câmera/sensores/compartilhamento no aparelho.

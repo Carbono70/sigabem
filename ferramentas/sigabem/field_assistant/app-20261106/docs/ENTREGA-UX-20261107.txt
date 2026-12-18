@@ -1,0 +1,134 @@
+ENTREGA UX — Assistente de Campo — 07/11/2026
+
+ESCOPO
+Somente prévia. Não publicado, nenhuma infraestrutura/SQL instalada.
+Contratos v1/v2 e exportador/leitor de ZIP não foram modificados.
+As mudanças recentes de conservação, dimensão transitória, frozen e PWA foram preservadas.
+
+LOCALIZAR
+Textos inicialmente desligados; ao ligar não há limiar de resolução que esconda os nomes no enquadramento inicial.
+Nomes vêm somente de atributos textuais do pacote (name/nome/label/building_name/nome_edificacao/title), nunca de IDs ou números.
+Declutter mantido. Pacote sem nomes recebe mensagem explícita.
+Centralizar tem texto, ícone, title e aria-label.
+Polígonos têm preenchimento leve e contorno; caminhos têm traço distinto.
+Cores semânticas CSS são resolvidas em sRGB pelo canvas antes de chegar ao OpenLayers.
+
+INÍCIO / FIM
+Blocos no início/final do segmento; respostas Há blocos de alerta / Não há blocos de alerta.
+Unknown permanece sem resposta; valores legados não são reinterpretados.
+Blocos iniciais/finais antes de Foto do caminho, ícones próprios de piso em perspectiva.
+Ativar câmera, fotografar com círculo vermelho, aceitar, tirar outra foto; controles de 48px.
+Um check: foto persistida do papel/extremo. Dois: foto aceita.
+Retentativa invalida somente a escolha local, não remove/reescreve o original.
+Foto do caminho aceita obrigatória; blocos aceitos obrigatórios se presentes, dispensados se ausentes.
+Anexo de foto original permite seguir sem acesso à câmera e não recebe GPS/data atuais.
+Calibração removida do fluxo principal.
+
+FILMAR
+Ir para filmar não inicia gravação. Tela abre apenas prévia; gravação depende de clique explícito.
+Sem autostart ao revisitar ou após Gravar novamente.
+Parar aguarda chunks/persistência e permanece em Filmar para reprodução e Aceitar vídeo.
+Escolha de clipe aceito é local; todos os clipes anteriores e marcações permanecem.
+Clip novo interrompido impede avanço até recuperar ou excluir da remessa com motivo explícito; nada é apagado.
+Gravar novamente limpa a escolha local de vídeo; pode-se aceitar um dos clipes guardados explicitamente.
+Ocorrência no topo: câmera com ImageCapture disponível, marcador sem essa API.
+Marca ligada a media_id/seconds é salva primeiro. Foto original é tentada sem pausar MediaRecorder.
+Foto independente vira detail_photo e o ID entra em photo_ids da marca original.
+Revisão HEAD11b3ddfc: foto de ocorrência durante filmagem usa endpoint:null; A/B permanecem nas fotos dos extremos. Vínculo media_id/seconds da marca não muda.
+Rodapé Filmar usa Continuar, sem afirmar aceitação antecipada; gate de vídeo aceito mantido.
+Unsupported/rejeição/timeout preservam marca e explicam como anexar em Condições.
+Não há captura por screenshot nem recompressão de substituição.
+Espera de takePhoto limitada a 12s; parar não espera a foto. Retorno depois de timeout é ignorado.
+Envio e navegação enquanto foto pendente são protegidos; ligação tardia confere draft e componente ativo.
+Persistência continua transacional e concorrente às gravações em chunks.
+
+COMPATIBILIDADE / BLOQUEIOS
+Somente novas coletas recebem evidence_choices local em Work; não entra no execution exportado.
+Coletas antigas sem esse marcador não recebem novos bloqueios nem migração semântica.
+Frozen navega seis telas só em apresentação, sem câmera/escritas/sensores novos.
+Tabs, avançar e Enviar verificam evidências anteriores para novos drafts.
+Salvar rascunho permanece disponível sem completar evidências.
+ZIP permanece STORE/idempotente, com os limites existentes 200MiB e originais preservados.
+
+ARQUIVOS ALTERADOS / NOVOS
+src/components/tactile/LocationMap.tsx
+src/components/tactile/VectorViewport.tsx
+src/components/tactile/CameraStep.tsx
+src/components/tactile/ExecutionPanel.tsx
+src/components/tactile/EvidenceList.tsx
+src/components/tactile/TactileIcons.tsx (novo)
+src/lib/tactile/map-presentation.ts (novo)
+src/lib/tactile/evidence-gates.ts (novo)
+src/lib/tactile/capture.ts
+src/lib/tactile/db.ts (somente escolhas locais de novas coletas)
+src/lib/tactile/presentation.ts (rótulos)
+src/test/tactile-ux.test.ts (novo)
+src/test/tactile-photo-race.test.ts (novo)
+tests/browser/tactile-ux.py (novo)
+AGENTS.md / roadmap.md / este relatório / docs/evidencias-ux-20261107/*.png
+
+VERIFICAÇÃO EXECUTADA
+Suíte completa: 136 testes / 15 arquivos passaram (bunx vitest run).
+Compilação automática Lovable: build OK, entrada mais recente conferida; não executada compilação manual paralela.
+12 testes novos de regras: unknown, absent/present, B-A, retake, papel selecionado,
+gates de etapas/finalização, aceitação de vídeo, interrompido/exclusão explícita, frozen/legados e nomes reais.
+7 testes de captura: original, unsupported, rejeição sem parar, foto pendente vs stop,
+timeout 12s/retorno tardio, freeze durante captura e erro de persistência de stop.
+Testes existentes cobrem limites, contrato v1/v2, resultados, telemetria e exportação.
+
+BROWSER REAL CHROMIUM COM MÍDIA SINTÉTICA
+Importação da fixture sintética de 20 missões; primeira execução B-A.
+Fixture enriquecida somente no armazenamento temporário do teste com polígono/nome explicitamente sintéticos.
+Textos on/off no zoom inicial, fill/contorno e Centralizar; mensagem para ausência de nomes.
+Caminhos com blocos iniciais presentes e finais ausentes, bloqueio por tabs/footer.
+Um/dois checks, retake preservando 3 fotos iniciais, caminho aceito.
+Filmar com srcObject e zero vídeos antes do clique em Gravar.
+Ocorrência com photo_ids sucesso; takePhoto rejeitado; API removida unsupported;
+foto pendente resolvida depois de stop, vídeo salvo antes da foto e avanço bloqueado enquanto pendente.
+Parar não avança, aceitar/regravar explícitos, dois clipes preservados, 4 marcas ligadas ao primeiro.
+Falha sintética de persistência ao parar: clipe interrompido, avanço negado, recuperação de chunks e aceitação.
+Fim com original anexado/aceito; caminho obrigatório mesmo sem blocos.
+Salvar/enviar/baixar/cancelar/enviar novamente: ZIPs idênticos byte a byte.
+Inspeção ZIP: 8 mídias, 4 ocorrências; evidence_choices ausente; foto de arquivo sem captured_at inventado.
+Condições em modo offline simulado (sem reload de produção/PWA).
+Revisão de frozen nas seis telas: auditoria zero escrita e zero getUserMedia.
+Desktop 1280x1800 e celular 390x844; sem overflow horizontal. Screenshots inspecionadas visualmente.
+Zero pageerror no ensaio. Capturas ficam em docs/evidencias-ux-20261107/.
+Reproduzir: python3 tests/browser/tactile-ux.py, com a prévia em localhost:8080.
+
+LIMITAÇÕES CONCRETAS
+ImageCapture foi substituído por uma API sintética que devolve PNG original da fixture.
+O vídeo veio do dispositivo sintético Chromium; não constitui ensaio físico nem suporte universal foto+vídeo.
+Pendente: Android/Chrome e iPhone/Safari/PWA instalados, paisagem, câmera nativa,
+foto simultânea no hardware, interrupções físicas, GPS/orientação, memória/armazenamento real e share grande.
+Não repetido teste de cache/reload offline de bundle publicado, Windows/pnpm ou precache final remoto.
+Integração Python real permanece a verificação externa reportada pelo usuário; não acessado outro módulo.
+
+VERIFICAÇÃO DA REVISÃO PONTUAL HEAD11b3ddfc
+136 testes / 15 arquivos passaram novamente; compilação automática build OK.
+Teste Capture.photo(null, occurrence) confirma detail_photo com endpoint:null.
+Roundtrip de ZIP confirma endpoint:null da foto e media_id/seconds 2.5 da ocorrência preservados.
+Browser sintético repetido: Continuar antes de qualquer vídeo não avança; gate também permanece antes de aceitar clipe salvo.
+ZIP do browser inspecionado: duas ocorrências com fotos, ambas endpoint:null e vínculos media_id/seconds preservados.
+Screenshot 3-preview-not-recording.png inspecionada: câmera somente em prévia, botão Continuar e aviso de aceitação.
+Arquivos desta revisão: capture.ts, ExecutionPanel.tsx, tactile-photo-race.test.ts, tactile-compact.test.ts, tests/browser/tactile-ux.py, roadmap.md e este relatório.
+Sem mudanças de contrato/exportador, sem publicação/backend/SQL; limitações físicas acima permanecem.
+
+REVISÃO PONTUAL — PONTOS IMPORTADOS NO LOCALIZAR
+Camada context tátil não cria símbolos para Point/MultiPoint, inclusive membros de GeometryCollection.
+Textos desligados: pontos importados invisíveis. Ligados: apenas nomes fornecidos, com declutter, sem bolinha.
+Estilos próprios das feições são limpos na cópia de exibição para não sobrepor a regra da camada.
+Dados do pacote não são apagados/modificados. Polígonos, preenchimentos, linhas e Centralizar preservados.
+Camadas dedicadas A/B, seta, fix único GPS e círculo de precisão permanecem intactas.
+15 testes focais passaram (tactile-context-layer + tactile-ux), incluindo estilos reais OpenLayers,
+80 pontos anônimos, Point/MultiPoint nomeados, coleções, polígono/linha e override de estilo de feição.
+Browser Chromium renderizou o VectorViewport real com fixture temporária de 120 pontos anônimos,
+Point/MultiPoint nomeados, coleção, polígono, linha e GPS sintético; sem pageerror.
+Instrumentação de canvas: somente raios 15 (A/B) e 6 (fix GPS), nenhum raio 3 de pontos importados.
+Capturas textos-off/on inspecionadas: sem nuvem de círculos, nomes sem símbolos, A/B/seta/GPS/precisão visíveis.
+Reprodução: python3 tests/browser/tactile-context-points.py (prévia localhost:8080).
+Capturas: docs/evidencias-ux-20261107/pontos-textos-off.png e pontos-textos-on.png.
+Arquivos: VectorViewport.tsx, context-layer.ts (novo), tactile-context-layer.test.ts (novo),
+tests/browser/tactile-context-points.py (novo), AGENTS.md, roadmap.md e este relatório/capturas.
+Somente mapa tátil Localizar; mapa compartilhado, contrato, missões, coleta/exportação intactos.
+Sem publicação/backend/SQL. Ensaio visual sintético, sem novo ensaio físico.

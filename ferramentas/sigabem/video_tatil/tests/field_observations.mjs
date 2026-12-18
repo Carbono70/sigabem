@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {observationRows,tileSizeNotice,occurrencesHTML,seekOccurrence} from '../web/field-observations.js';
+const evidence={answers:{colour:'preto',cleanliness:'very_dirty',tile_size_cm:'30',tile_size_source:'measured',wetness:'mixed'},occurrences:[{description:'<img src=x onerror=alert(1)>',category:'utility_cover',media_id:'clip',seconds:1.25,photo_ids:['photo']}]};
+assert(observationRows(evidence).some(([k,v])=>k==='Limpeza'&&v==='Muito sujo'));
+const m={tile_cm:25};assert(tileSizeNotice(evidence,m).includes('Os valores divergem'));assert.equal(m.tile_cm,25);
+const html=occurrencesHTML({id:'execution',evidence,media:[{id:'clip',kind:'video',file:'media/demo.webm'},{id:'photo',kind:'detail_photo',file:'media/detail.png'}]});
+assert(!html.includes('<img'));assert(html.includes('&lt;img'));assert(html.includes('data-id="clip"'));assert(html.includes('data-seconds="1.25"'));assert(html.includes('/mission-media/execution/photo'));
+const video={readyState:1,duration:3,currentTime:0,scrollIntoView(){},pause(){this.paused=true;},focus(){}};
+await seekOccurrence(video,1.25);assert.equal(video.currentTime,1.25);assert(video.paused);
+await assert.rejects(()=>seekOccurrence(video,4),/ultrapassa/);
+assert.equal(video.currentTime,1.25);
+console.log(JSON.stringify({ok:true,checks:['translated-observations','size-provenance','no-mission-mutation','escaped-text','photo-and-video-links','clip-relative-seek','out-of-range-marker']}));

@@ -1,0 +1,83 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793757927246,
+      "tag": "0000_private_distribution_validators",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793758517637,
+      "tag": "0001_native_private_distribution_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793758611026,
+      "tag": "0002_distribution_validator_matcher",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793758714751,
+      "tag": "0003_distribution_allowlist_service_only_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793844628396,
+      "tag": "0004_publisher_upload_reservations",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793883537258,
+      "tag": "0005_add_validator_asbarreto",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794027358133,
+      "tag": "0006_multipart_canonical_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794027409665,
+      "tag": "0007_multipart_rpc_and_global_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794027428098,
+      "tag": "0008_legacy_global_sequence_compatibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794101939638,
+      "tag": "0009_optional_release_compatibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794102071028,
+      "tag": "0010_restrict_compatibility_declaration_grants",
+      "breakpoints": true
+    }
+  ]
+}

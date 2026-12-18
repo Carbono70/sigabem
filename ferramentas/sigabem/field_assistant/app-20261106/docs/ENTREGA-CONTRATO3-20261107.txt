@@ -1,0 +1,48 @@
+ENTREGA — CONTRATO3 — SOMENTE PRÉVIA
+
+Integração das quatro combinações full/express × single/sequence na rota
+/vistoria, importação e snapshots, início/lista, mapa vetorial geográfico
+empacotado, câmera e formulários existentes, serialização e ZIP local.
+Expresso exige localização manual e vídeo aceito, sem condições presumidas.
+Completo mantém fotos aceitas e respostas explícitas por segmento/sentido.
+Sequência mantém vídeo contínuo e intervalos derivados das passagens explícitas.
+Interrupção preserva a tomada e exige nova gravação completa; sem conclusão parcial.
+
+Correções: falha ao persistir início não ressuscita gravação parada no retry;
+passagens em 0 ms/mesmo inteiro são recusadas sem fabricar tempo; confirmação
+e congelamento consultam mídia fresca; finalizar Work é distinto de ledger pronto;
+exclusão inclui ledger; fotos usam direção da etapa, não direção da raiz;
+ZIP seleciona vídeo aceito e fotos vinculadas, preservando retakes localmente;
+sensores de tomadas recusadas são filtrados e pares mídia/tempo são consistentes.
+
+Arquivos principais:
+src/lib/tactile/contract3.ts, serialization3.ts
+src/lib/tactile/contract.ts, results.ts, export.ts, db.ts, capture.ts
+src/lib/tactile/traversal-model.ts, traversal-store.ts, traversal-controller.ts
+src/components/tactile/Execution3Panel.tsx, PreparedTraversal.tsx
+src/routes/vistoria.tsx
+src/test/tactile-contract3.test.ts, tactile-traversal.test.ts
+
+Fixtures sintéticos de missão:
+tests/fixtures/tactile/generate3.py
+tests/fixtures/tactile/missions-profile-3.json
+tests/fixtures/tactile/missions-profile-3.zip
+Quatro missões; sequência com sentidos A-B/B-A/A-B e conectividade por IDs de nós.
+
+Ensaio navegador:
+tests/browser/tactile-contract3.py
+Chromium móvel 390×844, MediaRecorder real com dispositivo sintético,
+mapa empacotado, anexos sintéticos, aceitação explícita, condições e GPS negado.
+Quatro combinações finalizadas pelas rotas reais e quatro ZIPs baixados.
+Evidências: docs/testes/contrato3-20261107/ — ZIPs, capturas e report.json.
+Hashes dos membros dos quatro ZIPs conferidos com hashlib SHA-256 no Python.
+
+Verificação final: 36 arquivos de testes / 257 testes passaram;
+oj typecheck -b --noEmit passou; compilação automática build OK.
+Legados1/2 incluídos na suíte, sem regravar registros históricos.
+
+Limites: câmera e GPS do aparelho físico não ensaiados; dispositivo e mídia
+são sintéticos. Interoperabilidade com emissor/receptor Python3 permanece
+pendente da fixture real anunciada pelo usuário; hashlib não substitui esse teste.
+Ensaio offline instalado e Windows/pnpm permanecem distintos deste navegador.
+Nenhuma publicação, backend, SQL ou alteração de dados reais.

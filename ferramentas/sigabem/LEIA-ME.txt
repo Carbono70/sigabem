@@ -1,0 +1,312 @@
+MAPA DE ACESSIBILIDADE DO GRAGOATÁ — APLICATIVO LOCAL
+
+DOCUMENTAÇÃO TÉCNICA CONSOLIDADA — 28/11/2026
+Abra dados/documentacao/sistema/03-editor.html a partir da raiz instalada.
+O índice geral está em dados/documentacao/sistema/index.html e inclui
+explicações da implementação e referência integral do código com linhas.
+As instruções e entregas históricas abaixo permanecem preservadas.
+
+
+ABRIR
+Clique duas vezes em Iniciar.cmd. O editor abre no navegador em:
+http://127.0.0.1:8765
+Não precisa de internet, conta, assinatura ou do Cartógrafo.
+Se já estiver aberto, o iniciador reaproveita o servidor existente.
+Para encerrar o servidor, feche as abas do editor e execute Parar.cmd.
+Fechar somente a aba mantém o servidor e os backups funcionando.
+Depois de reiniciar o Windows, execute Iniciar.cmd novamente.
+
+DESENHAR SUA PRIMEIRA ROTA
+1. Clique em Rotas / Caminho na árvore ou em “Desenhar segmentos”.
+2. Ative a ferramenta de segmentos (atalho R).
+3. Clique no início e no fim. Cada trecho é um objeto independente e
+   é salvo imediatamente. Continue clicando para criar uma cadeia.
+4. Enter termina a cadeia sem mudar o enquadramento. O próximo clique
+   começa outra cadeia independente. H move o mapa; V seleciona objetos.
+5. Selecione um trecho para editar atributos no painel da direita.
+   Campos de texto são gravados ao sair do campo; caixas e listas ao mudar.
+6. O menu próximo ao trecho permite encurvar, dividir, mover, editar
+   vértices, criar legenda, associar foto, duplicar e remover.
+
+SNAP E CRUZAMENTOS
+Snap vem ligado, com tolerância de 12 px configurável no rodapé.
+Encaixe geométrico não cria conexão topológica. Use “Cruzamento
+compartilhado” no menu do segmento para confirmar a conexão de extremos.
+Os cruzamentos compartilhados aparecem com um ponto roxo. Ao mover um
+extremo conectado, todos os trechos ligados acompanham a mudança.
+Shift + clique seleciona vários objetos. Shift + arrastar seleciona uma
+região. “Mover objetos” desloca a seleção, enquanto H move o mapa.
+
+FORMAS, TEXTOS E CAMADAS
+Selecione Edificações / Contornos para círculo, retângulo, hexágono ou
+polígono livre. Círculo, hexágono e retângulo usam dois cliques.
+Polígono termina com Enter. Alt + clique remove um vértice em edição.
+Textos podem ser criados em uma camada de legendas ou associados pelo
+menu da feição. Sua posição é independente; mova-os como outro objeto.
+Paleta dos textos: grafite #1F2937, azul #174EA6 e roxo #6B217F.
+Use “+” na árvore para acrescentar camadas. O nome da camada selecionada
+no rodapé indica o destino da criação. Visibilidade é independente disso.
+As sete subcamadas de rotas são filtros do mesmo registro, sem duplicação.
+As listas Piso e Estado são configuráveis em “Mais opções”.
+
+SALVAMENTO E RECUPERAÇÃO
+“Salvo” só aparece após a confirmação da transação SQLite.
+Alterações concorrentes em duas abas geram um conflito com ambas as
+versões preservadas. Clique no aviso para comparar e reconciliar.
+Operações pendentes e desenhos incompletos são guardados no navegador.
+Ao reabrir no mesmo navegador, o aplicativo oferece recuperação.
+Não limpe os dados do navegador enquanto houver rascunhos pendentes.
+Ctrl+Z desfaz; Ctrl+Shift+Z refaz. Há até 50 operações no acesso rápido;
+o log persistente de operações é mantido no banco.
+Remoções vão para a lixeira, com restauração dos mesmos identificadores.
+Não há limpeza automática nem comando de exclusão definitiva nesta versão.
+
+BACKUPS
+Enquanto o servidor roda, inclusive com a aba fechada, o backup automático
+respeita o intervalo de 30 minutos e grava apenas se a revisão atual ainda
+estiver sem snapshot verificado. Na retomada, aplica a mesma regra.
+O teste isolado diário pode reutilizar um snapshot existente.
+Use “Backups” para criar, verificar, comparar e restaurar manualmente.
+A restauração cria uma nova revisão e um checkpoint, mantendo o histórico.
+Retenção: nenhum backup é apagado automaticamente.
+Os snapshots verificados ficam em data/backups.
+As mídias são imutáveis e ficam em data/media; não são repetidas a cada
+snapshot. A verificação confere também os arquivos referenciados.
+Para uma cópia que proteja contra perda do disco, exporte o ZIP completo
+e copie-o para outro dispositivo. Não basta copiar apenas o SQLite.
+
+EXPORTAÇÃO PARA FUTUROS APLICATIVOS
+“Exportar” permite GeoJSON de uma camada, filtro ou conjunto vetorial.
+As coordenadas são longitude/latitude WGS84 (EPSG:4326).
+Geometrias curvas viram LineStrings densificadas, com os controles
+preservados nos metadados. UUID, número, acessibilidade, validação,
+estilos, relações e posições dos textos acompanham o arquivo.
+GeoJSON contém referências de mídia, não os binários das imagens.
+O ZIP completo inclui banco, GeoJSON, manifestos, histórico, relações,
+metadados e, por padrão, todas as imagens originais e miniaturas.
+O pacote também é mantido em data/exports antes do download.
+“Mais opções / Importar” aceita GeoJSON e o ZIP do próprio aplicativo,
+com prévia, comparação dos identificadores e checkpoint obrigatório.
+Use a mesclagem controlada para reconstruir um projeto exportado.
+Consulte ARQUITETURA.txt para o esquema destinado a outros aplicativos.
+
+PDF
+O botão de impressão permite escolher camadas, retrato/paisagem,
+apenas mapa, contornos pretos e retirar a barra sólida do título.
+Ative a Quadrícula para incluí-la. Arraste sua caixa de referência para
+a posição desejada antes da impressão. O PDF usa o enquadramento atual,
+fundo branco, escala métrica e data no rodapé. Há prévia do mapa.
+O desenho do mapa é rasterizado no PDF; o GeoJSON é a saída vetorial.
+
+DADOS MIGRADOS DO CARTÓGRAFO
+Foram copiados: Ortofoto municipal 2019, Fotomosaico fornecido 2026,
+limite do Campus e 937 fotos de campo, com originais e miniaturas.
+A revisão 154 da camada editável foi exportada pelo próprio Cartógrafo
+em 29/10/2026 e conferida pelo SHA-256 registrado no banco da origem.
+
+Pontos de interesse / Símbolos: 43 objetos.
+Pontos de interesse / Fotos: 145 registros associados aos pontos,
+com coordenadas, direção, data e os mesmos arquivos originais locais.
+Pontos de interesse / Legendas: 40 textos independentes.
+Edificações / Contornos: 30 polígonos.
+Edificações / Legendas: 28 textos independentes.
+Os três pontos e dois contornos sem nome na origem continuam sem legenda.
+
+Expanda Pontos de interesse e Edificações na árvore. As caixas controlam
+visibilidade; clicar no nome escolhe o destino da edição. Selecione um
+losango para ver seu nome, metadados de origem e fotos associadas no painel.
+Junto ao losango aparece uma câmera com a quantidade de fotos associadas.
+Clique na câmera para abrir a galeria. Use as miniaturas, Anterior/Próxima
+ou as setas do teclado. A imagem principal usa o arquivo original; há
+um link para abri-lo integralmente e ações para selecionar o ponto ou
+editar os dados da foto. A câmera acompanha o losango ao movê-lo, mas
+as coordenadas originais das fotografias permanecem independentes.
+A camada Pontos de interesse / Fotos controla a visibilidade das câmeras.
+Os ícones e seus contadores também aparecem na impressão. As fotos
+agrupadas deixam de aparecer como vários marcadores dispersos; ao escolher
+Editar dados da foto, a foto selecionada aparece em sua coordenada própria.
+A camada Fotos de campo continua mostrando os registros individuais.
+Clique na miniatura do painel para abrir a foto, sua direção, data e posição.
+Quando há objetos sobrepostos, escolha o símbolo, foto ou legenda no diálogo.
+As legendas podem ser selecionadas e movidas sem alterar o objeto associado.
+Os textos automáticos da origem foram transformados em registros próprios,
+com âncora geográfica e deslocamento visual preservados.
+
+A importação acrescentou 287 registros e preservou integralmente os 968
+registros que já existiam, inclusive os quatro segmentos desenhados.
+O Cartógrafo não precisou ser alterado. Não há sincronização entre projetos.
+Supervisão e rotas antigas do Cartógrafo não foram importadas.
+Há checkpoint anterior, backup posterior e teste de restauração conferido.
+Relatório atual: audit/editable-migration.json.
+Inventário inicial histórico: audit/inventory.json e audit/migration-result.json.
+
+PASTAS E PORTABILIDADE
+server.py: servidor local e persistência. web/: interface e bibliotecas.
+data/: banco real, imagens, backups, exportações e logs. Preserve esta pasta.
+audit/: inventário e evidências da migração somente leitura.
+tests/: verificações reproduzíveis. test-results/: bases e saídas de teste,
+separadas do seu projeto real; os trechos de teste não estão no mapa real.
+O iniciador usa o Python já instalado pelo Codex neste computador.
+Para outra máquina: Python 3.12 ou superior e ReportLab (requirements.txt),
+copiar server.py, web/, scripts e data/ com o servidor parado, ou iniciar
+uma instalação vazia e importar o ZIP completo. Não execute o script de
+migração novamente sobre um projeto editado; ele recusa esse uso.
+
+VALIDAÇÃO
+29 testes de persistência e testes de geometria passaram. Houve teste
+com duas abas, restauração em instalação limpa de todo o conjunto de
+1.14 GB, conferência dos 1.876 arquivos e inspeção visual do PDF.
+Detalhes e limitações de cobertura estão em RELATORIO-DE-TESTES.txt.
+
+REFERÊNCIA GEOGRÁFICA DOS FUNDOS — ATUALIZAÇÃO
+A Ortofoto dispõe agora do modo Cartógrafo, com a mesma grade municipal
+EPSG:3857 e as imagens dos níveis 18 a 21 armazenadas localmente.
+Mais opções / Referência dos fundos permite alternar entre Cartógrafo e
+Anterior (PNG original). A troca preserva as geometrias e suas edições,
+cria checkpoint e permite voltar ao modo anterior a qualquer momento.
+A opacidade e a visibilidade dos fundos continuam sob seu controle.
+O fotomosaico conserva a imagem e os limites WGS84 já iguais aos da fonte.
+Instruções completas em REVERSAO-DO-GEORREFERENCIAMENTO.txt.
+
+VISIBILIDADE DAS SUBCAMADAS
+O ícone de olho ao lado do nome de uma camada pai controla todas as
+subcamadas, inclusive as que estiverem dentro de outros subgrupos.
+Quando todas estão visíveis, um clique oculta todas. Quando há alguma
+oculta, o clique exibe todas. O olho dourado indica visibilidade parcial.
+A seta à esquerda continua servindo para expandir ou recolher a árvore.
+A alteração é salva em uma única operação e pode ser desfeita com Ctrl+Z.
+
+RUAS PROPOSTAS POR IA — 29/10/2026
+As ruas usam a série independente R1, R2, ...; os segmentos anteriores
+mantêm seus números. Linhas amarelas pontilhadas, largura 4, com apenas
+Rua marcada e status proposto por IA. A interpretação usa a ortofoto
+municipal 2019; os eixos aproximados ficam disponíveis para revisão.
+Travessias táteis existentes são preservadas com pequenas interrupções
+nos eixos veiculares. Nenhum registro anterior foi alterado pelo lote.
+Backup completo sem os binários das fotos:
+audit/ia-ruas-20261029/backup-completo-sem-fotos-antes-das-ruas.zip
+O pacote inclui banco, histórico, lixeira e metadados das fotos. Os arquivos
+de imagem permanecem em data/media. Preserve essa pasta para restaurá-los.
+Remover-proposta-ruas-IA.cmd permite mover apenas o lote de ruas à lixeira.
+Atualize a página do editor para carregar a apresentação R1, R2, ...
+
+
+EDIÇÃO DOS EXTREMOS E ROTAÇÃO DE SEGMENTOS — 30/10/2026
+Selecione um segmento e escolha Editar vértices. Os extremos aparecem como
+A (ocre) e B (verde). Arraste somente o marcador desejado para alongar,
+encurtar ou reposicionar esse extremo; o outro permanece fixo. Nas curvas,
+o controle da curva é preservado e a geometria continua sendo uma curva
+editável. Use Encurvar segmento para alterar o controle da curvatura.
+Linhas com vértices intermediários também mostram esses vértices como pontos.
+
+Para girar, selecione apenas um segmento e clique no ícone Girar segmento
+(seta circular) da barra flutuante da seleção. Arraste a alça roxa ↻ em torno
+do centro marcado por +, situado entre os extremos A e B. Shift durante o
+arraste ajusta o ângulo em passos de 15 graus. O giro preserva o comprimento
+e a forma do próprio segmento, inclusive o controle das curvas.
+
+A gravação ocorre ao soltar o marcador. Ctrl+Z desfaz; Ctrl+Shift+Z refaz.
+Números, atributos e associações são preservados. Em cruzamentos com vínculo
+topológico explícito, os extremos dos segmentos conectados acompanham o nó,
+na mesma operação de histórico; curvas vizinhas mantêm seus controles. A
+ferramenta solicita a confirmação e o backup já usados para edições de vários
+objetos. Se houver camada conectada bloqueada, a operação é recusada inteira.
+Objetos apenas sobrepostos, sem vínculo topológico, não são movidos juntos.
+
+
+SUBCAMADAS DE RUA — 30/10/2026
+Rua agora contém pavimentada e terra, com visibilidade independente e o
+ícone de olho para exibir/ocultar todas as subcamadas. A classificação inicial
+é: terra = R30 a R33 e R37 a R48 (16 trechos, pontilhados); pavimentada =
+os demais 43 trechos de Rua (linhas contínuas). Cores e espessuras mantidas.
+Para desenhar, selecione a subcamada e use a ferramenta de segmentos.
+Desenhar diretamente em Rua usa pavimentada como padrão. Para reclassificar
+um trecho selecionado, altere Tipo de rua em Propriedades. Essa escolha
+atualiza a subcamada e aplica o traço pontilhado/contínuo correspondente.
+Os números R, geometrias, nós compartilhados e associações são preservados.
+As duas subcamadas também podem ser exportadas separadamente em GeoJSON.
+A classificação inicial foi salva em uma operação transacional com backup
+prévio verificado. O registro da operação e do backup está em
+ audit/classificacao-ruas-20261030.json.
+
+
+ESTACIONAMENTOS E VAGAS PCD — 30/10/2026
+Rua foi renomeada para Ruas e Estacionamentos, mantendo o identificador e
+as subcamadas pavimentada e terra. A nova subcamada estacionamento começa
+vazia e permite áreas, textos e pontos especiais de vaga PCD.
+
+Selecione Ruas e Estacionamentos / estacionamento. Em Propriedades, use
+Desenhar polígono (marque os vértices e conclua com Enter), Desenhar quadrado
+(marque dois cantos opostos) ou Inserir vaga PCD (clique no local da vaga).
+A barra superior também oferece retângulo, círculo e hexágono. O quadrado
+mantém quatro lados iguais nas coordenadas métricas do mapa, mesmo quando
+os dois cliques não formam uma diagonal exata de 45 graus.
+O símbolo da vaga é um pictograma azul de acessibilidade, acompanhado de
+PCD. Ele tem nome e posição próprios, pode ser movido, duplicado, editado e
+receber fotos/legendas. A criação de vagas não consome a numeração de ruas.
+Se a camada ou seu grupo pai estiver oculto, ative o checkbox de visibilidade
+na árvore de camadas para visualizar os desenhos. A interface indica isso.
+
+A exportação GeoJSON de estacionamento inclui suas formas e pontos PCD.
+A exportação de Ruas e Estacionamentos inclui as ruas e seus estacionamentos,
+inclusive os metadados da subcamada quando vazia. As vagas são identificadas
+por symbol=parking_pcd, amenity=parking_space, parking_space=disabled e
+accessible_parking=true. Todos os recursos permanecem locais.
+A criação da camada e a troca de nome foram feitas na mesma operação, com
+backup prévio verificado. Registro: audit/estacionamento-20261030.json.
+
+
+SELEÇÃO AUTOMÁTICA DE NOVOS OBJETOS — 30/10/2026
+Ao criar um objeto, ele fica selecionado e suas propriedades aparecem.
+Isso inclui cada novo segmento do desenho em cadeia e fotos associadas.
+Desenhar em cadeia continua ativo: o último segmento criado substitui o
+anterior na seleção. Durante a sequência, a barra flutuante de edição fica
+oculta para não cobrir os próximos cliques, mas Propriedades permanece
+atualizado. Ao concluir com Enter, a barra reaparece e o último segmento
+permanece selecionado. Formas, pontos, vagas PCD, legendas, duplicações e
+segmentos divididos conservam sua seleção automática já existente.
+
+
+FECHAR POLÍGONOS PELO VÉRTICE INICIAL — 30/10/2026
+Ao desenhar um polígono, o primeiro vértice aparece com o marcador Início.
+Depois de marcar pelo menos três vértices, aproxime o cursor desse marcador:
+com Snap ligado, a posição é atraída para o início e aparece Clique para
+fechar. Um clique conclui, salva e seleciona o polígono. A prévia já mostra
+seu contorno fechado e a área preenchida durante o desenho.
+O fechamento usa a tolerância do Snap (12 pixels por padrão, ajustável),
+independente do nível de zoom, e tem prioridade sobre outros vértices próximos.
+O ponto final coincide exatamente com o inicial, sem criar um vértice quase
+coincidente. Enter / Concluir também continuam fechando a forma. Com Snap
+desligado, use Enter / Concluir para finalizar. A barra flutuante de edição
+fica oculta durante o rascunho para deixar os vértices livres para clicar.
+
+
+VISIBILIDADE AUTOMÁTICA AO CRIAR OBJETOS — 30/10/2026
+Se a camada de destino ou algum grupo pai estiver oculto, salvar um novo
+objeto ativa o caminho necessário para que o objeto continue visível depois
+de concluir o desenho. As demais subcamadas que estavam ocultas pelo grupo
+pai continuam ocultas. O ajuste de visibilidade e a criação fazem parte da
+mesma operação e podem ser desfeitos/refeitos juntos.
+Os polígonos de estacionamento que pareciam desaparecer estavam salvos,
+mas sob Ruas e Estacionamentos oculta. A visibilidade foi corrigida,
+preservando integralmente os quatro polígonos existentes e mantendo terra
+e pavimentada fora da visualização, como já estavam antes da correção.
+
+
+COR DE PREENCHIMENTO DAS FORMAS — 30/10/2026
+Selecione um polígono ou uma forma e abra Preenchimento em Propriedades.
+Escolha Cor do preenchimento na lista ou use Cor personalizada do
+preenchimento para escolher qualquer cor. Sem preenchimento deixa apenas
+o contorno, cuja cor continua independente em Aparência / Cor do contorno.
+Novas áreas de estacionamento têm cinza claro (#d9d9d9) como preenchimento
+padrão. Estacionamentos existentes sem cor interna definida também receberam
+esse padrão, sem sobrescrever cores já escolhidas. Símbolos de vagas PCD
+mantêm sua identificação própria. As cores escolhidas são salvas no projeto
+e exportadas no atributo style.fill do GeoJSON.
+
+ADEQUAÇÃO DA PORTA AO APOIO VISUAL
+Localidades > escolher localidade > Acessos > Editar atendimento e acesso.
+Avaliação: adequada, inadequada ou desconhecida; conhecidas exigem evidência
+ou justificativa. A informação pertence à porta e é exportada com o Mapa.
+Não equivale a disponibilidade, acessibilidade motora ou aprovação do percurso.
+Recarregue a página para acessar os novos campos.

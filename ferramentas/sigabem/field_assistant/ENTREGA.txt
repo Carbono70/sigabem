@@ -1,0 +1,79 @@
+ASSISTENTE DE CAMPO — ENTREGA 05/11/2026
+
+Projeto: https://lovable.dev/projects/1f9621f7-48b5-4959-b71d-931129c38687
+Commit verificado: 033b590f21c5cc98f5fba7a752ce7eb0cec27809
+Atualização implementada e compilada, NÃO publicada. O endereço público anterior
+continua na versão publicada anteriormente. Prévia exige sessão Lovable.
+
+ENTREGUE
+- /vistoria: missões táteis independentes, mapa/PNG offline, roteiro em seis
+  etapas, A-B/B-A, umidade/alertas, fotos, vídeo e pendências com motivo.
+- Câmera embutida, preferência1080p/30 e sem áudio; chunks em IndexedDB,
+  eventos de interrupção, recuperação e exclusão explícita da remessa com motivo,
+  preservando os fragmentos locais. Vídeo anexado conserva original/sync desconhecida.
+- Sensores opcionais, proximidade com precisão/idade, altitude elipsoidal,
+  orientação do aparelho, tempos da execução e de cada clipe separados.
+  Passos manuais disponíveis; estimativa por movimento permanece indisponível
+  até validação física, explicitamente informada. Não há contador nativo web fictício.
+- Um ZIP persistido por execução, hash, originais, reenvio dos mesmos bytes/IDs,
+  download, compartilhamento nativo em segundo toque, mailto sem anexo implícito.
+- Acervo aditivo/transacional, versões imutáveis, atualização sem substituir a
+  execução em andamento, recuperação após reabrir e legado preservado.
+- /repositorio: cliente e migrações alinhados ao protocolo do publicador local.
+  Configuração desativada: não há backend instalado/operacional nesta entrega.
+- Coleta local determinística, sem IA, tokens ou upload automático de evidências.
+
+ARQUIVOS
+CONTRATO-ALINHADO.txt: resumo do formato implementado e referências canônicas.
+INTEGRACAO-PISO-TATIL.txt: instruções acordadas diretamente com o outro chat.
+interop/src/lib/tactile/: cópia exata do núcleo do commit acima.
+interop/src/components/tactile/ e interop/src/routes/: telas novas.
+interop/src/test/: testes específicos copiados do mesmo commit.
+interop/migrations/: SQL entregue, NÃO executado.
+interop/package.lovable.json: dependências do projeto remoto completo.
+interop/package.json: dependências mínimas para os ensaios locais; esta pasta
+não substitui o projeto PWA completo, disponível no editor Lovable.
+fixtures-local-v2/: exemplos do emissor real, exclusivamente sintéticos.
+results-from-assistant/: cinco ZIPs produzidos pelo código final e report.json.
+ENSAIO-FISICO.txt: roteiro de aceite nos aparelhos, ainda não executado.
+
+VERIFICAÇÃO OBSERVADA NESTE CHAT
+1. 51 testes TypeScript específicos passaram localmente (5 arquivos Vitest).
+2. 5 testes Python passaram usando bancos temporários do módulo local real.
+3. Código TS final importou20 missões, executou5 e produziu5 ZIPs; Python
+   recebeu os5, e os5 reenvios foram deduplicados. As outras15 ficaram pendentes.
+   Vídeo sintético2s e PNGs mantiveram bytes/hash. Cobertura por segmento full,
+   umidade mixed, sentido inverso, altitude negativa e steps:null preservados.
+4. Reabertura e reenvio mantiveram bytes/IDs. Atualização durante coleta preservou
+   a revisão original; conflito de conteúdo foi rejeitado.
+5. ZIP sintético104.858.203 bytes gerado em Node com hash original preservado.
+   Download do repositório testado com mocks: origem/hash/tamanho/cancelamento
+   e conta não confirmada. Isso não demonstra operação de backend real.
+6. O Lovable relatou77 testes totais, build e fluxo de navegador com câmera
+   simulada. A prévia nesta sessão redirecionou para login; não houve teste
+   visual independente no navegador local autenticado nem hardware real.
+7. O chat PISO TÁTIL repetiu independentemente a recepção/deduplicação e revisou
+   compatibilidade dos RPCs/SQL com seu publicador. Nenhuma implantação realizada.
+
+PENDÊNCIAS DE ACEITE/OPERAÇÃO
+- Ensaio físico iPhone13ProMax Safari/PWA e Android: câmera, permissões, GPS,
+  bússola/movimento, interrupção/quota e compartilhamento ZIP~100MB com destinos.
+- Instalar/revisar SQL e bucket em homologação; configurar URL/chave publicável
+  e concessões; testar Auth/RLS/revogação/reservas/storage reais antes de ativar.
+- Publicar a versão para instalar/ensaiar PWA e atualização offline no aparelho.
+  O app precisa ser aberto/instalado inicialmente com conexão e receber o pacote.
+- Nenhuma mensagem de teste enviada ao coordenador; share resolvido não é entrega.
+- Multipartes não habilitado. Limites: distribuição de missões50MiB; retorno
+  local200MiB/expandido256MiB. Exportação100MB no desktop não prova memória do celular.
+
+COMANDOS PARA REPRODUZIR
+Na pasta field_assistant/interop:
+  node node_modules/vitest/vitest.mjs run
+  node --import tsx cross-roundtrip.ts
+  node --import tsx transport-check.ts
+Na raiz:
+  & './video_tatil/.venv/Scripts/python.exe' field_assistant/test_local_compatibility.py
+  & './video_tatil/.venv/Scripts/python.exe' field_assistant/receive_assistant_results.py
+
+Não publicar fixtures no catálogo real. Não editar video_tatil/ ou o Mapa a
+partir desta entrega; integração foi coordenada por contrato e testes temporários.

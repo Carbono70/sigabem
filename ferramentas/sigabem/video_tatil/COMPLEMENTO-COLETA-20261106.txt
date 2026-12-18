@@ -1,0 +1,50 @@
+COMPLEMENTO OPCIONAL DE COLETA — 06/11/2026
+
+Mantém gragoata-field/schema_version=2/module_id=tactile/module_version=2.
+Mantém profile_version=tactile-inspection-1.0. Não reescreve missões/pacotes emitidos.
+O novo fluxo visual é Configuração do aparelho + seis telas por execução:
+Localizar, Início, Filmar, Fim, Condições, Revisar. Essas telas não alteram o perfil normativo.
+
+RESPOSTAS OPCIONAIS EM execution.answers
+Todos os valores continuam STRINGS, conforme contrato existente. Omitir campos desconhecidos
+quando não houver enum unknown. Não enviar null/número/boolean dentro de answers.
+colour: texto livre curto (recomendado<=80 caracteres), incluindo "unknown" quando desconhecida.
+  A cor pode ser amarela, vermelha, preta ou outra; nunca é usada para classificar o tipo de placa.
+cleanliness: clean|partly_dirty|very_dirty|unknown.
+joints: good|irregular|damaged|unknown (detalhe opcional).
+interruptions: yes|no|unknown. Ocorrência de tampa não implica automaticamente interrupção.
+tile_size_cm: string decimal positiva com ponto,5..100cm, ou campo omitido.
+  É a dimensão nominal da placa no sentido de avanço, usada como referência para contagem;
+  não representa automaticamente ambas as dimensões nem certifica conformidade.
+tile_size_source: mission|measured|reported|unknown.
+  mission: valor nominal herdado da missão, não medido pelo agente.
+  measured: medido em campo; reported: informado por pessoa/documento; unknown: não confirmado.
+  Origem unknown deve omitir tile_size_cm. Para measured/reported, explicar método/fonte em nota
+  quando relevante. Não inventar incerteza. Medições normativas continuam no objeto measurements
+  com as unidades, método e incerteza exigidos pelo contrato-base.
+wetness e condition continuam usando os enums já existentes. Nota geral em execution.note.
+
+OCORRÊNCIAS
+Usar execution.occurrences existente. description continua texto obrigatório.
+Um toque durante a filmagem pode criar "Ocorrência marcada durante a filmagem" como descrição
+provisória; o agente pode detalhá-la na etapa Condições sem interromper o gravador.
+media_id aponta ao clipe anexado; seconds é o instante relativo a ESSE CLIPE, não ao relógio
+total da sessão. O limite inicial é0; desconhecido significa omitir. Não inferir placas pelo GPS.
+category opcional: manhole|drain|utility_cover|missing_tile|incorrect_tile|obstruction|joint|
+damage|dirt|other. Categorias futuras não devem apagar a descrição.
+photo_ids opcional: array de até30 IDs distintos, todos referentes a mídias de foto da execução.
+Esse campo permite manter o vínculo ao instante do vídeo e a várias fotos ao mesmo tempo.
+Sem fotos, omitir ou usar[]. Não duplicar arquivos ou seus IDs para criar esse vínculo.
+Se o clipe for excluído explicitamente da remessa, não exportar media_id apontando para arquivo
+ausente nem interpretar seconds como tempo de outro clipe. Preservar o motivo e referência
+descritiva na ocorrência/nota; os chunks locais continuam sujeitos à política de preservação.
+
+COMPATIBILIDADE LOCAL
+O importador já preserva respostas adicionais textuais e extras das ocorrências. A atualização
+local acrescenta validação de photo_ids quando presente e apresentação em português, acesso
+ao instante do vídeo e às fotos relacionadas. Ausência desses novos campos continua válida.
+Dados declarados em campo são exibidos como declarações, sem mudar automaticamente tile_cm da
+missão, dimensões do Mapa, parâmetros de análise, contagens ou conclusões normativas.
+Não é necessário gerar novamente os pacotes atuais; GeoJSON/coordenadas e papéis de mídia
+existentes sustentam a nova interface. PNGs continuam no pacote para compatibilidade/fallback.
+Nenhuma alteração de backend/repositório/SigaBem é necessária para este complemento.

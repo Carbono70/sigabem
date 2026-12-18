@@ -1,0 +1,45 @@
+EMP Walking — entrega de ensaio cruzado local, 08/11/2026
+
+Fonte intacta: tests/integration-walking/source/empacotador-walking.zip e
+empacotador-walking.zip.base64.txt. Tamanho 2280 e SHA informado conferidos.
+Vídeo original MP4: 31859 bytes, 6000ms; SHA informado e bytes conferidos por
+hashlib independentemente no conteúdo de todos os cinco retornos, sem transcoding.
+
+Retornos para receptor Python: tests/integration-walking/result-*.zip e
+result-*.zip.base64.txt. report.json traz SHA, bytes, missão/execução, eventos,
+cenário e versão embutida do app usado. Cinco execuções, uma por missão.
+accessible-path-circuit: partial com bloqueio/waypoint não visitado.
+general-circulation-open: completed, ocorrência+PNG opcional em 4000ms.
+Demais completed; exploratória sem linha/pontos usa início manual original.
+Start 0/manual_confirmed=true, passage 2000 quando visitado, finish 6000/arrived
+boolean. Telemetria null, eventos position null/ausente: não inventa GPS.
+Mission original completa literal preservada. ZIP STORE e bytes originais.
+
+Correção necessária revelada pela fonte real: src/lib/walking/contract.ts
+aceita missions.json como array canônico do EMP, preservando leitura da forma
+embrulhada anterior. Não alterados serialização ou contrato de retorno.
+Teste src/test/walking-emp-fixture.test.ts: fontes literais, cinco missões,
+exploratório e rejeição de identidade duplicada.
+
+Harness/script: tests/integration-walking/harness.html, integration.ts, run.py.
+window.runIntegration() retorna array mode/hash/base64 e metadados. Instruções
+completas em README.md; HTML servido só pelo ensaio, não por rota produção.
+Capture/controller/freeze/prepare/worker/IDB reais; gravador de teste entrega
+MP4 original em quatro partes e relógio controlado. Nenhum retorno manual.
+
+UI separada: tests/integration-walking/ui-mobile.py — dois submodos escolhidos
+por título nominal na UI, import preview sem persistir, confirmação, gravação
+MediaRecorder NATIVO de canvas, GPS negado, passagens manuais/omissão parcial,
+foto PNG visível, aceitação/freeze/download/share segundo toque explícito.
+Hashlib confere ZIPs UI. Compartilhamento usa mock nativo para gesto+arquivo;
+não comprova compartilhamento físico/recepção. Zero pageerrors, sem overflow.
+Capturas/relatório: docs/testes/emp-walking-20261108/.
+
+Verificação: 303 testes (43 arquivos) passaram, incluindo legados táteis 1/2/3.
+Compilação automática: build OK em 2026-11-08T09:38:20Z.
+HEAD consultado: 2269952893f4d71a612debf4a554236622f5f733 (identidade do bundle
+executado disponível por retorno em report.json; não atribuir capturas históricas).
+
+Recepção externa Python aguarda Ricardo. PISO Walking independente, Safari/iPhone
+físico e compartilhamento nativo físico pendentes. Nenhuma publicação/backend/SQL
+ou alteração de evidências reais. Banco dos ensaios é contexto Chromium descartável.

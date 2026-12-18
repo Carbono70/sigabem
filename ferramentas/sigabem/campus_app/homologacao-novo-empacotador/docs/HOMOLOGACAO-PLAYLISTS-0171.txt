@@ -1,0 +1,64 @@
+HOMOLOGAÇÃO 0.17.1 — PLAYLISTS GRAVADAS
+
+Endereço: https://sigabem-homologacao.lovable.app
+Commit: 773e4c9ee3d9b500b4c51ef89266ede8784b59d4
+Deploy: 79361831-d139-4777-a159-826873fe9909
+Produção: https://sigabem-gragoata.lovable.app permanece 0.11.0.
+Conferência pública independente: qa/environments-0171.json. Ambos HTTP 200,
+sessões novas, sem arquivos. Fonte de produção permanece a00af08a63be863e2da2acd333b8604df95f6928.
+
+Isolamento: projeto separado, autenticação inerte, repositório/publicação/revisão
+remotos desativados e mapas importados somente no armazenamento do aparelho.
+O provedor de hospedagem emitiu POST de telemetria no próprio /__l5e/trackevents
+durante a conferência vazia. Não se afirma ausência universal de telemetria.
+Nenhum ZIP foi importado nessa conferência pública.
+
+Contrato recorded-audio-playlists-v1: arquivos físicos únicos e playlists lógicas,
+sem recursão; texto e SHA exatos; separadores somente whitespace permitido;
+duração soma por ocorrência, tolerância 0,05s. Exige min_app_version 0.17.1.
+Mapa antigo continua aceito. Armazenamento contém apenas Blobs físicos verificados.
+Fila com geração/cancelamento; fim intermediário avança apenas áudio, sem confirmar
+trecho. Pausa depende da duração real total >60s. Probes limitados a quatro.
+Limites preservados: ZIP 256MiB, expandido 512MiB e 5000 entradas.
+
+Validação remota relatada pelo Lovable: 537 testes passaram, três opcionais
+ignorados; 56 focados; tipos e build passaram, 65 entradas PWA.
+CLI local ativado em preparador/validate-app.cjs, com snapshot puro exato do
+mesmo commit, fingerprints antes da execução e stat antes da leitura do ZIP.
+Pin SHA256: 58ba5b44625dbd9e3e5f6328390409303833468727791bd659d4ffa6f1a2f8f1.
+16 casos locais passaram, incluindo negativos, limites e tolerância de duração.
+Mapa legado real: 3551 áudios físicos revalidados, zero playlists.
+
+Player EXATO do commit testado apenas em loopback/localhost com dois clipes reais
+F3/A3 já existentes, sem síntese nova. Fixture técnica, sem evidência de caminhada.
+Sequência curta: três fins físicos, um fim lógico, duração medida 4,876191s.
+Repetição longa: 66,87348s, pausa habilitada também após fim intermediário.
+Parar cancela fila; reprodução com Blobs em memória funciona offline.
+Zero requisições externas e zero erros nesse harness. Não é teste completo da
+interface do app. Relatório: qa/playlists-local-player.json.
+
+Após autorização humana específica, a fixture foi importada no app hospedado
+em sessão descartável. Não foi enviada ao armazenamento Lovable.
+Relatório final: qa/playlists-browser.json (ok=true).
+Ordem A-B-A conferida pelos hashes dos Blobs efetivamente reproduzidos.
+Fim do áudio não confirma trecho; pausa por duração total >60s e cancelamento
+passaram. Importação inválida preservou a sessão. Dois áudios físicos e quatro
+playlists lógicas, eligible=false. Nenhum erro de página ou destino externo.
+
+Primeira auditoria: todos os testes funcionais passaram, incluindo reload offline,
+mas a asserção de zero POST detectou telemetria da hospedagem em /__l5e/trackevents.
+Registro preservado em qa/playlists-browser-first-audit.json. Não se afirma que
+essa primeira execução bloqueou a telemetria; nenhum upload de ZIP foi feito.
+Segunda execução passou com todos os destinos externos e métodos diferentes de
+GET/HEAD bloqueados pelo navegador. As 13 tentativas POST de telemetria foram
+bloqueadas. Service worker desativado nessa execução para garantir interceptação;
+o teste offline final reproduziu Blobs em memória, sem prometer reload offline.
+
+A rejeição automática anterior de exposição da fixture foi resolvida pela
+aprovação humana específica para importação no app. Upload para armazenamento
+Lovable continua não realizado. Teste físico em iPhone e aprovação de escuta/campo
+permanecem pendentes. O envio de relatório a outro chat foi rejeitado separadamente
+por ausência de autorização explícita; não foi repetido.
+
+Nenhum módulo produtor core.py, mp3, audio_queue ou audio_reuse foi alterado.
+Mapa 1.0.0, dados locais e produção foram preservados.

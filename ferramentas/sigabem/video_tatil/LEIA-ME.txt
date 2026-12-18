@@ -1,0 +1,153 @@
+VISTORIA DE CAMINHO TÁTIL - protótipo local
+
+DOCUMENTAÇÃO TÉCNICA CONSOLIDADA — 28/11/2026
+Abra dados/documentacao/sistema/08-vistoria.html a partir da raiz instalada.
+O índice geral está em dados/documentacao/sistema/index.html e inclui
+explicações da implementação e referência integral do código com linhas.
+As instruções e entregas históricas abaixo permanecem preservadas.
+
+Atualizado em 7 de novembro de 2026
+
+MISSÕES COMPLETAS, EXPRESSAS E EM SEQUÊNCIA
+Abra http://127.0.0.1:8766/missions. O modo completo reúne vídeo, fotos e
+condições; o expresso solicita vídeo e sensores opcionais. O percurso pode
+ser individual (uma missão por segmento) ou uma sequência conectada com
+gravação contínua e marcações de passagem feitas pelo agente de campo.
+Na preparação, expanda os marcos A/B para ordenar etapas e ajustar sentidos.
+A conexão exige os nós explícitos do Mapa; GPS não substitui essa informação.
+Missões completas individuais de bases antigas sem nós preservam o formato 2.
+
+Retornos da versão 3 aparecem separadamente por segmento em Receber e revisar.
+Cada etapa mostra o intervalo no vídeo original e permite reproduzi-lo. A
+análise decodifica somente esse intervalo; as contagens continuam estimativas
+que exigem revisão. O vídeo original e os sensores são preservados. Amostras
+sem sincronização ficam no original; passos totais não são divididos por etapa.
+Diferença de duração acima de 250 ms exige conferência antes da análise.
+
+Pacotes anteriores continuam aceitos. Não misture versões 2 e 3 no mesmo ZIP.
+Nenhuma aprovação ou integração com o Mapa ocorre automaticamente. Correções
+substituem a captura inteira, inclusive etapas não revisitadas na correção.
+Contrato: CONTRATO-TATIL-MODULO-3.txt. Exemplos: output/contrato-missoes-v3.
+Criação, recepção e processamento locais continuam sem tokens ou APIs de IA.
+
+ABRIR E USAR
+Na pasta principal, abra Iniciar-contador-tatil.cmd. A tela fica em
+http://127.0.0.1:8766. Selecione o vídeo, informe o segmento e a dimensão
+real da placa. Use 25 cm somente quando essa medida tiver sido confirmada.
+O modo padrão usa 2 quadros por segundo; 4 quadros/s custa mais processamento.
+O vídeo fica neste computador. Internet só é necessária na instalação.
+Para encerrar o serviço, abra Parar-contador-tatil.cmd.
+
+CONFERÊNCIA
+O total é uma estimativa automática. Confira os trechos sinalizados; altere
+as quantidades, anote observações, marque o trecho conferido e salve a revisão.
+PDF, CSV e JSON usam a revisão salva; a contagem automática é preservada.
+Os códigos C0001 etc. seguem a ordem da caminhada. Os mosaicos mantêm a
+orientação visual dos quadros originais: os códigos podem subir na imagem.
+As linhas e mosaicos são auxiliares de contagem, não medidas de fissuras.
+
+COMO FUNCIONA
+FFmpeg extrai amostras, respeita a orientação e converte HDR para SDR.
+OpenCV acompanha o movimento e monta pequenos mosaicos locais.
+A faixa é localizada por relevos longitudinais claros ou escuros; o detector
+de alerta procura relevos circulares repetidos em duas direções. Juntas
+separam placas físicas. A quantidade de bolinhas não é a quantidade de placas.
+Não há cor obrigatória ou associação automática entre cor e tipo. Sem pistas
+do usuário, a análise usa formas e contraste local em tons de cinza. Preto não
+é descartado por falta de saturação. O aviso antigo "Pouca cor na faixa"
+foi removido. Evidência insuficiente gera pedido de conferência ou rejeição.
+Não se subdivide direcional pela quantidade de barras do relevo.
+
+COR E CATÁLOGO DE FOTOS (OPCIONAL)
+Abra "Cor e fotos de referência" antes de analisar. Há campos separados para
+direcionais e alertas; eles podem ter cores iguais ou diferentes.
+Escolha uma cor ou mantenha "Não informar". A cor ajuda a escolher entre regiões
+que já apresentam relevos plausíveis. Uma superfície lisa da cor indicada não
+passa a ser classificada como piso tátil. Uma cor sem correspondência útil não
+elimina automaticamente os blocos do vídeo.
+
+Para fotos, adicione JPEG, PNG ou WebP de até 16 MB e 36 megapixels. Fotos HEIC
+devem ser exportadas como JPEG antes da importação nesta versão.
+O catálogo é reutilizável: escolha a foto cadastrada nos próximos vídeos.
+Use um nome que indique tipo, material e cor. Arraste na imagem para selecionar
+apenas a superfície do bloco, com relevo visível. Também é possível ajustar o
+recorte por porcentagem, usando o teclado. Salve a referência; alterações
+pendentes também são salvas ao iniciar a análise.
+A foto tem prioridade sobre a cor manual. Sua aparência ajuda na localização;
+diferenças grandes de textura/aparência geram avisos para conferência. A foto
+não substitui a detecção de barras, relevos circulares e juntas. Uma ou duas
+fotos não treinam uma rede neural. Iluminação, desgaste, sujeira e perspectivas
+diferentes podem reduzir sua utilidade.
+
+Catálogo: data/video-tatil/references. A orientação EXIF é aplicada e metadados
+da foto são removidos da cópia de trabalho. Cada análise guarda uma cópia dos
+parâmetros da referência; editar o catálogo não altera resultados antigos.
+Dois exemplos iniciais foram extraídos do vídeo do segmento 260 e identificados
+nos nomes como "extraido-do-video". Não são fotos de fabricante nem validação
+independente. Os arquivos também estão em output/referencias-piso-tatil.
+
+Mudar as pistas produz uma análise separada. A extração dos quadros e o cálculo
+do movimento são reaproveitados quando vídeo e amostragem são os mesmos.
+O histórico identifica as análises "Com pistas de cor/foto". O JSON contém a
+configuração completa e o PDF descreve as pistas usadas. O consumo segue em
+zero tokens; a comparação de fotos acrescenta algum trabalho local de CPU.
+
+CAPTURA E LIMITES
+Mantenha a faixa aproximadamente central, grande no quadro e vista de cima.
+Avance em um único sentido com ritmo regular e sobreposição entre quadros.
+Mostre claramente início, fim e juntas. Curvas, retornos, ramificações,
+interseções, poças/reflexos, vegetação e desfoque ainda são limitações.
+Esta versão pode recusar uma gravação distante ou oblíqua mesmo que uma
+pessoa consiga interpretar o vídeo. Não há garantia de contagem completa.
+A detecção de alertas pode perder relevos muito gastos ou cobertos.
+Testes com cores simuladas não validam todos os materiais, iluminação e
+perspectivas reais. É necessário ampliar a amostra de segmentos conferidos.
+
+RELATÓRIO E DISTÂNCIA
+O PDF automático resume a contagem, a revisão e as notas. A extensão dos
+direcionais é quantidade x medida informada, sem juntas ou conjuntos de alerta.
+Não é o mesmo que medir todo o trajeto, especialmente quando há filas paralelas.
+Cor, limpeza, conservação, obstáculos, tampas e ralos ainda não recebem
+diagnóstico automático. Podem ser anotados na conferência. O relatório
+descritivo extenso produzido anteriormente exigiu interpretação humana/assistida.
+
+DADOS E VERSÕES
+Vídeos importados: data/video-tatil/uploads.
+Resultados, quadros, evidências, revisão e exportações: data/video-tatil/runs.
+O resultado é reutilizado quando vídeo, parâmetros e algoritmo são iguais.
+Quadros e movimento também são reutilizados ao repetir uma execução incompleta.
+O tempo "execução registrada" pode incluir esse reaproveitamento e não é
+necessariamente o tempo de uma primeira análise completa.
+Análises anteriores continuam salvas em disco. O histórico da interface
+mostra o algoritmo atual, para não confundir resultados antigos com os novos.
+Reimporte um vídeo antigo para calculá-lo com a versão corrigida. Revisões
+anteriores não são copiadas automaticamente, pois os trechos podem mudar.
+
+INSTALAÇÃO E DESENVOLVIMENTO
+Instalar-contador-tatil.cmd prepara um ambiente Python isolado em video_tatil/.venv.
+Dependências estão fixadas em requirements.txt. Sem GPU, chave de API ou serviço
+de IA. O serviço escuta somente 127.0.0.1 e não expõe os arquivos na rede local.
+Não há alteração no Mapa nem no aplicativo de campo.
+Na pasta video_tatil:
+  .venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
+  .venv\Scripts\python.exe -m tatil analyze "CAMINHO_DO_VIDEO" --segment 260 --tile-cm 25 --pdf
+
+VALIDAÇÃO EM 02/11/2026
+- 25 testes passaram, cobrindo formas, cores, orientação, cache, catálogo,
+  recortes, configuração por tipo, revisão e serviço local.
+- Vídeos sintéticos independentes com 16 direcionais + 8 alertas: contagens
+  corretas em amarelo, vermelho e preto, inclusive alerta da mesma cor do direcional.
+- IMG_8715.MOV / segmento 260: 178 direcionais + 8 alertas; referência humana
+  dos direcionais: 179. Diferença de uma placa, ainda a conferir. Execução
+  completa registrada em aproximadamente 76 s neste computador.
+- WhatsApp 2026-11-01 19.53.39: 179 direcionais + 8 alertas; execução completa
+  registrada em cerca de 43 s neste computador, durante o desenvolvimento.
+- WhatsApp 19.53.43 e o arquivo importado em 02/11 00.37.41: teste de qualidade
+  recusou o enquadramento distante/oblíquo; os resultados antigos não são válidos
+  como avaliação do detector atual. A cor vermelha não é motivo da recusa.
+- O total esperado é usado apenas em testes, nunca no algoritmo de produção.
+- Em um cenário controlado com duas regiões de textura semelhante, as pistas
+  de cor e de foto localizaram a região escolhida pelo usuário.
+- No original do segmento 260, cor e fotos mantiveram 178 direcionais e 8 alertas.
+  Portanto, não houve ganho de contagem comprovado nesse vídeo. Com preparação
+  reaproveitada, os testes levaram cerca de 18 s com cores e 21 s com fotos.

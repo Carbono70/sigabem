@@ -1,0 +1,86 @@
+TRANSIÇÕES TÁTEIS / ORIENTAÇÃO MÉTRICA — EMPACOTADOR
+Implementação autorizada pelo usuário em 14/11/2026; coordenação Editor e App.
+
+IMPLEMENTADO
+Etapa14: configuração por projeto para considerar caminhos sem piso tátil;
+revisão, aviso antes da zona de veículos e confirmação manual são obrigatórios.
+A preferência é usada na busca de alternativas e no teste de interconexão.
+Distância/superfície/acessibilidade são atributos distintos; não muda o mapa.
+Prévia de trajetos informa metros UTM23S estimados, sentidos, métodos e pendências.
+Mudança de método desconhecido não vira continuidade tátil presumida.
+Primeira instrução tátil não é descrita incorretamente como uma retomada.
+Prévia guardável em rascunho, com histórico, backup e revisão esperada.
+Relatório de revisão baixável; não é pacote para caminhada.
+
+Importação completa preserva revisão individual e hash nativo {id,rev,data}
+dos segmentos, além dos registros orientation_transition no contexto da fonte.
+Adaptação explícita sigabem.orientation-transition/1 → guidance-transitions-v1.
+Prévia calcula giro a partir das tangentes e sentidos reais nas âncoras e mede
+separação em UTM23S/SIRGAS2000 (EPSG31983), sem transformar distância em conexão.
+Âncora rejeitada/obsoleta/incompleta, superfície/marco/medida/incerteza pendentes,
+pendências do Editor, falta de revisão ou evidência bloqueiam a associação.
+Mudança de registro, revisão, geometria ou fonte invalida o uso anterior.
+
+Associação pela interface: somente transição nativa aprovada/atual, trajeto e
+instrução compatíveis. O usuário confere texto/áudio, risco de veículos e medidas,
+identifica revisor e registra a conferência explícita. Não aprova textos ou áudios
+por tabela. Orientações de ida/volta não compartilham narrativa automaticamente.
+
+EXPORTAÇÃO
+Manifesto guidance_transitions é evento antes de instrução vinculada, com feature
+gate guidance-transitions-v1/minApp0.17.0 e provenance do segmento canônico.
+Revisão factual/editorial, evidência, referência, superfície, risco, distância e
+incerteza conhecidos, conexão/passagem confirmadas e instrução revisada exigidos.
+Audio/integridade/escuta continuam verificados pelo exportador normal.
+Fontes novas/configuração explícita exigem eventos revisados antes de exportar
+trajetos habilitados que mudem de método ou entrem em zona de veículos.
+Projetos históricos e ZIPs anteriores conservam seu contrato; nada reexportado
+ou aprovado em lote. Consultas com ready=false permanecem consultas.
+
+ESCOLHA DE TOPOLOGIA
+Não se implantou snap ou overlay que cria aresta por proximidade. Para âncora no
+interior do segmento, o caminho operacional exige divisão/conexão rastreável no
+Editor e nova revisão. Evento v1 deve ocorrer no início da instrução (fração0
+forward,1 reverse), evitando anunciar no começo de17 um giro que seria11,7m adiante.
+Proposta interior continua visível como rascunho. Blocos N/O dependem de confirmação
+de giro, conexão física, medidas/incertezas e marcos; software não certifica fatos.
+
+VERIFICAÇÃO
+85 testes Python dos fluxos atuais passaram, incluindo métricas, sentido reverso,
+fonte/segmento alterados, rejeição interior, gate novo de exportação, preferências,
+HTTP/revisões/backup e preservação de roteiros/áudios. Suíte histórica test_preparador
+(32casos) indisponível: falta verification/fonte-editor.geojson na instalação;
+nenhum dado atual foi usado para fingir reposição da fixture histórica.
+Contrato real de localidades no consumidor passou. Fixture guidance sintética
+passou no importador real,4WAV verificados. NÃO é ensaio físico ou pacote real.
+Edge isolado: etapa14, preferência, prévia e persistência rascunho, sem pageErrors,
+rotas e projeto de produção intactos. dados/empacotador/qa/guidance-browser.report.json.
+Fixture: dados/empacotador/qa/synthetic-guidance-transitions-v1.zip.
+Contrato congelado completo: GUIDANCE-TRANSITIONS-v1.txt.
+
+O Editor é responsável exclusivo por estrutura/banco e ativação do serviço Editor.
+O chat App é responsável exclusivo por frontend-validation e rollout Lovable.
+Editor concluiu e ativou revisão2423: dez propostas N/O draft, sem alteração de
+features/nós. CONTRATO-TRANSICOES-v1.txt e TRANSICOES-N-O-RECIBO.json no diretório
+continuidade/editor-localidades. Prévia do Empacotador confirmou os dez hashes e
+revisões sem stale espúrio. Giro17→434=-90,1°/direita;434→436gap0,228m, sem conexão
+inferida. Medidas, passagem física, marcos e sentido humano continuam pendentes.
+Novo projeto de revisão fca3b1e2b440d721, r2423:109localidades/137drafts, configuração
+métrica explícita e prévia guardada. Relatório real-guidance-review-r2423.json.
+Novo ZIP CONSULTÁVEL exports/gragoata-ensaio-real-r2423-1.0.0.zip validado no App0.17:
+dois trajetos IACS sem caminhada, dois WAV reais existentes, dez propostas nativas
+no contexto da fonte, nenhum evento operacional novo. ZIPs anteriores preservados.
+Etapa14 testada em Edge isolado também com o projeto real r2423, sem pageErrors.
+Retirar associação preserva histórico; mudança no texto da instrução exige nova
+revisão da associação e nunca recebe aprovação por reutilizar áudio.
+
+CONCLUSÃO COORDENADA (PUBLICAÇÃO PÚBLICA PENDENTE)
+Fonte final App0.17.0 atualizada no Lovable, commit
+8f1b8fec176db7fd44b4ba18fd70c5f370045cae. App relatou460testes locais/1skip,
+458remotos/3skip e35dirigidos após label físico, typecheck/build e ensaios Edge
+realr2423/offline/320px + fixturemanual/reload. Prévia exige login Lovable;
+URL pública sigabem-gragoata.lovable.app ainda exibia0.11.0 na conferência.
+Deploy rejeitado por auto-review sob restrição do plano aprovado. Não contornado.
+Pedido final centralizado: autorização específica para publicar0.17.0 na URL
+pública existente, sem publicar mapas/pacotes. Código/QA concluídos antes do pedido.
+Recibo: dados/empacotador/coordination-implementation-20261114.json.

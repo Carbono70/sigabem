@@ -1,0 +1,105 @@
+VISTORIA DE CAMINHO TÁTIL — CICLO LOCAL
+Entrega de 09/11/2026
+
+Abrir http://127.0.0.1:8766/ e atualizar a página.
+
+NAVEGAÇÃO
+01 Base do mapa: importar snapshot do Editor, preservando projeto/revisão.
+02 Planejar missões: preparar segmentos/sequências e emitir pacotes. Pacotes
+   emitidos são uma subvisão desta etapa, não outro fluxo concorrente.
+03 Receber coletas: caixa de entrada e integridade dos resultados.
+04 Analisar evidências: contagem, entorno, execução e geometria observada.
+05 Ajustar a rede: observações, sugestões de circuitos, ajuste experimental,
+   comparação original/proposta e croqui sem fechamento forçado.
+06 Revisar e devolver: parecer, ficha aditiva e integração legada claramente
+   identificada como alteração de atributos operacionais.
+Biblioteca: relatórios por segmento/versão, vídeos por hash, análises, entorno,
+   propostas e fichas locais. Filtragem pelo número do segmento.
+
+FICHA ADITIVA
+Abrir uma execução na etapa 06. Gerar ficha da execução, conferir/completar JSON,
+validar e salvar revisão local, baixar ou conferir integração aditiva.
+Esta primeira interface de edição estruturada é técnica; o formulário guiado
+com campos de intervalos, conjuntos e ângulos ainda precisa ser desenvolvido.
+Respostas originais, análises vinculadas e revisão visual disponível são
+preservadas. Não inventa distâncias de ocorrências a partir do instante do vídeo,
+não soma análises sobrepostas e não converte contagens preliminares em aprovação.
+Contrato do Editor: ../CONTRATO-FICHA-TATIL-v1.txt.
+Integração exige parecer aprovado, prévia/fingerprint, revisão-base e cadeia de
+versões válidas. Acrescenta somente uma entidade source; não atualiza rota.
+O Editor em execução deve anunciar capabilities=['gragoata.tactile-segment/1'].
+O código do Editor foi atualizado no chat EDITOR DE MAPAS. Seu processo atual
+ainda não foi reiniciado, portanto a integração nova permanece protegida até
+uma recarga segura. Nenhum dado foi integrado para testar.
+
+REDE E GEOMETRIA
+tatil/network_adjustment.py: UTM, nós explícitos, comprimentos horizontais,
+diagonais, ângulos orientados por par de arestas, incertezas, âncoras e prior
+conservador. Medidas holdout=true ficam fora do ajuste e aparecem na validação.
+Arestas sem piso tátil que compartilham nós também acompanham a proposta.
+Coordenadas conflitantes no mesmo nó recusam ajuste. Arestas sem nós explícitos
+não são conectadas por aproximação; nós coincidentes com seus extremos ficam
+fixos para evitar romper vínculos não modelados.
+Vértices interiores seguem interpolação dos deslocamentos dos extremos. Esta
+versão não reconstrói automaticamente todos os vértices nem permite alterar
+topologia. Todos os deslocamentos exigem revisão; can_apply=false.
+Conflitos com polígonos de edificações são listados; nenhuma classificação de
+cobertura é presumida. Sem polígonos identificados, o relatório avisa que não
+verificou colisões. Não confundir convergência numérica com mapa correto.
+Comprimentos entre centros de alertas não entram como comprimentos do mapa sem
+confirmar equivalência dos pontos físicos. Comprimento de superfície em rampa
+também não equivale automaticamente à projeção horizontal.
+O resultado é JSON imutável com base, hash, antes/depois, deslocamentos,
+resíduos, observações e alertas. Overlay permite zoom e deslocamento.
+
+CIRCUITOS E TRAJETÓRIAS
+Sugestões determinísticas de ciclos do grafo tátil, sem chamadas de IA, podem
+ser abertas como rascunho de missão expressa em sequência. Conferir sentidos,
+destinatário e condições antes de salvar/emitir. Não garante contorno de prédio
+nem passagem livre. Não esgota todos os circuitos possíveis.
+Croqui observado: uma linha por visita, comprimento horizontal, azimute
+verdadeiro e fonte; visit_id distingue repetições. Exibe erro de fechamento
+bruto, sem distribuir silenciosamente o erro. O contrato de missão v3 continua
+limitado a segmentos não repetidos; analisar repetição não significa que o
+Assistente já a receba num único pacote.
+Ferramenta reutilizável de auditoria:
+  PYTHONPATH=video_tatil
+  python video_tatil/tools/audit_network.py --data data/video-tatil --out ARQUIVO.json
+Auditoria realizada sobre as bases locais; revisão 2362: 434 segmentos, 348 com
+nós explícitos distintos, zero conflitos nesses nós e oito ciclos sugeridos.
+
+CURVAS POR VÍDEO
+Analisar evidências > Piso do entorno. Escolha Ângulo de curva (8 pontos):
+quatro cantos da mesma placa quadrada, dois pontos formando a seta de chegada,
+dois formando a seta de saída. Ambas seguem o sentido do trajeto.
+Retificação por homografia; 0° reto, positivo esquerda. Guarda quadro, pontos,
+instante, estimativa e sensibilidade dos cliques no relatório do vídeo.
+Não é extração automática de ângulos. Exige plano comum e referência visível.
+O croqui ainda não dispõe de editor gráfico de cada recorte de bloco na curva;
+descreva o arranjo nas observações e preserve fotos.
+
+BIBLIOTECA E RELATÓRIOS
+Nova edição: output/pdf/vistorias-20261109-r2 (também ZIP).
+Dez PDFs, três páginas cada; cabeçalho branco e revisão de 09/11.
+224/226/228 usam 25 cm conforme confirmação explícita de Ricardo, identificada
+como declaração posterior, não como nova medida de campo. Comprimentos
+aproximados: 13,6 m / 5,5 m / 2,5 m, mantendo limites dos recortes e extremos.
+Edição anterior e dados capturados permanecem intactos. Foram renderizadas e
+inspecionadas as 30 páginas. Biblioteca não exclui versões antigas do detector.
+
+PRÓXIMAS EXTENSÕES DO PLANO
+- Formulário didático completo da ficha, substituindo edição JSON avançada.
+- Reconciliação guiada de extremos físicos, medidas e intervalos por segmento.
+- Extração/associação mais automática de curvas e peças; validação em vídeos
+  de campo, sem apresentar bússola ou movimento da câmera como verdade.
+- Vínculo operacional genérico dos rebaixamentos (o Editor preservou o vínculo
+  atual crosswalk_id/crosswalk_endpoint; a ficha nova só documenta outros).
+- Aplicação/reversão seletiva de propostas geométricas no Editor, validação de
+  níveis/coberturas e conflitos, e ensaio com medidas independentes do piloto.
+Nenhum ajuste de geometria operacional foi aplicado nesta entrega.
+
+EXECUÇÃO
+Python/OpenCV/NumPy/SciPy + PyProj/Shapely locais. Sem tokens no uso normal.
+Testes em bancos temporários; navegador headless conferiu menu, biblioteca,
+proposta, circuito→missão, largura e ângulo assistidos e tela móvel.
+As sugestões não dependem de modelo generativo ou serviços remotos.

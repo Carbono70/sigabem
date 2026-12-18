@@ -1,0 +1,4 @@
+@echo off
+cd /d "%~dp0"
+"%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -X utf8 "audit\conectar-318-343-342-341\desfazer.py"
+pause

@@ -1,0 +1,15 @@
+{
+  "source": "Synthetic Editor fixture, captured by novo_empacotador map-assets/1; no real project data.",
+  "map_media": {
+    "schema_version": 1,
+    "photo": {
+      "path": "assets/map-photo.jpg",
+      "mime_type": "image/jpeg",
+      "bytes": 23428,
+      "sha256": "30d446910f78d8cb5abdf21efe128a9a9135df9b2acdf30f61fe102ed3612b67",
+      "width": 1600,
+      "height": 900,
+      "alt": "Foto inteiramente sintética para testes."
+    }
+  }
+}

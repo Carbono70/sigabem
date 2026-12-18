@@ -1,0 +1,68 @@
+DESTINOS DO MAPA E SELEÇÃO DO PACOTE — 15/11/2026
+
+O Editor realizou a curadoria solicitada na revisão 2461: 112 localidades,
+38 marcadas como destino e 74 indefinidas. Recibo nominal com IDs em
+continuidade/editor-localidades/CURADORIA-DESTINOS-RECIBO.json.
+As duas entradas principais possuem localidades próprias e serviços explícitos.
+Operação, disponibilidade, habilitação dos acessos e geometria não foram
+presumidas ou alteradas pela seleção de destinos.
+
+No Empacotador, a etapa 03 Localidades e acessos concentra seleção, detalhes,
+unidades e teste de interconexão. Inicialmente exibe destinos do mapa; a opção
+Mostrar todas permite acrescentar outras localidades. É possível desmarcar
+defaults. A seleção explícita, inclusive vazia, pertence somente ao projeto.
+Localidades sem definição no mapa não são bloqueadas por esse motivo.
+Unidades do RU podem ser desmarcadas individualmente; selecionar o RU expande
+suas unidades. Nenhum acesso é ativado por selecionar uma localidade.
+
+Trajetos de localidades desmarcadas são preservados em selection_route_archive,
+fora do pacote ativo. Voltam quando sua seleção e acessos voltam a ser válidos.
+Áudios e textos não são apagados. Mudanças invalidam revisões dependentes.
+
+A exportação preserva o catálogo completo em locality_catalog. No adapter
+locality_navigation schema3, destination_selection/origin_selection representam
+a seleção EFETIVA do pacote; source_destination_selection preserva o default do
+mapa. POIs transportam destination efetivo e source_flags originais. Esta forma
+mantém o consumidor atual compatível sem anunciar feature ou versão nova.
+Gates de inatividade, referência, acesso indisponível/desabilitado e navegação
+permanecem independentes e preservados.
+
+Pendências são apresentadas por nome e explicação em português; o operador
+não precisa editar JSON. Condições físicas desconhecidas continuam explícitas.
+A etapa 01 não oferece seleção; mostra caminhos por tipo e localidades físicas
+com geometrias nativas. Áreas de orientação geradas automaticamente não são
+usadas como contorno físico de localidades. Nenhuma geometria foi inferida.
+
+Ativação: projeto f3ed864672bd490b, revisão2, fonte2461, seleção padrão38,
+39 unidades/localidades finais (RU expande Ref1/Ref2). Backup integral anterior
+em dados/empacotador/backups/f3ed864672bd490b-before-map-destination-defaults-r1.json.
+Original 87c616201aa5da97 e demais projetos preservados.
+
+Validação: 133 testes Python aprovados; QA isolado de interface confirma default,
+catálogo completo, seleção de Colmeia indefinida, retirada de Bloco A sem alterar
+mapa, interconexão, condições legíveis e caminhos coloridos/localidades físicas.
+Relatório em dados/empacotador/qa/locality-selection-ui/browser-report.json.
+Chat do app importou fixture REAL com112 localidades e2WAV existentes;
+seleção efetiva exatamente Colmeia+IACS, demais defaults removidos, gates mantidos.
+Fixture local: dados/empacotador/qa/selection-independent-real-r2461.zip.
+Não houve publicação de pacote ou aplicativo, nem alteração no Lovable.
+
+Teste completo dos padrões:39 localidades/unidades finais,1482 pares dirigidos,
+1234 calculáveis e248 pendentes. Três localidades sem acesso habilitado:
+Auditório Moacir Carvalho Gama, Auditório do Bloco M e Centro de Línguas.
+Alguns pares compartilham chegada e não geram trajeto não vazio. Não foram
+inventados acessos ou trajetos para eliminar esses avisos.
+Relatório: dados/empacotador/qa/interconnection-defaults-r2461.json.
+
+ATUALIZAÇÃO CONFIRMADA NO CHAT DO EDITOR — fonte2465, projeto revisão3:
+Instrução humana corrigiu acessos do Centro de Línguas (030 via segmento456),
+AuditórioM (entrada geral011) e Moacir (entrada geralF008); auditórioSPA5ºandar
+removido, SPA térreo mantido, espaçoautorregulaçãoICHF inativo. Catálogo111,
+defaults37,38 unidades finais. Nenhuma localidade selecionada sem acesso elegível.
+Interconexão1406pares:1376 calculáveis,30 compartilham a mesma chegada.
+Não há pares disconnected/access_pending; compartilhamento de chegada não
+comprova percurso interno entre localidades e não foi convertido em rota fictícia.
+Dois textos de entradaN permanecem conflicting/draft, preservando prosa original.
+Backup antes da atualização: f3ed864672bd490b-before-access-corrections-r2.json.
+Evidência completa: dados/empacotador/qa/access-corrections-r2465.json.
+Esta atualização substitui o diagnóstico das três pendências acima. Não publicada.

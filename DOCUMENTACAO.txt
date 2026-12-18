@@ -1,0 +1,21 @@
+DOCUMENTAÇÃO TÉCNICA DO SIGABEM
+
+Abra dados/documentacao/sistema/index.html no navegador.
+O índice reúne visão do sistema, guias por ferramenta e referência do código.
+Os capítulos editáveis estão na mesma pasta, em arquivos Markdown.
+
+No Hub, consulte Documentação técnica atual.
+Reinicie o Hub pelo procedimento normal em momento adequado para carregar
+o novo item documental; os serviços em uso não foram reiniciados nesta tarefa.
+
+Referência de código: dados/documentacao/sistema/referencia.html
+Índice de funções: dados/documentacao/sistema/simbolos.html
+Inventário e hashes: dados/documentacao/sistema/inventario.json
+Auditoria: dados/documentacao/sistema/verificacao.json
+
+Regenerar na raiz da instalação:
+  runtime\python\python.exe scripts\documentar_codigo.py
+  runtime\python\python.exe scripts\verificar_documentacao.py
+
+Os geradores documentais leem arquivos de código sem importar ferramentas,
+abrir bancos do sistema, gerar áudios ou publicar pacotes.

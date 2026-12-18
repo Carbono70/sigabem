@@ -1,0 +1,68 @@
+ATUALIZAÇÃO EDITORIAL v8 — TOPOLOGIA / REFERÊNCIA / AÇÃO
+
+Novo acordo humano encaminhado pelo Editor: nó é conectividade; não cria por si
+só objeto físico, instrução ou confirmação. Futuras sugestões preservam esses
+três eixos em editorial.route_actions. node_metadata mantém connection_semantics
+do Editor. Grau do nó não vira bifurcação/cruzamento ou referência narrada.
+Referência física confirmada não obriga ação se o trajeto simplesmente continua.
+
+Seguir reto no17 é silencioso na etapa agrupada. Ao sair para434/parte445 há giro
+estimado e mudança tátil→metros. Mesma direção/condição/superfície une segmentos;
+quebra em manobra, mudança de orientação/condição, alerta relevante e chegada.
+Metros são somados pelos segmentos efetivamente percorridos, sem falar números
+de segmento ou nós. Condição acessivel=false não é removida nem tratada como tátil.
+Sugestões permanecem rascunhos: exige marcos, sentido, medidas/incerteza e revisão.
+Instruções detalhadas continuam disponíveis; só a última de cada etapa confirma.
+Textos/áudios/projetos anteriores não são regenerados em lote; v7 segue reconhecido
+para validação histórica. Regeneração explícita arquiva a versão anterior.
+
+BCG
+Identidade explícita da localidade/representação ou acesso017, sem inferir por nome
+ou proximidade. Busca separada de caminho pela rampa sem escada e caminho por
+escada, ambos simples e conectados. Preserva as duas classes mesmo limite1,
+inclusive inclusão em lote. Escada mantém alerta e restrição física. Falta de
+variante aparece como diagnóstico, não se cria caminho ou aprovação para preencher.
+Cada alternativa gera texto próprio de escada/rampa; subida/descida só quando
+sentido cadastrado, caso contrário fica pendência. Nenhum áudio novo aprovado.
+
+CHEGADAS / DOCUMENTO
+Original recuperado: text-sources/ad5ac8e1bf1f3a94a082dafebef7161712385ce0345c4b8c6475b23f7d11ecf8.docx.
+Hash idêntico ao documento original importado. Conferidos248parágrafos,zero tabelas.
+Autorregulação nos parágrafos119/241 refere-se ao BlocoP. Não foi transferido
+“à sua direita” ao contêiner. Não há menção literal PICS/PROAES nesse documento.
+49fontes antigas preservadas. Editor incorporou dois textos de chegada cadastral
+033/034 como drafts, sem orientação física inventada. Empacotador importa os dois
+e preserva alvo/revisão/procedência; textos arrival_description próprios do acesso
+também são adaptados a rascunhos. Composição de chegada usa fonte única do próprio
+acesso quando existente; não herda instrução de outro lugar por semelhança de nome.
+
+CONFERÊNCIA REAL r2425
+Projeto revisão8c5a132d9daa1b06,rev5:109localidades,139textosdrafts e dois roteiros
+BCGviaSAI em preparação, sem áudios/novas aprovações. SourceSHA
+b41788d7bd7e9d6cdeec33132253716e38009614d0003ae264a80486f861e6d0.
+SAI→BCG: rampa296,9m e escada264,1m, estimados. Ambos encontrados na rede atual.
+Sondagem gráfica Nvia434, sem sobrepor curadoria: partes445+434+436 formam uma
+etapa métrica de35,79m (~36m), giro à direita, piso cadastradoPedra, acessivel=false.
+445é a parte adicional resultante da divisão do434 no Editor. Nó intermediário
+sem manobra não é narrado. Essa sondagem NÃO é percurso aprovado/curado.
+Dados, texto e metadata completos em dados/empacotador/real-route-actions-r2425.json.
+
+BLOQUEIOS REAIS
+PICS033 continua sem nó de chegada explícito; texto cadastral não cria conexão.
+N/O têm terminais conectados no grafo, mas curadoria nativa permanece indecisa e
+dez transições ainda são drafts. Medidas/marcos/sentido e aprovação continuam
+pendentes; conectividade calculável não libera caminhada. Entradas de escadaria
+BCG sem vínculos próprios não foram promovidas a destinos independentes.
+
+99testesPython passaram. Edge em workspace isolado mostrou rampa/escada separadas
+e aviso físico, prévia/draft com notas, sem pageErrors e produção preservada.
+Empacotador reiniciado pelo Hub com busy=false/zerojobs. Código v8 ativo.
+ZIPnovo CONSULTÁVEL exports/gragoata-ensaio-real-r2425-1.0.0.zip passou no importador
+App0.17/2WAV reais. Esse ZIP conserva somente dois trajetos IACS históricos cujas
+geometrias/áudios passaram na validação; não finge revisão/áudio dos novos BCG/N/O.
+Todos os ZIPs anteriores preservados. Nenhum pacote publicado.
+
+Revisão física de uma ligação silenciosa é independente do evento vocal: junção
+no mesmo modo não cria saída/retomada tátil ou checkpoint. Se sua passagem ainda
+precisa de revisão, a caminhada permanece bloqueada mesmo sem instrução narrada.
+Cobertura DOCX: dados/empacotador/docx-arrivals-coverage-20261114.json.

@@ -1,0 +1,24 @@
+SigaBem — percurso compacto — homologação0.17.0 — 2026-11-15
+
+Publicado somente em https://sigabem-homologacao.lovable.app
+Projeto93aa528a-84cf-4339-b361-1bda95fdab68
+HEADfinal9e4f6694fd3fd610998e795bfdf7b8fbf748322c
+Deployment16d3edec-f12f-4d64-86ab-59c9fd74dc4e
+Histórico desta rodada:2d3b6e87e55b88059a169b10d631c2f218a81315 funcional;552d9e4547de59b801224f5fdedaac9c0610b60b gridCTA;aa6382757d85a83cbcb489b446884f336b663a8e folga selo;9e4f669 banner compacto/instrução primeiro.
+
+Implementação: cabeçalho origem→destino por short_name/name do contexto declarado. Instrução ativa após TrechoXdeN; dados extensos em detalhes abaixo. Chegada única em rodapé reservado no mobile, conteúdo em região rolável e safe-area; em telas estreitas rótulo visual Cheguei, nome acessível completo de chegada ao trecho/destino. Revisão/transição continuam bloqueando confirmação incorreta. Banner visual Homologação compacto só no percurso ativo; aviso completo no nome acessível; outras telas mantêm aviso visível completo.
+Removidas apenas da apresentação as3frases redundantes inventariadas(Meavise.../Quandochegar.../Confirmesuachegada...). Confirmação de reencontro com piso tátil e demais instruções físicas/safety intactas. Texto armazenado e gravações mantêm todas frases originais.
+Botão Ouvir descrição do trajeto novamente usa journey_overview correto/fallback geral route.overview_audio_id, player único. Leitor de tela mantém consulta textual sem gravação/TTS. Quantidade real route.section_ids exibida em preparação/contexto geral, separada do áudio histórico.
+Botão alterna trechos/segmentos sem confirmar/avançar índices, preservando ponto de consulta interno ao trecho, revisão/reload/offline. Pausar áudio aparece apenas enquanto playing e metadata real finita>60s;60s ou menor/desconhecida/NaN/Infinity não exibem controle. Duração reseta por geração/troca/stop/ended. Pausar percurso e Encerrar trajeto continuam independentes.
+
+TestesLovable:502suíte funcional,504apósgrid,505apósfolgaselo(3opt-inignorados). Últimoajuste49focados+tipos/build65assets. Browser sintético320x568/390x844,texto200%,controles/foco/regiõesdisjuntas;semredesexternas/erros. Não houve nova geração de áudio/pacote.
+QAfuncional independente com ZIP REAL e perfil persistente préupdate:mapa/sessão preservados;overview SHA exatod9ded8efcacf30354562b1e8e625e87579625653850c65929429b26143f1cb3a(28,65s),pause oculto;troca modos ida/volta preservouconfirmed/consult;recarrega/offline+áudiogeral real;contagem3 em preparação;áudio real78,501s mostroupausa;pausar não mudou sessão;roundtripmodos dentrodetrecho manteve posição semconfirmarendpoint. SourceIDBconserva primeira frase completa(incluindoconfirmaçãoredundante),3551áudios e0rotaseligible. Legacy finalized ausente pode ser normalizado para false; nenhum avanço/finalização.
+Relatórioqa/percurso-compact.json;script scripts/qa-percurso-compact.mjs. Código funcional verificado em552d9e4;followups seguintes foram layout sem alterar lógica de áudio/modo/dados.
+QAvisual independente FINAL no HEAD9e4f669 com selo REAL do host:390x844CTA termina805,selo começa808,sem interseção.320x568+font200%(root250%)primeiralinhadeinstrução Partada visível semrolagemmanual;CTA,selo eáreadeconteúdo disjuntos. Medição considera limites dos glifos; caixa da fonte contém espaço vazio de ascendentes/descendentes. Fechar selo não modifica sessão.
+Relatórioqa/percurso-badge-layout.json;capturasqa/percurso-compact-arrival-390.png eqa/percurso-compact-arrival-320.png;script scripts/qa-percurso-badge.mjs. Capturas inspecionadas visualmente.
+
+Limitações: não houve teste em iPhone físico;Edge/Chromium comviewport efonteampliada. Noextremo320x568+texto200%,primeiralinhavisível,restodainstrução/controlessecundários requerrolagemnaáreareservada;parágrafolongo não precisa caber inteiro. Não éescutaeditorial dos3551áudios nem aprovação de caminhada.
+
+Produção preservada e reconferida após última publicação: https://sigabem-gragoata.lovable.app/preferencias HTTP200,0.11.0,sem erros. Fonteoriginald007bb20 HEADa00af08a63be863e2da2acd333b8604df95f6928inalterada. Nenhuma conexão remota de auth/catalog/publisher foi reativada. ZIP original SHA6ed899170aebb9c7d8113709ac2ebb733d53f8b854e98ac44bdca8f8e66fe1d3 reconferido intocado.
+
+UsuárioiPhone:cominternet atualizar MESMAaba oureabrir MESMOícone que já contém mapa. Não limpardados/cache,nãoremoverícone,nãoreimportarporrotina. Mudança somente interface;mapa1.0.0 e áudios históricos preservados.

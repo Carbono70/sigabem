@@ -1,0 +1,47 @@
+REVISÃO PWA — 07/11/2026
+
+Correções preservam a entrega anterior e não publicam nem instalam backend/SQL.
+
+1. Manifesto: orientation mudou de portrait para any, permitindo orientação
+   paisagem em instalações que adotem o manifesto atualizado. A orientação
+   efetiva de uma instalação já existente depende do navegador; pode exigir
+   reinstalação. Nenhum start_url/id/scope/display foi alterado.
+2. workbox-window ^7.4.1 declarado diretamente em package.json e bun.lock,
+   sem depender de hoisting de dependências transitivas do vite-plugin-pwa.
+3. Nitro output explícito: dist, dist/server, dist/client. PWA outDir e
+   Workbox globDirectory continuam dist/client. Isso alinha o build local
+   ao destino do ambiente Lovable, sem mudar o registro protegido do worker.
+
+EVIDÊNCIAS E LIMITES
+
+O código instalado de @lovable.dev/vite-tanstack-config 2.26.5 define
+CLIENT_OUTPUT_DIR=dist/client. No ambiente Lovable, o wrapper força Nitro
+publicDir para esse caminho; fora dele, sem configuração explícita, Nitro
+pode usar seu destino padrão (.output/public), conforme relato do usuário.
+Agora a configuração local também fixa dist/client.
+
+O registro da compilação automática em /tmp/observability/build-errors.log
+indicou build OK após as mudanças. Nesta sessão os diretórios dist/client
+e .output/public NÃO estavam disponíveis para inspeção no checkout.
+Assim, não foi possível contar o precache final nem inspecionar os bytes
+do sw.js/manifest.webmanifest produzidos pelo compilador remoto. Build OK
+não é prova de cache offline completo. Não se executou build manual.
+
+Testes automatizados inspecionam as opções efetivamente passadas ao plugin:
+orientation any, destino Nitro/PWA/Workbox coincidente, padrões de assets,
+dev worker desativado e registro automático ausente. Não são substitutos
+de inspeção dos artefatos nem de ensaio offline da PWA publicada.
+
+Windows/pnpm não foi executado neste ambiente. O usuário reportou build
+local anterior com import workbox-window não resolvido e precache 1 entrada.
+Após instalar as dependências atualizadas e recompilar localmente, conferir
+dist/client/assets, dist/client/manifest.webmanifest (orientation any) e
+dist/client/sw.js: o precache deve conter os bundles JS/CSS, ícones e outros
+assets, não somente o manifesto. Não aceitar 1 entrada como offline pronto.
+
+PENDÊNCIAS
+
+Inspeção dos artefatos remotos finais, repetição do build Windows/pnpm e
+filmagem em paisagem numa PWA instalada real. Offline não é prometido na
+prévia Lovable. Sem publicação nesta revisão; aparelhos reais permanecem
+pendentes. A integração Python relatada pelo usuário não foi reexecutada.

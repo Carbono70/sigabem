@@ -1,0 +1,35 @@
+ATELIÊ / GRAGOATÁ — verificação de 29/10/2026
+
+11 testes de persistência passaram: projeto inicial, identificadores únicos,
+salvamento/reabertura, conflito entre versões, repetição idempotente, importação
+inválida sem alteração, ciclo de camadas, projeção incompatível, referência
+externa, recuperação da lixeira, integridade e backup com histórico completo.
+
+Verificações geométricas passaram: reconversão dos 30 contornos de edificações
+para as coordenadas de origem, anel da pista e orientação dos vazios, curvas,
+visibilidade dos grupos, união/recorte e saída SVG/GeoJSON sem valores inválidos.
+
+Verificação no navegador: edição de nome, marcação de revisão, salvamento após
+reabrir, restauração do desenho inicial, criação de árvore e desfazer, troca
+entre fotografia e ilustração, exportação da amostra em PNG 2400 x 2217.
+O ZIP do fundo foi conferido: PNG idêntico, metadados, world file e leitura ZIP.
+A interface foi inspecionada em largura compacta e de desktop.
+
+INDEPENDÊNCIA DAS ORIGENS
+O código e os arquivos de referência consultados mantiveram os hashes.
+A comparação lógica do banco de origem confirmou: 1.401 entidades e 163
+operações, projeto, mídias, contadores, conflitos e proveniência sem alteração.
+O arquivo SQLite de origem mudou apenas por um registro de backup automático
+do próprio aplicativo já aberto (razão: automático: 30 minutos). Nenhuma
+operação de edição foi enviada ao Cartógrafo ou ao Mapa de acessibilidade.
+Os detalhes estão em audit/origens-verificadas.json e
+audit/comparacao-logica-origem.json.
+
+LIMITAÇÕES DO DESENHO
+As áreas e as 420 candidatas de copa são propostas, não validação de campo.
+O desenho de toda a área foi iniciado; a amostra da pista é a região escolhida
+para avaliar o acabamento. A referência sem carros é uma imagem derivada por
+Imagegen, sujeita a reconstruções; a geometria usa as referências originais.
+Não foram implantados importadores nem mudanças em qualquer aplicação de origem.
+PDF e GeoTIFF nativos não fazem parte desta versão. Os controles e as limitações
+operacionais estão em LEIA-ME.txt.

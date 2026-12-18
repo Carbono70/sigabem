@@ -1,0 +1,26 @@
+ROTEIRO — COBERTURA, CORES, OCORRÊNCIAS E INTEGRIDADE
+
+Cobertura: confirmar full/partial/unknown com pergunta sobre trecho vistoriado;
+ausência de foto de ocorrência não deve mudar cobertura automaticamente.
+Cor: escolher amostra, Outra e Não sei; reabrir e exportar; valores textuais
+legados e customizados devem ser preservados, sem inferir contraste/LRV.
+Pendências: aparência desativada + motivo visível, navegação anterior e salvar
+rascunho; Parar filmagem permanece acionável quando foto estiver pendente.
+Ocorrência: miniatura capturada em vídeo, Usar esta foto/Tirar outra; caso sem
+foto, instrução de voltar ao local, câmera/anexo e Continuar sem foto.
+Exportar sem foto de ocorrência deve funcionar. Fotos obrigatórias de extremos
+continuam sujeitas à confirmação da coleta nova.
+ZIP: identificar mídia com hash ausente, hash divergente, chunks faltantes ou
+tamanho incoerente; não tratar situações diferentes como retry genérico.
+Preservar os originais e permitir baixá-los; nunca silenciar corrupção real.
+Reabrir execução já finalizada que falhou e conferir caminho de diagnóstico.
+Prepared deve continuar imutável e ZIP já gerado deve manter idempotência.
+
+Ensaio inicial local: transport-check.ts passou com ZIP sintético de
+104858203 bytes (100 MiB de conteúdo), hash original preservado. Isso não
+reproduz a falha do usuário nem demonstra integridade de sua mídia real.
+Ambiente físico do relato foi solicitado; ainda não informado nesta anotação.
+
+Referência de cores: NBR 16537:2024, seção 5.6. Amostras da interface são
+ilustrativas; a cor declarada não substitui medição de luminância/contraste.
+https://ampid.org.br/site2020/wp-content/uploads/2024/01/NBR-16537-2024.pdf

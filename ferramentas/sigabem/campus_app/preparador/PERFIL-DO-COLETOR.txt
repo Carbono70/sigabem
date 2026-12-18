@@ -1,0 +1,18 @@
+Identidade do coletor e destinatário — 08/11/2026
+
+Contrato: video_tatil/CONTRATO-PERFIL-OPERADOR-v1.txt.
+O empacotador emite missões com mission.operator, destinatário técnico. Esse
+objeto e as APIs de emissão não mudam. Não usar e-mail como operator.id.
+
+O Assistente registra operator_profile={email,name?} na execução quando a coleta
+é iniciada. E-mail identifica a pessoa; nome é opcional. O receptor preserva e
+exibe esse perfil, sem atribuí-lo retroativamente a retornos antigos. Alterações
+posteriores em Configurações não reescrevem autoria de coletas já iniciadas.
+
+O empacotador não recebe retornos e não deve preencher o perfil do coletor
+antecipadamente a partir do destinatário. Rótulos atualizados nas seções07 e10:
+Destinatário da missão, Identificador técnico do destinatário e E-mail para
+devolução dos resultados. Este último é contato de envio, não identidade humana.
+
+Nenhuma migração, nova estrutura de ZIP, regeneração ou mudança de missão antiga
+é necessária. Fixtures de emissão existentes permanecem válidas sem alteração.

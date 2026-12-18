@@ -1,0 +1,45 @@
+APROVAÇÃO TOPOLÓGICA / LÓGICA — CONSUMO NO EMPACOTADOR
+
+Novo acordo humano: cobrir todas as aproximações aos encontros N/O e aprovar
+a lógica, sem converter aprovação editorial em medição/confirmação física.
+Editor concluiu operação r2426 e retirou seu botão Transições. Edições posteriores
+de outras sessões foram preservadas; o Empacotador congelou fonte consistente
+r2432, SHA283aaca8c2a09f7f36cce7863201521dac6c69f188a7255d1db327d7241193cc.
+Projeto60dbca4aef9c1eca,rev3:109localidades/139textosdrafts,48fontes aprovadas
+apenas para topologia/lógica, nenhuma transição operacional.
+
+DOMÍNIO DE ESCOPO
+approval_scope=topology_and_route_logic sempre impede operação, mesmo que outros
+campos pareçam completos. Projeção logic_approved_current exige aprovação,
+revisor/evidência, revisões/hashes atuais e encontro por nó explícito válido.
+Projeção eligible_for_binding continua false quando o escopo é editorial.
+Ausência legada de scope ou physical_guidance explícito permitem apenas avaliar
+os gates integrais: passagem/medidas/incerteza/marco/fonte/revisão e instrução
+compatíveis. Valores desconhecidos, null explícito e tipos inválidos não liberam.
+App recebeu e implementou a mesma distinção defensiva; não mudou as permissões
+físicas dos48registros, não criou áudios ou eventos operacionais.
+
+COBERTURA REAL
+Auditoria independente do grafo, sem filtrar pelas fontes cadastradas:
+48pares dirigidos em9nós considerados (7encontros mais terminais), zero pares
+sem correspondência nativa. Todos48 logic_approved_current=true; nenhum stale.
+14continuidades retas/mesma condição silenciosas, sem checkpoint no encontro.
+444(reverse)→440(forward): giro à esquerda e mudança tátil→metros; essa ação
+vem do sentido do trajeto, não do grau4 do nó nem de presumir cruzamento físico.
+Cada sentido foi calculado separadamente. Nenhum POI de sondagem foi escrito no
+mapa/projeto. Relatório: dados/empacotador/approach-coverage-r2432.json.
+
+VERIFICAÇÃO E ATIVAÇÃO
+104testesPython passaram, incluindo escopos editorial/integral/desconhecido,
+invalidação por fonte/revisão, ligação silenciosa e bloqueios físicos separados.
+Edge isolado com fonte real r2432: status lógico aprovado e pendências físicas
+visíveis; preferência/prévia/draft persistidos, sem pageErrors, produção intacta.
+Empacotador reiniciado pelo Hub após busy=false/zerojobs; resposta real confirmou
+48aprovações lógicas e0operacionais. Nenhum pacote foi publicado.
+
+APP / LOVABLE
+Guard convergente atualizado local/remoto:24testes dirigidos, tipos e build
+passaram, segundo recibo App. Fonte0.17 no HEAD autoritativo
+a00af08a63be863e2da2acd333b8604df95f6928. Atualização de fonte não é deploy público.
+A publicação pública permanece aguardando autorização específica já solicitada;
+o bloqueio auto-review anterior não foi contornado. Ver ENTREGA-017-LOVABLE.txt.

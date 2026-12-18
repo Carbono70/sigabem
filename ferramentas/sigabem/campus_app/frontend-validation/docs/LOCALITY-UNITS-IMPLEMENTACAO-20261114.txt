@@ -1,0 +1,93 @@
+APP SIGABEM — D06 / ENTREGA LOCAL 0.13.0 — 14/11/2026
+
+ESCOPO E LEITURA
+Implementação autorizada pelo encaminhamento humano do EDITOR DE MAPAS.
+Lidos integralmente D01, D02, D03, ambos os documentos de decisões D04,
+D05 e D06, além das regras AGENTS do app/package e código atual da entrega
+0.12.0. A atualização parte desses arquivos atuais, sem restauração de snapshot.
+Não houve mensagem a outro chat, publicação ou edição do Empacotador/Editor.
+
+COMPORTAMENTO IMPLEMENTADO
+No contrato novo, escolher localidade leva à pergunta de unidade vinculada
+quando o produtor declarar um grupo. Depois da unidade, escolher seu acesso.
+Nenhuma escolha automática, inclusive com apenas uma unidade elegível.
+Unidade e acesso continuam conceitos distintos: o caso IACS continua sendo
+uma localidade com entradas alternativas, sem fabricar unidades.
+
+Unidades oferecidas exigem curadoria included, estado não inativo e acesso
+habilitado para a ponta do trajeto. Estados desconhecidos permanecem com
+ressalvas; condições conhecidas não certificam acessibilidade. Uma relação
+por si só não publica a unidade. Não são herdados os acessos do pai/prédio.
+No novo contrato, a lista inicial das duas pontas também respeita included.
+
+Sem unidades elegíveis, há aviso e nenhum seletor vazio de unidade. Não há
+chegada genérica sem autorização explícita do produtor e ação consciente.
+Para RU, o contrato determina allow_parent_access=false: requer refeitório.
+Unidade sem acesso utilizável não é selecionada como alternativa substituta.
+Mesmo uma porta habilitada não cria rota: as rotas reais continuam sendo
+conferidas na etapa posterior, com suas regras de aprovação/elegibilidade.
+
+Mudar unidade limpa o acesso anterior. Voltar limpa unidade/acesso, mantém
+o pai e a outra ponta, devolvendo foco ao seletor de unidade. Cancelar limpa
+somente a ponta escolhida e retorna o foco ao seletor de localidade.
+Seletores nativos têm labels e instrução associada. Nome, nome curto e
+identificação descritiva são exibidos; descrição declarada aparece na seleção.
+
+Pai, unidade e acesso acompanham o retorno ao planejamento e a sessão local
+presa à identidade/versão do mapa. Início/retomada rejeitam vínculo incoerente,
+unidade excluída e contexto incompleto do novo contrato. Trocar o pai/unidade
+não substitui silenciosamente uma sessão ativa que use a mesma porta.
+
+CONTRATO E COMPATIBILIDADE
+docs/LOCALITY-NAVIGATION-v2.md é o contrato técnico esperado pelo app local.
+locality_navigation.schema_version=2; unit_groups obrigatório, vínculos por
+IDs explícitos, allow_parent_access obrigatório por grupo e direct_selection
+opcional para exposição inicial deliberada. Metadados nominais opcionais
+preservam os nomes aprovados e nomes alternativos sem inferir correspondências.
+Exige recursos locality-navigation-v1 + locality-units-v1 e mínimo 0.13.0.
+O esquema geral de mapa continua 1/2. V1 e pacotes sem extensão são mantidos.
+O parent_id informativo de v1 não é reinterpretado como grupo de seleção.
+Grupos aninhados são recusados nesta versão (uma etapa de unidade suportada).
+Campos novos só se tornam fluxo operacional em um novo pacote revisado.
+
+DECISÕES PRESERVADAS
+RU / Restaurante Universitário / Restaurante Universitário do Gragoatá;
+Ref1 / Refeitório 1 / Restaurante Universitário — Refeitório 1;
+Ref2 / Refeitório 2 / Restaurante Universitário — Refeitório 2.
+Não usar R1/R2 para nomes curtos. Carteirinha adiada.
+Não há regras por nomes ou IDs reais fixos no consumidor. O produtor deve
+resolver as identidades de localidades e os POIs efetivos do manifesto.
+Não copiar building_id legado como associação nem agrupar por proximidade.
+EdUFF, Galeria e auditório M não são reativados por associação; SAI/CASQ
+conservam acessos próprios. Setores internos adiados não foram fabricados.
+BCG continua uma localidade, com acessos pendentes de conferência.
+Dimensões 224/226/228 continuam pendentes; não se presume 25 cm.
+
+ARQUIVOS PRINCIPAIS
+src/lib/package/localities.ts: modelo, validação e seleção de unidades.
+src/lib/package/schema.ts e compatibility.ts: contrato/versão/recursos.
+src/components/locality-points.tsx: seleção, unidade, acesso, retorno e foco.
+src/components/locality-journey.tsx: contexto pai/unidade/acesso no percurso.
+src/lib/navigation.ts e routes/rota.$routeId.tsx: guardas/contexto da sessão.
+src/test/locality-units.test.tsx: nove regressões novas, só fixtures sintéticas.
+Testes anteriores de versão foram atualizados para 0.13.0/futuro 0.13.1.
+
+VERIFICAÇÃO REALIZADA NESTA MÁQUINA
+Suíte completa final: 42 arquivos aprovados, 1 pulado; 421 testes aprovados,
+1 pulado. A rodada dirigida anterior de 40 testes é sobreposta, não somar.
+TypeScript --noEmit aprovado. Build Vite/PWA concluído; 81 entradas verificadas.
+Log build-locality-units-013.log e relatório .lovable/pwa-output.json local.
+Nenhuma publicação. APP_VERSION=0.13.0 descreve somente este espelho local.
+lovable-project.json conserva as evidências históricas das versões anteriores.
+
+LIMITES
+Não houve ensaio em navegador/dispositivo físico/leitor de tela nesta entrega.
+Não foi importado um mapa real com RU/Ref1/Ref2 no novo contrato, nem provada
+conectividade, continuidade tátil ou orientação interna. Os testes usam mapa
+fictício e não autorizam publicação das fixtures.
+Modelo nativo do Editor, exportação/adaptação pelo produtor e validação conjunta
+do pacote real continuam necessários. Não se afirma que o Empacotador já adotou
+o contrato. Nenhuma alteração de banco/mapa/geometria/foto/nome/estado do Editor,
+nenhuma geração de áudio, upload, publicação ou edição de arquivos do Empacotador.
+Dependências reutilizam a junction local documentada na entrega 0.12.0; não houve
+instalação/download nesta atualização. Em mudança de máquina, rever esse vínculo.

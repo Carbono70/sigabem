@@ -1,0 +1,132 @@
+NAVIGATION-TEXTS-V1 — CONTRATO IMPLEMENTADO LOCALMENTE — 14/11/2026
+
+RESPONSABILIDADES
+Mapa: textos-base como entidades kind=source, data.type=navigation_text,
+data.contract_version=navigation-texts-v1 e data.record contendo o texto.
+target_type locality/unit/access e target_id do objeto existente. Não cria
+unidades, portas, relações, geometrias ou vínculos topológicos por texto.
+Editor valida alvo e campos quando executado com o código atualizado.
+Empacotador: biblioteca de exemplos/espelhos, cópia revisável por projeto,
+composição específica por trajeto e suas associações às fases de apresentação.
+App: valida contrato e hashes, apresenta fase correta e reproduz arquivos
+importados. Não gera fala pelo navegador ou presume deslocamento por escuta.
+
+REGISTRO DE TEXTO
+id, revision (inteiro positivo), target_type, target_id, purpose,
+support_profile (general/visual/mobility/circulation), language=pt-BR, text,
+text_hash (SHA256 UTF-8), orientation_basis, conditions, evidence_refs,
+review_status (draft/in_review/approved), fact_check_status
+(unverified/confirmed/not_applicable/conflicting), review_notes, source_refs.
+Campos opcionais: audio_id, target_revision, created_at, reviewed_by/reviewed_at.
+Finalidades: place_description, entry_guidance, exit_guidance,
+alternative_summary, journey_overview, departure_preparation,
+initial_section, intermediate_section, arrival_guidance, destination_entry,
+farewell. As partes inicial/intermediárias continuam também no contrato vigente
+de sections/instructions; não se duplica o comando de caminhada em nova fase.
+Entradas/saídas incorporadas usam facing_into_access/facing_out_of_access.
+not_specified preserva orientação ainda não especificada em exemplos gerais.
+
+CONDIÇÕES E DEPENDÊNCIAS
+conditions: lista de {entity_id, entity_revision, field, expected}.
+field pode indicar campo aninhado com pontos; ausência não satisfaz a condição.
+Conferência ocorre contra registros do snapshot importado, inclusive revisão
+e tipo do valor esperado. Não fazer fallback para a porta mais próxima.
+source_refs preserva ID, revisão, hash e revisão cartográfica usados na
+composição. Outra revisão de mapa gera pendência, sem substituir o texto.
+evidence_refs preserva documento/hash/parágrafos/versão/comentários de origem.
+Rascunho não transforma afirmações documentais em fatos físicos confirmados.
+
+PROJETO DO EMPACOTADOR
+navigation_texts: {contract_version:navigation-texts-v1,schema_version:1,
+entries:[registros],bindings:[{route_id,purpose,text_id}]}.
+Associações permitidas: alternative_summary, journey_overview,
+departure_preparation, arrival_guidance, destination_entry, farewell.
+Uma associação por trajeto/fase. entry_guidance pode atender destination_entry;
+exit_guidance pode atender departure_preparation. Acesso deve coincidir com o
+extremo correspondente do trajeto. Exemplo template deve ser composto/adaptado,
+nunca associado diretamente. Texto de route deve apontar ao trajeto exato.
+JSON e endpoints do projeto usam revisão esperada do projeto; edição de texto
+também exige sua revisão corrente. Alterações arquivam versão anterior.
+Mudar texto marca só o áudio desse novo texto como pendente de regeneração e
+escuta. Mudança só de metadados não regenera gravação idêntica. Nenhum roteiro,
+overview, biblioteca antiga ou áudio legado é reescrito pela importação.
+Atualização de fonte com mesmo ID/revisão divergente gera aviso e preserva a
+cópia existente em navigation_text_source_updates; não substituir em silêncio.
+
+REVISÃO E ÁUDIO
+Textos chegam como draft/unverified. Salvar edição volta a draft.
+Aprovação exige conferência factual resolvida e revisor/data. Marcadores XX,
+Bloco X e N metros impedem aprovação. Isso não cria aprovação de escuta.
+IDs de áudio: narration:<text_id>. Síntese/reuso usam a fila existente,
+voz/dicionário/ritmo do projeto, com associação ao hash/especificação.
+Áudio de navegação novo entra na mesma lista/controle de escuta do Estúdio.
+A gravação é obrigatória para uma associação distribuída, com verificação
+de especificação, arquivo e integridade; ausência bloqueia exportação normal.
+Rascunhos podem permanecer no projeto sem publicação nem uso na orientação.
+
+MANIFESTO E COMPATIBILIDADE
+manifest.navigation_texts usa o mesmo envelope, contendo só os textos aprovados
+efetivamente associados aos trajetos. Campos de origem e revisão acompanham.
+required_features inclui navigation-texts-v1; min_app_version >= 0.15.0.
+Envelope principal mantém schema_version=2 e contratos de localidades v1/v2/v3.
+Sem bindings novos, formatos, requisitos e overview legados são preservados.
+overview/overview_audio_id continuam para compatibilidade. Quando uma fase
+específica estiver presente, ela tem preferência, sem exibir ambas duplicadas.
+Áudios idênticos podem compartilhar entrada canônica; referências são corrigidas.
+Consumidor valida IDs, fases, alvos, revisões, hashes e correspondência texto/áudio;
+importador compara os hashes com o texto UTF-8 real. Erro não degrada para legado.
+
+USO NO APP
+Antes da escolha: alternative_summary; descrição legada como fallback.
+Depois da escolha, antes de Iniciar: journey_overview e departure_preparation.
+Após Iniciar: sections/instructions existentes, sem antecipar o roteiro inteiro.
+Trecho final: arrival_guidance; após confirmação de chegada: destination_entry.
+Finalização: farewell específico ou despedida legada.
+Áudio anterior a Iniciar é manual, com parada na troca de tela/versão.
+Leitor de tela recebe texto sem reprodução de gravações. Nenhuma escuta avança
+índice ou confirma chegada. Na navegação, novas gravações usam o dono do áudio
+existente para evitar sobreposição com instruções de caminhada.
+Perfil visual/general é o consumidor atual; os outros perfis são preservados
+como metadados para evoluções de apoio, sem declarar modos novos implementados.
+
+INTERFACE E ENDPOINTS
+Etapa 12 Textos de navegação: importar biblioteca/textos da fonte, editar texto
+e conferência, aprovar separadamente, criar composição por trajeto/fase e
+editar associações completas. A cópia fica no projeto; a fonte do mapa permanece.
+GET /api/navigation-texts/library: biblioteca do workspace.
+POST /api/navigation-texts/import, /save, /compose e /approve: id/revision e
+parâmetros próprios; backup do projeto antes da primeira operação da revisão.
+Não exige alterações em projetos existentes para instalar a capacidade.
+
+INCORPORAÇÃO AUTORIZADA
+Documento Word SHA256 ad5ac8e1bf1f3a94a082dafebef7161712385ce0345c4b8c6475b23f7d11ecf8.
+49 textos-base: 48 variantes entrada/saída dos blocos A–H/M–P e uma descrição
+incompleta do IACS. As versões original e revisada são registros distintos,
+nenhuma escolhida automaticamente como fato aprovado.
+6 exemplos de apresentação/preparação na biblioteca do Empacotador.
+Erros de cópia E/G, marcadores XX, correções de pavimento nos comentários e
+pendência N/O pelos pilotis preservados para revisão. Não habilitar acessos
+nem criar caminhos a partir da incorporação de prosa.
+Mapa r2388→r2389 por operação HTTP com revisão esperada, backup manual
+verificado e conferência de igualdade de TODOS os objetos preexistentes.
+Somente 49 registros source novos; objetos existentes não foram editados.
+Biblioteca/recibo em dados/empacotador/navigation-texts-library.json e
+navigation-texts-incorporation.json. Fontes originais preservadas por hash em
+dados/empacotador/text-sources. Projetos/pacotes vigentes não foram convertidos.
+Nenhuma publicação, reinício de serviço, nova síntese ou aprovação em lote.
+
+VERIFICAÇÕES DESTA ENTREGA
+49 testes Python passaram: contrato, condições, revisões, não sobrescrita,
+invalidação seletiva e regressões de localidades/rede/interconexão/proximidade.
+45 testes do app passaram em cinco arquivos: novo contrato/apresentação,
+áudio de navegação existente, importação de mapas e localidades v2/v3.
+ZIP sintético com novo contrato e áudio compartilhado passou no importador real.
+TypeScript --noEmit e sintaxe Python/JS passaram. Build local completo passou,
+incluindo service worker com 81 entradas verificadas no cache offline.
+Nova prévia de incorporação na r2389 detectou zero registros novos: IDs estáveis,
+sem duplicação por repetir a leitura do mesmo documento.
+Ensaio JS do Estúdio confirmou inclusão dos textos associados na fila/lista de
+áudio, sem síntese em lote de rascunhos não associados. Não houve inspeção visual
+manual de navegador ou validação física dos conteúdos documentais.
+Serviços em execução não foram reiniciados; a nova etapa 12 e os endpoints
+requerem carregar o código atualizado do Empacotador para uso interativo.

@@ -1,0 +1,16 @@
+# Evolução Assistente de Campo
+- [x] Correção temporal: orientação relativa real, elapsed/media em amostras/eventos/gaps, sync unknown honesto e testes dois clipes/ZIP
+- [x] Revisão UI: alertas por caminhada, rótulos pt-BR, mapa expansível, sensores/proximidade/eventos e retry obrigatório; 75 testes e fluxo dirigido câmera/erro/retry/ZIP
+- [x] Corrigir profile_version textual exato, catálogo CHECKS, steps:null e fixtures/testes sem regravar acervo
+- [x] Corrigir exclusão explícita de mídia interrompida, kinds B-A, GPS/telemetria e fencing lease; 10 testes focados e download dirigido com chunks preservados
+- [x] Alinhar repositório contrato 1: cliente/SQL não aplicado/prévia, descrições A-B, documentação e testes
+- [x] Alinhar emissor real: collection/locator/base/bundle, alertas e telemetria, fixtures/testes e navegador
+- [x] Contrato tátil 1/2, importação segura, fixtures e armazenamento isolado
+- [x] Roteiro, câmera/chunks, sensores opcionais e recuperação
+- [x] ZIP por execução, congelamento, compartilhamento e e-mail
+- [x] Repositório desativado, cliente e SQL separado
+- [x] Guia integração, testes automáticos e E2E simulado
+- [ ] Ensaio físico câmera/share 100 MB — depende dos aparelhos do usuário
+- [x] Catálogo mission_rules CHECKS/PROFILE_VERSION recebido; teste cruzado 20 missões/5 retornos reportado pelo usuário após correção local
+- [x] Recepção/deduplicação de 5 ZIPs com vídeo sintético 2s/PNGs e hash ZIP 104858203 bytes em Node confirmados pelo usuário; não físico
+- [ ] Auth/RPC/RLS/storage reais — infraestrutura desativada e SQL não instalado por instrução
