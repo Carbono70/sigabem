@@ -492,7 +492,7 @@ describe("Optional sensors and local transport", () => {
   });
   it("mailto uses encoded fields, no implicit attachment and rejects private/blob links", () => {
     const uri = mailto("contact@example.invalid", "A/B", "execution:123", "Resumo & revisão");
-    expect(uri).toContain("ricardo.c.carrano%40gmail.com");
+    expect(uri).toContain("contact%40example.invalid");
     expect(decodeURIComponent(uri)).toContain("Anexarei o ZIP salvo manualmente");
     expect(uri).not.toMatch(/(?:attach|attachment)=/);
     for (const link of [

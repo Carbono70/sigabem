@@ -1,15 +1,7 @@
-> Private hosting was explicitly authorized by the owner on 17 December 2026. This records the authorization provided to this workflow; it does not override third-party license terms. Public release has not been authorized. See RELEASE_SCOPE.md for the exact publication boundary.
+# Public release preparation status
 
-# Publication and technical review
+The owner requested source-code demonstration for portfolio purposes. Preparation on 21 December 2026 is recorded in [PUBLIC_RELEASE_CHECKLIST](PUBLIC_RELEASE_CHECKLIST.md), [AUTHORSHIP_AND_PROVENANCE](AUTHORSHIP_AND_PROVENANCE.md), [LICENSE_PROPOSAL](LICENSE_PROPOSAL.md), [THIRD_PARTY_ATTRIBUTIONS](THIRD_PARTY_ATTRIBUTIONS.md) and [SECURITY_AND_LIMITATIONS](SECURITY_AND_LIMITATIONS.md).
 
-The owner authorized this source candidate for private GitHub hosting on 17 December 2026. Privacy exclusions are recorded in RELEASE_SCOPE.md; third-party license obligations remain applicable.
+The current encoded-contact expectation is corrected in three copied tests, with a targeted passing regression. The old value remains in published Git history, so no public visibility change is safe to assume authorized. No historical objects were rewritten or removed. Attribution and licensing of source, fonts, engines and voice models must remain distinct. Existing private hosting authorization was used; no repeated ownership confirmation is requested by this document.
 
-Before publication:
-
-1. Confirm authorship and institutional authority to upload code and documentation.
-2. Review contacts, absolute personal paths, service identifiers, migrations, and the provenance of fixtures. Production data, operator records, captures, and real databases must remain excluded.
-3. Review upstream dependency/model/data terms and preserve notices. Use in a local experiment does not establish redistribution rights. SIGABEM documentation also references voice-specific noncommercial/no-derivatives conditions that need individual review before distributing voice models or recordings.
-4. Validate isolated installation and application tests with synthetic data. Historical reports and syntax checks do not establish that the export runs independently.
-5. Identify the canonical GitHub repository, including private repositories, and compare content and all relevant histories before updating it. Empty local history is not evidence of a possible fast-forward. Present unrelated or divergent histories rather than reconciling them automatically.
-
-No force push, automatic pull/rebase, remote replacement, or conflict-driven deletion is authorized. No new license is assigned. Any initial approved publication must be private. Public release requires separate approval.
+The source-only portfolio scope does not claim standalone installation, complete validation or deployment readiness. Historical documentation and reports are qualified by their original scope. The owner subsequently approved GPL-3.0-or-later and the Ricardo Campanha Carrano copyright attribution specifically for SIGABEM. The historical-contact privacy decision and explicit public visibility approval are still pending.
