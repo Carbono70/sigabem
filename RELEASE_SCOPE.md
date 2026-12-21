@@ -13,3 +13,7 @@ No new effective license, commit/push, visibility change, live deployment, backe
 ## Approved license adoption — 21 December 2026
 
 The owner subsequently approved GPL-3.0-or-later for original project content, with Copyright (c) 2026 Ricardo Campanha Carrano. LICENSE/COPYRIGHT implement the decision, while third-party terms remain independent. Earlier paragraphs describe the historical preparation stage before that approval. Private synchronization is authorized; public visibility, exposure of the SIGABEM historical contact, live deployment and data publication remain separate decisions.
+
+## Public source visibility approved — 21 December 2026
+
+The owner subsequently explicitly authorized making SIGABEM public after being informed of the historical contact and its persistence. Public visibility was verified. Earlier privacy/pending-approval statements describe the preceding preparation stages. This opens the existing source repository and preserved history; it does not deploy applications, change third-party licenses, distribute excluded voices/models/media, expose operational databases or validate production operation.

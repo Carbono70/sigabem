@@ -1,6 +1,6 @@
 # Public source release checklist
 
-Updated 21 December 2026. The source-demonstration scope, project license **GPL-3.0-or-later** and **Copyright (c) 2026 Ricardo Campanha Carrano** were approved. The repository remains private.
+Updated 21 December 2026. The source-demonstration scope, project license **GPL-3.0-or-later** and **Copyright (c) 2026 Ricardo Campanha Carrano** were approved. The owner explicitly approved public visibility on 21 December 2026, after the historical contact was identified and its persistence explained; GitHub visibility was verified as public.
 
 ## Completed preparation
 
@@ -14,9 +14,9 @@ Private synchronization uses a normal fast-forward commit/push after auditing th
 
 ## Required before public visibility
 
-- [ ] Resolver explicitamente a divulgação do contato histórico do SIGABEM ou autorizar uma preparação futura de saneamento preservando o arquivo histórico privado. A correção da árvore atual não apaga os commits anteriores.
-- [ ] Approve public visibility explicitly for this repository, with the documented source-only/research scope and remaining limitations.
-- [ ] Reconfirm the private remote's final commit, license files and exclusions immediately before changing visibility; preserve or report any intervening history changes.
+- [x] O usuário autorizou abrir o SIGABEM após identificar o contato histórico e receber a explicação de que ele permanece nos commits antigos. O histórico foi preservado, sem reescrita.
+- [x] Owner explicitly approved public visibility of this source demonstration, with the documented limits and preserved history.
+- [x] The reviewed remote commit and public visibility were verified before the documentation-status update. Original code, source boundaries and history were preserved.
 
 ## Separate operational work
 

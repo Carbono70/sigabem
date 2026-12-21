@@ -6,7 +6,7 @@ Research software for accessible campus mapping, tactile-paving field inspection
 
 This repository is being prepared as a **source-code demonstration and provenance record** of the project developed by the owner. It lets reviewers inspect implementation, structure and documented work. The source is research/prototype material; it does not certify physical accessibility, navigation accuracy, emergency response or production readiness.
 
-Canonical repository: https://github.com/Carbono70/sigabem. It remains **private pending owner approval**. Project license for original content: **GPL-3.0-or-later**, approved by the owner. **Copyright (c) 2026 Ricardo Campanha Carrano.** See [LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT) and the [license decision](LICENSE_PROPOSAL.md). Third-party terms remain independent.
+Canonical repository: https://github.com/Carbono70/sigabem. **Public source demonstration**, opened with the owner's explicit approval on 21 December 2026. Project license for original content: **GPL-3.0-or-later**, approved by the owner. **Copyright (c) 2026 Ricardo Campanha Carrano.** See [LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT) and the [license decision](LICENSE_PROPOSAL.md). Third-party terms remain independent.
 
 The source baseline is the prepared Nitro export. The operational installation remains on the Nitro, outside this repository copy. Component/reference versions are deliberately retained. Gragoatá Campo also has its own private repository; its subtree extraction did not remove or rewrite these copies.
 
