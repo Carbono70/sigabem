@@ -39,3 +39,7 @@ See [security and limitations](SECURITY_AND_LIMITATIONS.md) for the current depe
 - [Public release checklist](PUBLIC_RELEASE_CHECKLIST.md): owner decisions and checks before visibility changes.
 
 Real databases, participant/operator records, captures, recordings, field evidence, model weights, browser profiles and credentials remain outside the publication. Historical documentation may reference excluded local artifacts. Retain original source versions and do not infer a working runtime bundle from their presence in a source archive.
+
+## Contact
+
+Public project contact, designated by the owner: [carbonosetenta@gmail.com](mailto:carbonosetenta@gmail.com).

@@ -23,3 +23,7 @@ The current preparation replaces an old URL-encoded personal-contact expectation
 The original operational projects and other project repositories were not modified. Local-only audit records and backups stay outside the Git publication. Corrections and new documentation must receive honest current commits when authorized; they do not replace historical dates or previous source versions. No force push, destructive reset, rebase or automatic merge is used.
 
 Project license adoption and private synchronization are authorized in this step. Public visibility, live deploy, backend migration and service connections remain separate decisions. See [release checklist](PUBLIC_RELEASE_CHECKLIST.md) and [license proposal](LICENSE_PROPOSAL.md).
+
+## Approved public project contact
+
+On 21 December 2026, the owner designated [carbonosetenta@gmail.com](mailto:carbonosetenta@gmail.com) as the public project contact. This changes the current contact documentation only. Former contact values in historical test objects are not rewritten, and this instruction does not authorize making those objects or the SIGABEM repository public.
